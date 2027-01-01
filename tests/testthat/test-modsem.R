@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ ref <- function(d, con, paths, method, ...) {
     suppressWarnings(modsem::modsem(paste(syn, collapse='\n'), d[vars], method=method, ...))
 }
 
-compare <- function(label, d, con, paths, methods=.MO_METHODS, probe=NULL, tol=TOL, ...) for (me in methods)
+compare <- function(label, d, con, paths, methods=.MO_METHODS[1:4], probe=NULL, tol=TOL, ...) for (me in methods)
     test_that(paste(label, me), {
         r <- ref(d, con, paths, me, ...)
         m <- suppressWarnings(.mo_fit(d, con, paths, me, ...))
@@ -67,7 +67,7 @@ compare('three terms', jor, JO, list(CAREER=c('ENJ','SC','ENJ:ENJ','SC:SC','ENJ:
 compare('endogenous moderator', tpb, TP, list(INT=c('ATT','SN','PBC'), BEH=c('INT','PBC','INT:PBC')), probe=c('INT','PBC','BEH'))
 compare('latent x observed', one, S3[c('X','Y')], list(Y=c('X','z1','X:z1')), .MO_METHODS[1:3])
 compare('observed x observed', one, list(), list(y1=c('x1','z1','x1:z1')), 'dblcent')
-compare('MLR', one, S3, list(Y=c('X','Z','X:Z')), .MO_METHODS, estimator='MLR')
+compare('MLR', one, S3, list(Y=c('X','Z','X:Z')), .MO_METHODS[1:4], estimator='MLR')
 na <- one; set.seed(1); for (v in names(na)) na[sample(nrow(na), 60), v] <- NA
 compare('listwise', na, S3, list(Y=c('X','Z','X:Z')), 'dblcent')
 compare('FIML', na, S3, list(Y=c('X','Z','X:Z')), c('dblcent', 'uca'), missing='fiml')

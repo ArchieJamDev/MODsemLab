@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -23,7 +23,8 @@ description: >
   MODsemLab estimates interactions and quadratic effects between latent
   variables in covariance-based structural equation models. It offers four
   product-indicator methods (double centering, residual centering,
-  unconstrained and constrained) and compares them in one run, with simple
+  unconstrained and constrained) and the structural-after-measurement approach
+  (SAM), and compares them in one run, with simple
   slopes, Johnson-Neyman regions and plain-language guidance. Models are built
   from boxes, never typed, and validated before estimation.
 usesNative: false
@@ -38,8 +39,8 @@ analyses:
     menuTitle: Latent Moderation
     description: >
       Interactions and quadratic effects between latent variables in
-      covariance-based SEM: four product-indicator methods compared side by
-      side, a test of each interaction, simple slopes, Johnson-Neyman regions
+      covariance-based SEM: four product-indicator methods and SAM compared side
+      by side, a test of each interaction, simple slopes, Johnson-Neyman regions
       and plain-language interpretation.
     category: analyses
 datasets:

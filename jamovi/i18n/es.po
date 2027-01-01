@@ -46,6 +46,12 @@ msgstr "%d de %d remuestras bootstrap no convergieron y quedaron fuera de los in
 
 #: R/texts.R
 msgid ""
+"%d of %d cases were excluded because of missing values: SAM uses complete "
+"cases only."
+msgstr "Se excluyeron %d de %d casos por valores perdidos: SAM usa solo casos completos."
+
+#: R/texts.R
+msgid ""
 "%d of %d cases were excluded because of missing values. Full information "
 "(FIML) in Estimation uses them."
 msgstr "Se excluyeron %d de %d casos por valores perdidos. Información completa (FIML), en Estimación, los aprovecha."
@@ -118,8 +124,8 @@ msgid "Coefficient by Method"
 msgstr "Coeficiente por método"
 
 #: latentmod/options/compareMethods.title
-msgid "Compare the four methods"
-msgstr "Comparar los cuatro métodos"
+msgid "Compare the methods"
+msgstr "Comparar los métodos"
 
 #: latentmod/results/compareSection.title
 msgid "Comparison of Methods"
@@ -194,6 +200,13 @@ msgid ""
 "with simple slopes at ±%s SD of the moderator and Johnson-Neyman regions, at "
 "a %s%% confidence level."
 msgstr "Cada interacción se probó con una prueba de diferencia de chi-cuadrado y se exploró con pendientes simples a ±%s DE del moderador y regiones de Johnson-Neyman, con un nivel de confianza del %s%%."
+
+#: R/texts.R
+msgid ""
+"Each interaction was tested with a Wald test and probed with simple slopes "
+"at ±%s SD of the moderator and Johnson-Neyman regions, at a %s%% confidence "
+"level."
+msgstr "Cada interacción se probó con una prueba de Wald y se exploró con pendientes simples a ±%s DE del moderador y regiones de Johnson-Neyman, con un nivel de confianza del %s%%."
 
 #: R/texts.R
 msgid ""
@@ -277,6 +290,16 @@ msgid ""
 "be curved."
 msgstr "Para un efecto cuadrático, abre Efectos cuadráticos y elige la ruta que puede ser curva."
 
+#: R/texts.R
+msgid ""
+"Four methods build product indicators, each in its own way; SAM does without "
+"them: it estimates the measurement model first and the structural model "
+"afterwards. Similar estimates support the conclusion. A method that departs "
+"from the others is a reason to check the distribution of the indicators: the "
+"constrained method assumes normal constructs, and double centering is the "
+"most robust to departures from it."
+msgstr "Cuatro métodos construyen indicadores producto, cada uno a su manera; SAM no los necesita: estima primero el modelo de medida y después el estructural. Si las estimaciones se parecen, la conclusión sale reforzada. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
+
 #: latentmod/options/missing/fiml.title
 msgid "Full information (FIML)"
 msgstr "Información completa (FIML)"
@@ -348,10 +371,10 @@ msgstr "Interacción: selecciona dos constructos y muévelos juntos."
 #: latentmod/options.description.main
 msgid ""
 "Interactions and quadratic effects between latent variables in "
-"covariance-based SEM: four product-indicator methods compared side by side, "
-"a test of each interaction, simple slopes, Johnson-Neyman regions and "
-"plain-language interpretation."
-msgstr "Interacciones y efectos cuadráticos entre variables latentes en SEM basado en covarianzas: cuatro métodos de indicadores producto comparados lado a lado, una prueba de cada interacción, pendientes simples, regiones de Johnson-Neyman e interpretación en lenguaje claro."
+"covariance-based SEM: four product-indicator methods and SAM compared side "
+"by side, a test of each interaction, simple slopes, Johnson-Neyman regions "
+"and plain-language interpretation."
+msgstr "Interacciones y efectos cuadráticos entre variables latentes en SEM basado en covarianzas: cuatro métodos de indicadores producto y SAM comparados lado a lado, una prueba de cada interacción, pendientes simples, regiones de Johnson-Neyman e interpretación en lenguaje claro."
 
 #: latentmod/options/showInterpretation.title
 msgid "Interpretation"
@@ -410,6 +433,15 @@ msgid ""
 "lavaan %s (Rosseel, 2012) through MODsemLab %s. The sample had %d cases. The "
 "estimator was %s, and missing values were handled by %s."
 msgstr "La moderación latente se estimó con un modelo de ecuaciones estructurales basado en covarianzas e indicadores producto construidos por %s, usando todos los pares de indicadores, en lavaan %s (Rosseel, 2012) mediante MODsemLab %s. La muestra tuvo %d casos. El estimador fue %s y los valores perdidos se trataron con %s."
+
+#: R/texts.R
+msgid ""
+"Latent moderation was estimated with a covariance-based structural equation "
+"model and the local structural-after-measurement approach (SAM; Rosseel et "
+"al., 2025), which does not need product indicators, in lavaan %s (Rosseel, "
+"2012) through MODsemLab %s. The sample had %d complete cases. Standard "
+"errors take into account the uncertainty of the measurement model."
+msgstr "La moderación latente se estimó con un modelo de ecuaciones estructurales basado en covarianzas y el enfoque local de estructura después de la medida (SAM; Rosseel et al., 2025), que no necesita indicadores producto, en lavaan %s (Rosseel, 2012) mediante MODsemLab %s. La muestra tuvo %d casos completos. Los errores estándar tienen en cuenta la incertidumbre del modelo de medida."
 
 #: R/texts.R
 msgid "lavaan: %s"
@@ -503,10 +535,11 @@ msgid ""
 "MODsemLab estimates interactions and quadratic effects between latent "
 "variables in covariance-based structural equation models. It offers four "
 "product-indicator methods (double centering, residual centering, "
-"unconstrained and constrained) and compares them in one run, with simple "
-"slopes, Johnson-Neyman regions and plain-language guidance. Models are built "
-"from boxes, never typed, and validated before estimation."
-msgstr "MODsemLab estima interacciones y efectos cuadráticos entre variables latentes en modelos de ecuaciones estructurales basados en covarianzas. Ofrece cuatro métodos de indicadores producto (doble centrado, centrado residual, no restringido y restringido) y los compara en una sola ejecución, con pendientes simples, regiones de Johnson-Neyman y guía en lenguaje claro. Los modelos se arman con cajas, nunca se escriben, y se validan antes de estimar."
+"unconstrained and constrained) and the structural-after-measurement approach "
+"(SAM), and compares them in one run, with simple slopes, Johnson-Neyman "
+"regions and plain-language guidance. Models are built from boxes, never "
+"typed, and validated before estimation."
+msgstr "MODsemLab estima interacciones y efectos cuadráticos entre variables latentes en modelos de ecuaciones estructurales basados en covarianzas. Ofrece cuatro métodos de indicadores producto (doble centrado, centrado residual, no restringido y restringido) y el enfoque de estructura después de la medida (SAM), y los compara en una sola ejecución, con pendientes simples, regiones de Johnson-Neyman y guía en lenguaje claro. Los modelos se arman con cajas, nunca se escriben, y se validan antes de estimar."
 
 #: R/texts.R
 msgid "N = %d. Estimator: %s. Method: %s."
@@ -527,10 +560,8 @@ msgid "Next: drag predictors into the row of the outcome."
 msgstr "Siguiente paso: arrastra predictores a la fila del resultado."
 
 #: R/texts.R
-msgid ""
-"Not computable with these data: the model did not converge or its solution "
-"is not admissible."
-msgstr "No se puede calcular con estos datos: el modelo no convergió o su solución no es admisible."
+msgid "Not computable with these data: the model did not converge."
+msgstr "No se puede calcular con estos datos: el modelo no convergió."
 
 #: R/texts.R
 msgid "Not connected to the structural model, so left out of the analysis: %s."
@@ -575,9 +606,9 @@ msgstr "Rutas del modelo"
 
 #: R/texts.R
 msgid ""
-"Percentile bootstrap intervals used %d resamples (seed %d), rebuilding the "
-"product indicators in each one."
-msgstr "Los intervalos bootstrap percentiles usaron %d remuestras (semilla %d), rehaciendo los indicadores producto en cada una."
+"Percentile bootstrap intervals used %d resamples (seed %d), estimating the "
+"whole model again in each one."
+msgstr "Los intervalos bootstrap percentiles usaron %d remuestras (semilla %d), estimando de nuevo todo el modelo en cada una."
 
 #: R/texts.R
 msgid "Percentile intervals from %d resamples, seed %d."
@@ -641,6 +672,44 @@ msgstr "Rol"
 msgid "Run bootstrap"
 msgstr "Ejecutar bootstrap"
 
+#: R/texts.R
+msgid ""
+"SAM estimates the measurement and structural models separately. This is the "
+"fit of the measurement model, with robust statistics."
+msgstr "SAM estima por separado el modelo de medida y el estructural. Este es el ajuste del modelo de medida, con estadísticos robustos."
+
+#: R/texts.R
+msgid ""
+"SAM has no chi-square difference test: this is the Wald test of the "
+"coefficient. R² without the term comes from the model without it."
+msgstr "SAM no tiene prueba de diferencia de chi-cuadrado: esta es la prueba de Wald del coeficiente. El R² sin el término sale del modelo que no lo incluye."
+
+#: R/texts.R
+msgid ""
+"SAM is very unstable with fewer than 100 cases, and there are %d. Treat the "
+"result as exploratory."
+msgstr "SAM es muy inestable con menos de 100 casos, y hay %d. Trata el resultado como exploratorio."
+
+#: R/texts.R
+msgid ""
+"SAM needs at least one construct with three or more indicators. Choose "
+"another method for a model of observed variables."
+msgstr "SAM necesita al menos un constructo con tres o más indicadores. Elige otro método para un modelo de variables observadas."
+
+#: R/texts.R
+msgid ""
+"SAM needs at least three indicators per construct, and these have two: %s. "
+"Add an indicator or choose another method."
+msgstr "SAM necesita al menos tres indicadores por constructo, y estos tienen dos: %s. Agrega un indicador o elige otro método."
+
+#: R/texts.R
+msgid "SAM needs at least three indicators per construct."
+msgstr "SAM necesita al menos tres indicadores por constructo."
+
+#: R/texts.R
+msgid "SAM needs complete cases, and this comparison uses all cases (FIML)."
+msgstr "SAM necesita casos completos, y esta comparación usa todos los casos (FIML)."
+
 #: latentmod/results/modelSection/loadings.columns.title
 #: latentmod/results/structuralSection/paths.columns.title
 #: latentmod/results/moderationSection/slopes.columns.title
@@ -700,6 +769,11 @@ msgid ""
 "2010), not the SD of the product."
 msgstr "Las interacciones estandarizadas usan las DE de sus dos componentes (Wen et al., 2010), no la DE del producto."
 
+#: R/texts.R
+#: latentmod/options/method/sam.title
+msgid "Structural after measurement (SAM)"
+msgstr "Estructura después de la medida (SAM)"
+
 #: latentmod/options/structural.title
 #: latentmod/results/structuralSection.title
 msgid "Structural Model"
@@ -733,10 +807,8 @@ msgid "Test of Each Interaction and Quadratic Effect"
 msgstr "Prueba de cada interacción y efecto cuadrático"
 
 #: R/texts.R
-msgid ""
-"The analysis was repeated with the other three product-indicator methods to "
-"assess its robustness."
-msgstr "El análisis se repitió con los otros tres métodos de indicadores producto para evaluar su solidez."
+msgid "The analysis was repeated with other methods to assess its robustness: %s."
+msgstr "El análisis se repitió con otros métodos para evaluar su solidez: %s."
 
 #: R/texts.R
 msgid ""
@@ -792,15 +864,6 @@ msgid ""
 "The fit is below common guidelines (%s). Review the measurement model before "
 "interpreting the interaction."
 msgstr "El ajuste está por debajo de las guías habituales (%s). Revisa el modelo de medida antes de interpretar la interacción."
-
-#: R/texts.R
-msgid ""
-"The four methods build the product indicators differently. Similar estimates "
-"support the conclusion. A method that departs from the others is a reason to "
-"check the distribution of the indicators: the constrained method assumes "
-"normal constructs, and double centering is the most robust to departures "
-"from it."
-msgstr "Los cuatro métodos construyen los indicadores producto de formas distintas. Si las estimaciones se parecen, la conclusión sale reforzada. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
 
 #: R/texts.R
 msgid ""
@@ -890,6 +953,12 @@ msgid ""
 msgstr "La solución no es admisible (por ejemplo, una varianza negativa). No la interpretes antes de encontrar la causa: un indicador débil, una muestra pequeña o un modelo demasiado complejo."
 
 #: R/texts.R
+msgid ""
+"The solution of this method is not admissible (for example, a negative "
+"variance), so it does not count in the conclusion."
+msgstr "La solución de este método no es admisible (por ejemplo, una varianza negativa), así que no cuenta en la conclusión."
+
+#: R/texts.R
 msgid "The structural model has a loop (%s). Remove one path of the loop."
 msgstr "El modelo estructural tiene un ciclo (%s). Quita una de sus rutas."
 
@@ -938,6 +1007,12 @@ msgstr "Variable"
 #: latentmod/results/moderationSection/test.columns.title
 msgid "With"
 msgstr "Con el término"
+
+#: R/texts.R
+msgid ""
+"With %d cases, SAM can miss a real interaction. In our simulations, about "
+"200 were needed to detect a medium effect reliably."
+msgstr "Con %d casos, SAM puede pasar por alto una interacción real. En nuestras simulaciones hicieron falta unos 200 para detectar con fiabilidad un efecto mediano."
 
 #: latentmod/ui[2]/pathSupplier[0].label
 msgid "With a Quadratic Effect"

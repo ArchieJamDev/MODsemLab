@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -15,7 +15,7 @@
 #
 # Description
 #   Builds and estimates latent interactions and quadratic effects directly on
-#   lavaan with four methods: double centering (Lin et al., 2010), residual
+#   lavaan with four product-indicator methods: double centering (Lin et al., 2010), residual
 #   centering (Little et al., 2006), unconstrained (Marsh et al., 2004) and
 #   constrained (Algina & Moulder, 2001). Product pairing and the default
 #   residual covariances match the modsem package (MIT, Slupphaug et al.,
@@ -32,7 +32,7 @@
 #
 # ES: Descripción
 #   Construye y estima interacciones latentes y efectos cuadráticos
-#   directamente sobre lavaan con cuatro métodos: doble centrado, centrado
+#   directamente sobre lavaan con cuatro métodos de indicadores producto: doble centrado, centrado
 #   residual, no restringido y restringido. El paquete modsem se usa solo como
 #   referencia en las pruebas; hay dos diferencias deliberadas con modsem
 #   1.0.24 (validation/README.md).
@@ -44,7 +44,7 @@
 #   4. Estimar, y leer rutas, pendientes simples y límites de Johnson-Neyman
 # -----------------------------------------------------------------------------
 
-.MO_METHODS <- c('dblcent', 'rca', 'uca', 'ca')
+.MO_METHODS <- c('dblcent', 'rca', 'uca', 'ca', 'sam')
 
 .mo_build <- function(data, constructs, paths, method='dblcent') {
 
@@ -81,6 +81,24 @@
     isLat <- function(f) f %in% names(meas)
 
     ctr <- function(v) v - mean(v, na.rm=TRUE)
+
+    # SAM (Rosseel et al., 2025): lavaan computes the moments of X:Z from the
+    # measurement model, so there are no products. Centred data only change the
+    # intercepts, and keep each main effect at the mean of the other component.
+    # ES: SAM: lavaan calcula los momentos de X:Z desde el modelo de medida, sin
+    # productos. Centrar los datos solo cambia los interceptos.
+    if (method == 'sam') {
+        if ( ! length(constructs) || any(lengths(constructs) < 3))
+            stop('SAM needs at least three indicators per construct')
+        tn <- c(fn, vapply(elems, function(e) paste(fn[e], collapse=':'), ''))
+        names(tn) <- c(names(fn), prods)
+        d[] <- lapply(d, ctr)
+        reg <- vapply(names(paths), function(y) { x <- unname(tn[paths[[y]]])
+            paste(fn[[y]], '~', paste0(.mo_coef_name(fn[[y]], x), '*', x, collapse=' + ')) }, '')
+        syn <- c(mapply(function(f, v) paste(f, '=~', paste(v, collapse=' + ')), names(meas), meas), reg)
+        return(list(syntax=paste(unname(syn), collapse='\n'), data=d, method=method, paths=paths,
+                    products=list(), names=c(tn, vn[setdiff(names(vn), names(tn))])))
+    }
     P <- lapply(elems, function(e) {
         a <- fn[[e[1]]]; b <- fn[[e[2]]]
         ia <- indsOf(a); ib <- indsOf(b)
@@ -123,7 +141,7 @@
     TH <- function(v) paste0('t_', v)
     V <- function(f) paste0('v_', f)
     C <- function(a, b) paste0('c_', paste(sort(c(a, b)), collapse='_'))
-    G <- function(y, x) paste0('b_', y, '_', x)
+    G <- .mo_coef_name
     load <- function(f, v) paste(f, '=~', paste0(if (constrained) paste0(L(v), '*'), v, collapse=' + '))
 
     syn <- mapply(load, names(meas), meas)
@@ -227,9 +245,28 @@
 .mo_fit <- function(data, constructs, paths, method='dblcent', ...) {
     m <- .mo_build(data, constructs, paths, method)
     m$args <- list(...)
-    m$fit <- do.call(lavaan::sem, c(list(model=m$syntax, data=m$data), m$args))
+    m$fit <- .mo_estimate(m, m$syntax)
+    if (method == 'sam' && ! identical(m$args$se, 'none') && anyNA(lavaan::parameterEstimates(m$fit)$se))
+        stop('SAM gave no standard errors for this model')
     m
 }
+
+# lavaan call of each method. SAM has its own estimator and standard errors, so
+# the options of sem() do not apply to it; missing values are excluded before.
+# ES: Llamada a lavaan de cada método. SAM tiene su propio estimador y errores
+# estándar: las opciones de sem() no se le aplican.
+.mo_estimate <- function(m, syntax) {
+    if (m$method != 'sam')
+        return(do.call(lavaan::sem, c(list(model=syntax, data=m$data), m$args)))
+    if (anyNA(m$data)) stop('SAM needs complete cases')
+    se <- if (identical(m$args$se, 'none')) 'none' else 'local'
+    lavaan::sam(syntax, data=m$data, sam.method='local', se=se)
+}
+
+# Label of a coefficient in the lavaan syntax.
+# ES: Etiqueta de un coeficiente en la sintaxis de lavaan.
+.mo_coef_name <- function(y, x) paste0('b_', y, '_', gsub(':', 'x', x, fixed=TRUE))
+.mo_coef <- function(m, y, terms) .mo_coef_name(m$names[[y]], m$names[terms])
 
 # Structural coefficients. In the standardized solution the product is scaled
 # by sd(X)*sd(Z), not by its own sd.
@@ -256,7 +293,7 @@
 .mo_slope_parts <- function(m, x, z, y) {
     t <- intersect(c(paste0(x, ':', z), paste0(z, ':', x)), m$paths[[y]])
     if ( ! length(t)) stop('That interaction is not in the model')
-    l <- paste0('b_', m$names[[y]], '_', m$names[c(x, t[1])])
+    l <- .mo_coef(m, y, c(x, t[1]))
     k <- if (x == z) 2 else 1
     D <- diag(c(1, k))
     list(b=as.vector(D %*% lavaan::coef(m$fit)[l]),

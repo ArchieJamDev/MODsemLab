@@ -23,6 +23,10 @@ One analysis, `latentmod`, that runs in this order:
 - **One term, two roles.** In X × M, X is the predictor and M the moderator.
   The product is symmetric, so *Exchange predictor and moderator* only changes
   how it is probed.
+- **SAM** (`lavaan::sam()`, local) has no product indicators, chi-square
+  difference or FIML: the test of a term is a Wald test, the fit shown is the one
+  of the measurement model, and incomplete cases are excluded. It needs three
+  indicators per construct.
 - **Two categories of problem.** An invalid model stops with a message that
   names the construct (`jmvcore::reject()`). Anything else keeps the results and
   adds a notice, or "not computable" in the affected row.

@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -49,6 +49,8 @@
             constant = .("'%s' has the same value for every case, so it carries no information. Remove it from its construct."),
             sentinel = .("'%s' has %d value(s) of %s, far outside the range of its other values (%s to %s). If this is a missing-data code, declare it as missing in jamovi's data view (Setup > Missing values) and run the analysis again."),
             few_cases = .("Only %d cases can be used, too few to estimate the model. Check the missing values."),
+            sam_indicators = .("SAM needs at least three indicators per construct, and these have two: %s. Add an indicator or choose another method."),
+            sam_latent = .("SAM needs at least one construct with three or more indicators. Choose another method for a model of observed variables."),
             estimation = .("The model could not be estimated: %s"),
             no_convergence = .("The model did not converge, so there are no trustworthy results to report. Try another method, check that the indicators of each construct correlate, or simplify the model.")
         ),
@@ -56,6 +58,11 @@
         notices = list(
             unused = .("Not connected to the structural model, so left out of the analysis: %s."),
             listwise = .("%d of %d cases were excluded because of missing values. Full information (FIML) in Estimation uses them."),
+            listwise_sam = .("%d of %d cases were excluded because of missing values: SAM uses complete cases only."),
+            sam_tiny = .("SAM is very unstable with fewer than 100 cases, and there are %d. Treat the result as exploratory."),
+            sam_small = .("With %d cases, SAM can miss a real interaction. In our simulations, about 200 were needed to detect a medium effect reliably."),
+            sam_missing = .("SAM needs complete cases, and this comparison uses all cases (FIML)."),
+            sam_two = .("SAM needs at least three indicators per construct."),
             single = .("Used as an observed variable, without correction for measurement error, because it has one indicator: %s."),
             two = .("Only two indicators: %s. The construct may be poorly identified; three or more are advisable."),
             products = .("The model has %d product indicators for %d cases. Results can be unstable; fewer indicators per construct or more cases would help."),
@@ -66,7 +73,8 @@
             reps = .("The number of resamples must be between 100 and 10000. 1000 was used."),
             boot_failed = .("%d of %d bootstrap resamples did not converge and were left out of the intervals."),
             boot_none = .("Too few bootstrap resamples converged to give intervals."),
-            compare_failed = .("Not computable with these data: the model did not converge or its solution is not admissible."),
+            compare_failed = .("Not computable with these data: the model did not converge."),
+            compare_improper = .("The solution of this method is not admissible (for example, a negative variance), so it does not count in the conclusion."),
             package = .("lavaan: %s")
         ),
 
@@ -75,6 +83,7 @@
             rca = .("Residual centering"),
             uca = .("Unconstrained"),
             ca = .("Constrained"),
+            sam = .("Structural after measurement (SAM)"),
             latent = .("Latent"),
             observed = .("Observed"),
             low = .("Low (-%s SD)"),
@@ -99,8 +108,10 @@
         notes = list(
             fit = .("N = %d. Estimator: %s. Method: %s."),
             fit_robust = .("Robust (scaled) statistics."),
+            fit_sam = .("SAM estimates the measurement and structural models separately. This is the fit of the measurement model, with robust statistics."),
             std = .("Standardized interactions use the SDs of their two components (Wen et al., 2010), not the SD of the product."),
             test = .("Each term is tested against the same model with its coefficient fixed at zero."),
+            test_sam = .("SAM has no chi-square difference test: this is the Wald test of the coefficient. R² without the term comes from the model without it."),
             slopes = .("The SD is the one of the moderator in the model; the other predictors are at their mean."),
             jn = .("Cases are placed with their estimated scores on the moderator."),
             loadings = .("The loadings of the product indicators are not listed; the equivalent R code shows them."),
@@ -126,14 +137,16 @@
             test = .("The chi-square difference compares the model with and without the term. ΔR² is the extra variance of the outcome that the term explains, and f² expresses it relative to the unexplained variance. Interaction effects are usually small: look at the change in the slopes before calling one unimportant."),
             slopes = .("Each row is the effect of the predictor when the moderator is low, at its mean or high. The last row of each effect compares high with low: it tests whether the slopes differ. One slope being significant and the other not is not evidence of moderation."),
             jn = .("Instead of choosing values of the moderator, this technique finds where the effect starts or stops being significant. A region with few or no cases has no practical meaning, so check the percentage of cases."),
-            compare = .("The four methods build the product indicators differently. Similar estimates support the conclusion. A method that departs from the others is a reason to check the distribution of the indicators: the constrained method assumes normal constructs, and double centering is the most robust to departures from it.")
+            compare = .("Four methods build product indicators, each in its own way; SAM does without them: it estimates the measurement model first and the structural model afterwards. Similar estimates support the conclusion. A method that departs from the others is a reason to check the distribution of the indicators: the constrained method assumes normal constructs, and double centering is the most robust to departures from it.")
         ),
 
         methods = list(
             main = .("Latent moderation was estimated with a covariance-based structural equation model and product indicators built by %s, using all pairs of indicators, in lavaan %s (Rosseel, 2012) through MODsemLab %s. The sample had %d cases. The estimator was %s, and missing values were handled by %s."),
+            main_sam = .("Latent moderation was estimated with a covariance-based structural equation model and the local structural-after-measurement approach (SAM; Rosseel et al., 2025), which does not need product indicators, in lavaan %s (Rosseel, 2012) through MODsemLab %s. The sample had %d complete cases. Standard errors take into account the uncertainty of the measurement model."),
+            probing_sam = .("Each interaction was tested with a Wald test and probed with simple slopes at ±%s SD of the moderator and Johnson-Neyman regions, at a %s%% confidence level."),
             probing = .("Each interaction was tested with a chi-square difference test and probed with simple slopes at ±%s SD of the moderator and Johnson-Neyman regions, at a %s%% confidence level."),
-            boot = .("Percentile bootstrap intervals used %d resamples (seed %d), rebuilding the product indicators in each one."),
-            compare = .("The analysis was repeated with the other three product-indicator methods to assess its robustness."),
+            boot = .("Percentile bootstrap intervals used %d resamples (seed %d), estimating the whole model again in each one."),
+            compare = .("The analysis was repeated with other methods to assess its robustness: %s."),
             listwise = .("listwise deletion"),
             fiml = .("full information maximum likelihood")
         ),

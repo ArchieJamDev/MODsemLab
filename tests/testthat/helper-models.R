@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 

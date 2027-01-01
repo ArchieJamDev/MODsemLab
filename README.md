@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPLv3-blue.svg" alt="License: AGPL v3"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/jamovi-%E2%89%A5%2028.14-4A86E0" alt="jamovi ≥ 28.14">
   <a href="https://github.com/ArchieJamDev/MODsemLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/MODsemLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
 </p>
@@ -22,8 +22,9 @@ under development (0.9.0) and not yet in the jamovi library.
 
 - **Models from boxes.** Name the constructs, drag their indicators, drag the
   predictors of each outcome. Two predictors moved together make an interaction.
-- **Four product-indicator methods,** compared in one run: double centering
-  (default), residual centering, unconstrained and constrained.
+- **Five methods,** compared in one run: four with product indicators (double
+  centering, the default; residual centering, unconstrained, constrained) and
+  the structural-after-measurement approach (SAM), which does not need them.
 - **Quadratic effects,** several interactions, endogenous and observed moderators.
 - **A test of each interaction:** chi-square difference, ΔR² and f².
 - **Probing:** simple slopes with intervals, and Johnson-Neyman regions with
@@ -67,14 +68,14 @@ are two deliberate differences, with a simulation that supports them:
 
 MODsemLab estima interacciones y efectos cuadráticos entre variables latentes
 en modelos de ecuaciones estructurales basados en covarianzas, sin escribir
-sintaxis. Compara cuatro métodos de indicadores producto en una sola ejecución
-y explora cada interacción con pendientes simples y regiones de Johnson-Neyman.
+sintaxis. Compara cinco métodos en una sola ejecución (cuatro de indicadores
+producto y SAM) y explora cada interacción con pendientes simples y regiones de Johnson-Neyman.
 Los resultados incluyen interpretación en lenguaje claro, un párrafo de métodos
 y código R equivalente. Está en desarrollo (0.9.0).
 
 ## License and author
 
-GNU Affero General Public License v3 or later. Arquímedes De León Chacón Chacón,
+GNU General Public License v3 or later. Arquímedes De León Chacón Chacón,
 Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela. To cite the
 module, see [CITATION.cff](CITATION.cff); for the methods, see
 [docs/Bibliography.md](docs/Bibliography.md).

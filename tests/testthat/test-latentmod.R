@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -83,10 +83,10 @@ test_that("the slope is significant exactly inside the reported region", {
     expect_equal(state$line$sig[off], (state$line$lower > 0 | state$line$upper < 0)[off])
 })
 
-test_that("the four methods are compared", {
+test_that("the methods are compared", {
     r <- moderate(compareMethods = TRUE)
     d <- r$compareSection$compare$asDF
-    expect_equal(nrow(d), 4)
+    expect_equal(nrow(d), 5)
     expect_lt(diff(range(d$est)), .05)
     expect_equal(d$est[1], r$structuralSection$paths$asDF$est[3])
     expect_match(r$interpretation$content, "same conclusion")

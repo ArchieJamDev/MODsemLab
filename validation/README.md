@@ -8,6 +8,8 @@ within 1e-4 (1e-3 in one constrained model, where the optimizers stop at
 slightly different points). modsem is installed only for the tests: listing it
 in DESCRIPTION would bundle it into the module.
 
+SAM is compared with direct calls to `lavaan::sam()` in `test-sam.R`.
+
 ## Two deliberate differences
 
 `modsem_differences.R` simulates data with a known effect (24 samples of 1000

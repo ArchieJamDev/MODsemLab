@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -20,8 +20,8 @@ jas: '1.2'
 description:
     main: >
       Interactions and quadratic effects between latent variables in
-      covariance-based SEM: four product-indicator methods compared side by
-      side, a test of each interaction, simple slopes, Johnson-Neyman regions
+      covariance-based SEM: four product-indicator methods and SAM compared side
+      by side, a test of each interaction, simple slopes, Johnson-Neyman regions
       and plain-language interpretation.
 
 options:
@@ -94,10 +94,12 @@ options:
         name: uca
       - title: Constrained
         name: ca
+      - title: Structural after measurement (SAM)
+        name: sam
     default: dblcent
 
   - name: compareMethods
-    title: Compare the four methods
+    title: Compare the methods
     type: Bool
     default: false
 

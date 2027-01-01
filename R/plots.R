@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -16,6 +16,10 @@
 # -----------------------------------------------------------------------------
 
 .MO_PLOT_COLOURS <- function(theme, n) jmvcore::colorPalette(n, theme$palette, "color")
+
+# A long axis title breaks into lines instead of being cut by the plot.
+# ES: Un título de eje largo se parte en líneas en vez de cortarse.
+.mo_wrap <- function(text) paste(strwrap(text, 26), collapse = "\n")
 
 # Predicted outcome over the predictor at low, mean and high moderator.
 # ES: Resultado predicho según el predictor con moderador bajo, medio y alto.
@@ -36,7 +40,7 @@
             ggplot2::scale_fill_manual(values = col, name = state$m) +
             ggplot2::scale_linetype_manual(values = c("dotted", "solid", "dashed"), name = state$m)
     }
-    p + ggplot2::labs(x = state$xlab, y = state$ylab) + ggplot2::theme(legend.position = "bottom")
+    p + ggplot2::labs(x = state$xlab, y = .mo_wrap(state$ylab)) + ggplot2::theme(legend.position = "bottom")
 }
 
 # Effect of the predictor along the observed range of the moderator, with the
@@ -56,7 +60,7 @@
         ggplot2::geom_line(colour = theme$color[1], linewidth = 1) +
         ggtheme +
         ggplot2::scale_fill_manual(values = stats::setNames(col, state$labels), name = NULL, drop = FALSE) +
-        ggplot2::labs(x = NULL, y = state$ylab) + ggplot2::theme(legend.position = "top")
+        ggplot2::labs(x = NULL, y = .mo_wrap(state$ylab)) + ggplot2::theme(legend.position = "top")
     if (length(state$limits))
         top <- top + ggplot2::geom_vline(xintercept = state$limits, colour = theme$color[1], linetype = "dotted")
     low <- ggplot2::ggplot(data.frame(z = state$scores), ggplot2::aes(z)) +

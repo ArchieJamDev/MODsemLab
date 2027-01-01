@@ -4,9 +4,10 @@ Version: 0.9.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A jamovi module for interactions and quadratic effects between
     latent variables in covariance-based structural equation models. Four
-    product-indicator methods are estimated with lavaan and compared, with
-    simple slopes, Johnson-Neyman regions and plain-language guidance.
-License: AGPL (>= 3)
+    product-indicator methods and the structural-after-measurement approach
+    (SAM) are estimated with lavaan and compared, with simple
+    slopes, Johnson-Neyman regions and plain-language guidance.
+License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)
 Imports:

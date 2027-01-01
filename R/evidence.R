@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -15,20 +15,29 @@
 #
 # Description
 #   Test of each nonlinear term against the model without it, share of cases
-#   in the Johnson-Neyman regions, predicted curves, comparison of the four
+#   in the Johnson-Neyman regions, predicted curves, comparison of the
 #   methods, bootstrap, diagnostics and the equivalent R code.
 #
 # ES: Descripción
 #   Prueba de cada término no lineal frente al modelo sin él, proporción de
 #   casos en las regiones de Johnson-Neyman, curvas predichas, comparación de
-#   los cuatro métodos, bootstrap, diagnósticos y el código R equivalente.
+#   los métodos, bootstrap, diagnósticos y el código R equivalente.
 # -----------------------------------------------------------------------------
 
 .MO_FITTING <- c("chisq", "df", "pvalue", "cfi", "tli", "rmsea", "rmsea.ci.lower", "rmsea.ci.upper", "srmr")
 
 # Fit indices; the robust version when the estimator is MLR.
 # ES: Índices de ajuste; la versión robusta cuando el estimador es MLR.
-.mo_fit_indices <- function(fit) {
+.mo_fit_indices <- function(m) {
+    fit <- m$fit
+    if (m$method == "sam") {
+        # SAM estimates measurement and structure apart; what the data can
+        # contradict here is the measurement model, so its fit is the one shown.
+        # ES: SAM estima medida y estructura por separado; se muestra el ajuste
+        # del modelo de medida.
+        lines <- grep("=~", strsplit(m$syntax, "\n", fixed = TRUE)[[1]], fixed = TRUE, value = TRUE)
+        fit <- lavaan::cfa(paste(lines, collapse = "\n"), m$data, estimator = "MLR")
+    }
     fm <- lavaan::fitMeasures(fit)
     pick <- function(name) {
         for (n in paste0(name, c(".scaled", "")))
@@ -49,13 +58,23 @@
 # ES: Un término no lineal frente al mismo modelo con su coeficiente en cero:
 # los indicadores producto siguen en ambos, así que son modelos anidados.
 .mo_term_test <- function(m, y, term) {
-    label <- paste0("b_", m$names[[y]], "_", m$names[[term]])
-    h0 <- do.call(lavaan::sem, c(list(model = paste0(m$syntax, "\n", label, " == 0"), data = m$data), m$args))
+    label <- .mo_coef(m, y, term)
     r2 <- function(fit) unname(lavaan::lavInspect(fit, "r2")[m$names[[y]]])
-    lrt <- lavaan::lavTestLRT(h0, m$fit)
+    if (m$method == "sam") {
+        # no likelihood ratio in SAM: Wald test, and R2 without the term
+        # ES: SAM no tiene razón de verosimilitud: prueba de Wald
+        part <- paste0(label, "*", m$names[[term]])
+        h0 <- .mo_estimate(m, sub(paste0(" + ", part), "", m$syntax, fixed = TRUE))
+        w <- lavaan::coef(m$fit)[[label]]^2 / unclass(lavaan::vcov(m$fit))[label, label]
+        test <- list(chisq = w, df = 1L, p = stats::pchisq(w, 1, lower.tail = FALSE))
+    } else {
+        h0 <- .mo_estimate(m, paste0(m$syntax, "\n", label, " == 0"))
+        lrt <- lavaan::lavTestLRT(h0, m$fit)
+        test <- list(chisq = lrt[["Chisq diff"]][2], df = lrt[["Df diff"]][2], p = lrt[["Pr(>Chisq)"]][2])
+    }
     with <- r2(m$fit); without <- r2(h0)
-    list(chisq = lrt[["Chisq diff"]][2], df = lrt[["Df diff"]][2], p = lrt[["Pr(>Chisq)"]][2],
-         with = with, without = without, delta = with - without, f2 = (with - without) / (1 - with))
+    c(test, list(
+         with = with, without = without, delta = with - without, f2 = (with - without) / (1 - with)))
 }
 
 # Values of a construct for each case, centred: factor scores, or the observed
@@ -90,7 +109,7 @@
     value <- function(name) if (name == x) grid$x else if (name == z) grid$z else 0 * grid$x
     G <- vapply(parts, function(e) Reduce(`*`, lapply(e, value)), numeric(nrow(grid)))
     G <- matrix(G, nrow = nrow(grid))
-    l <- paste0("b_", m$names[[y]], "_", m$names[terms])
+    l <- .mo_coef(m, y, terms)
     fit <- as.vector(G %*% cf[l])
     se <- sqrt(pmax(rowSums((G %*% V[l, l]) * G), 0))
     data.frame(x = grid$x, level = grid$z, y = fit, lower = fit - q * se, upper = fit + q * se)
@@ -160,6 +179,10 @@
                paste0("names(d) <- c(", paste(q(used), collapse = ", "), ")"),
                paste0("# ", m$names[lat], " = ", label(lat)), "")
     if (is.null(m$args$missing)) lines <- c(lines, "d <- na.omit(d)")
+    if (m$method == "sam")
+        return(paste(c(lines, "d[] <- scale(d, scale = FALSE)", "", "model <- '", m$syntax, "'", "",
+                       "fit <- sam(model, d, sam.method = \"local\", se = \"local\")",
+                       "summary(fit, rsquare = TRUE)"), collapse = "\n"))
     lines <- c(lines, "cen <- as.data.frame(scale(d, scale = FALSE))",
                vapply(seq_along(prods), function(i)
                    sprintf("d$%s <- cen$%s * cen$%s", prods[i], pairs[[i]][1], pairs[[i]][2]), ""))

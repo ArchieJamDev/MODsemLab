@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -112,6 +112,11 @@
     if (!is.null(loop)) errors <- sprintf(txt("loop"), paste(loop, collapse = .MO_ARROW))
     unname(errors)
 }
+
+# Constructs that SAM cannot use: it needs three indicators to estimate each
+# measurement model on its own.
+# ES: Constructos que SAM no puede usar: necesita tres indicadores.
+.mo_sam_short <- function(model) model$labels[model$used & lengths(model$vars) == 2]
 
 # Numeric data of the constructs in use, with Category A messages.
 # ES: Datos numéricos de los constructos en uso, con mensajes de Categoría A.

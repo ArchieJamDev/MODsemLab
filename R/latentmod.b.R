@@ -5,7 +5,7 @@
 #
 # Copyright (C) 2027 Arquímedes De León Chacón Chacón
 #
-# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# This file is part of MODsemLab, licensed under the GNU General Public
 # License, version 3 or later. See https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 
@@ -145,11 +145,18 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             lang <- private$.language()
             errors <- .mo_validate_model(model, lang)
             if (length(errors)) jmvcore::reject(paste(errors, collapse = "\n"))
-            prep <- .mo_prepare_data(self$data, model, self$options$missing, lang)
+            sam <- self$options$method == "sam"
+            if (sam && length(.mo_sam_short(model)))
+                jmvcore::reject(sprintf(private$.txt("errors", "sam_indicators"), paste(.mo_sam_short(model), collapse = ", ")))
+            if (sam && !any(lengths(model$vars) > 2 & model$used)) jmvcore::reject(private$.txt("errors", "sam_latent"))
+            # SAM has no standard errors with FIML, so it always uses complete cases
+            # ES: SAM no da errores estándar con FIML: usa siempre casos completos
+            missing <- if (sam) "listwise" else self$options$missing
+            prep <- .mo_prepare_data(self$data, model, missing, lang)
             if (length(prep$errors)) jmvcore::reject(paste(prep$errors, collapse = "\n"))
             input <- .mo_engine_input(model, prep$data)
             args <- list(estimator = self$options$estimator)
-            if (self$options$missing == "fiml") args$missing <- "fiml"
+            if (missing == "fiml") args$missing <- "fiml"
 
             private$.checkpoint()
             r <- .mo_capture(do.call(.mo_fit, c(list(input$data, input$constructs, input$paths, self$options$method), args)))
@@ -184,8 +191,10 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             n_ind <- lengths(model$vars)
             names_of <- function(which) paste(model$labels[which], collapse = ", ")
             if (any(!model$used)) add(sprintf(txt("unused"), names_of(!model$used)))
-            if (self$options$missing == "listwise" && prep$incomplete > 0)
-                add(sprintf(txt("listwise"), prep$incomplete, prep$total))
+            sam <- m$method == "sam"
+            if (prep$incomplete > 0 && (sam || self$options$missing == "listwise"))
+                add(sprintf(txt(if (sam) "listwise_sam" else "listwise"), prep$incomplete, prep$total))
+            if (sam && prep$used < 200) add(sprintf(txt(if (prep$used < 100) "sam_tiny" else "sam_small"), prep$used))
             if (any(model$used & n_ind == 1)) add(sprintf(txt("single"), names_of(model$used & n_ind == 1)))
             if (any(model$used & n_ind == 2)) add(sprintf(txt("two"), names_of(model$used & n_ind == 2)))
             products <- ncol(m$data) - sum(n_ind[model$used])
@@ -208,11 +217,12 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .fillModel = function(model, input, m, prep) {
             section <- self$results$modelSection
-            fit <- .mo_fit_indices(m$fit)
+            fit <- .mo_fit_indices(m)
             section$fit$setRow(rowNo = 1, values = fit)
-            section$fit$setNote("fit", sprintf(private$.txt("notes", "fit"), prep$used, self$options$estimator,
+            section$fit$setNote("fit", sprintf(private$.txt("notes", "fit"), prep$used, if (m$method == "sam") "ML" else self$options$estimator,
                                                private$.txt("labels", self$options$method)))
-            if (self$options$estimator == "MLR") section$fit$setNote("robust", private$.txt("notes", "fit_robust"))
+            if (m$method == "sam") section$fit$setNote("sam", private$.txt("notes", "fit_sam"))
+            else if (self$options$estimator == "MLR") section$fit$setNote("robust", private$.txt("notes", "fit_robust"))
             if (self$options$measurementTable) {
                 pe <- lavaan::parameterEstimates(m$fit, standardized = TRUE)
                 pe <- pe[pe$op == "=~", ]
@@ -223,7 +233,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         est = row$est, se = if (fixed) "" else row$se, z = if (fixed) "" else row$z,
                         p = if (fixed) "" else row$pvalue, std = row$std.all))
                 }
-                section$loadings$setNote("products", private$.txt("notes", "loadings"))
+                if (m$method != "sam") section$loadings$setNote("products", private$.txt("notes", "loadings"))
             }
             if (self$options$diagnosticsTable) for (v in unlist(model$vars[model$used])) {
                 shape <- .mo_shape(prep$data[[v]])
@@ -256,7 +266,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 e <- est[est$outcome == y & est$term == input$term[i], ]
                 values <- as.list(e[c("est", "se", "lower", "upper", "z", "p", "std")])
                 if (enough) {
-                    label <- paste0("b_", m$names[[y]], "_", m$names[[input$term[i]]])
+                    label <- .mo_coef(m, y, input$term[i])
                     a <- (1 - private$.level()) / 2
                     q <- stats::quantile(draws[, label], c(a, 1 - a), names = FALSE)
                     values$bootLower <- q[1]
@@ -306,7 +316,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 out$terms[[i]] <- list(t = t, test = test, slopes = slopes, jn = jn, share = share,
                                        path = paths[paths$outcome == y & paths$term == term, ])
             }
-            section$test$setNote("test", private$.txt("notes", "test"))
+            section$test$setNote("test", private$.txt("notes", if (m$method == "sam") "test_sam" else "test"))
             section$slopes$setNote("slopes", private$.txt("notes", "slopes"))
             section$jn$setNote("jn", private$.txt("notes", "jn"))
             out
@@ -335,8 +345,8 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 xlab = sprintf(lab("axis_value"), t$m), ylab = sprintf(lab("axis_slope"), t$x, t$to)))
         },
 
-        # The four methods, cached in the state of the table.
-        # ES: Los cuatro métodos, en caché en el estado de la tabla.
+        # Every method, cached in the state of the table.
+        # ES: Todos los métodos, en caché en el estado de la tabla.
         .fillCompare = function(model, input, args, m) {
             if (!self$options$compareMethods) return(NULL)
             section <- self$results$compareSection
@@ -346,15 +356,14 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     private$.checkpoint()
                     fit <- if (method == m$method) m else
                         .mo_capture(do.call(.mo_fit, c(list(input$data, input$constructs, input$paths, method), args)))$value
-                    ok <- !is.null(fit) && lavaan::lavInspect(fit$fit, "converged") &&
-                        isTRUE(.mo_capture(lavaan::lavInspect(fit$fit, "post.check"))$value)
-                    if (!ok) next
+                    if (is.null(fit) || !lavaan::lavInspect(fit$fit, "converged")) next
+                    ok <- isTRUE(.mo_capture(lavaan::lavInspect(fit$fit, "post.check"))$value)
                     est <- .mo_path_table(fit, private$.level())
                     for (i in seq_len(nrow(model$terms))) {
                         t <- private$.term(i)
                         term <- input$term[match(paste(t$to, t$from), paste(model$paths$to, model$paths$from))]
                         e <- est[est$outcome == input$ids[[t$to]] & est$term == term, ]
-                        rows <- rbind(rows, cbind(i = i, key = method, e[c("est", "se", "lower", "upper", "p", "std")]))
+                        rows <- rbind(rows, cbind(i = i, key = method, ok = ok, e[c("est", "se", "lower", "upper", "p", "std")]))
                     }
                 }
                 section$compare$setState(rows)
@@ -362,8 +371,13 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (i in seq_len(nrow(model$terms))) for (method in .MO_METHODS) {
                 row <- rows[rows$i == i & rows$key == method, ]
                 key <- paste(i, method)
-                if (NROW(row)) section$compare$setRow(rowKey = key, values = as.list(row[-(1:2)]))
-                else section$compare$addFootnote(rowKey = key, "est", private$.txt("notices", "compare_failed"))
+                if (NROW(row)) {
+                    section$compare$setRow(rowKey = key, values = as.list(row[-(1:3)]))
+                    if (!row$ok) section$compare$addFootnote(rowKey = key, "est", private$.txt("notices", "compare_improper"))
+                }
+                else section$compare$addFootnote(rowKey = key, "est", private$.txt("notices",
+                    if (method == "sam" && anyNA(input$data)) "sam_missing"
+                    else if (method == "sam" && length(.mo_sam_short(model))) "sam_two" else "compare_failed"))
             }
             if (NROW(rows)) {
                 plot <- rows
@@ -384,15 +398,25 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (opt$showMethodsText) {
                 txt <- function(key) private$.txt("methods", key)
                 version <- function(pkg) as.character(utils::packageVersion(pkg))
-                text <- c(sprintf(txt("main"), tolower(private$.txt("labels", opt$method)), version("lavaan"),
-                                  version("MODsemLab"), as.integer(prep$used), opt$estimator, txt(opt$missing)),
-                          sprintf(txt("probing"), format(private$.probe()), format(100 * private$.level())),
+                text <- c(if (opt$method == "sam")
+                              sprintf(txt("main_sam"), version("lavaan"), version("MODsemLab"), as.integer(prep$used))
+                          else sprintf(txt("main"), tolower(private$.txt("labels", opt$method)), version("lavaan"),
+                                       version("MODsemLab"), as.integer(prep$used), opt$estimator, txt(opt$missing)),
+                          sprintf(txt(if (opt$method == "sam") "probing_sam" else "probing"), format(private$.probe()), format(100 * private$.level())),
                           if (NROW(boot$draws) >= 50)
                               sprintf(txt("boot"), as.integer(private$.reps()), as.integer(opt$bootSeed)),
-                          if (opt$compareMethods) txt("compare"))
+                          if (NROW(evidence$compare))
+                              sprintf(txt("compare"), private$.others(evidence$compare)))
                 self$results$methodsText$setContent(.mo_md_escape(paste(text, collapse = " ")))
             }
             if (opt$showCode) self$results$code$setContent(.mo_code(m, model, input, private$.txt("code", "note")))
+        },
+
+        # The other methods that gave a result, as a list for the methods text.
+        # ES: Los demás métodos que dieron resultado, para el párrafo de métodos.
+        .others = function(rows) {
+            keys <- setdiff(unique(rows$key), self$options$method)
+            paste(vapply(keys, function(k) private$.txt("labels", k), ""), collapse = ", ")
         },
 
         .findings = function(fit, evidence) {
@@ -413,7 +437,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (yes) line <- paste(line,
                     sprintf(txt("slopes"), t$x, t$to, .mo_num(e$slopes$slopes$est[1]), t$m, .mo_num(e$slopes$slopes$est[3])),
                     sprintf(txt("jn"), .mo_num(100 * e$share, 0)))
-                rows <- evidence$compare[evidence$compare$i == i, ]
+                rows <- evidence$compare[evidence$compare$i == i & evidence$compare$ok, ]
                 if (NROW(rows) > 1) {
                     sig <- rows$p < alpha
                     name <- function(k) paste(vapply(rows$key[k], function(v) private$.txt("labels", v), ""), collapse = ", ")

@@ -12,6 +12,15 @@
         `issue`="2", 
         `pages`="1-36", 
         `url`="https://doi.org/10.18637/jss.v048.i02"), 
+    `rosseel_2025`=list(
+        `type`="article", 
+        `author`="Rosseel, Y., Burghgraeve, E., Loh, W. W., & Schermelleh-Engel, K.", 
+        `year`=2025, 
+        `title`="Structural after measurement (SAM) approaches for accommodating latent quadratic and interaction effects", 
+        `publisher`="Behavior Research Methods", 
+        `volume`="57", 
+        `pages`="101", 
+        `url`="https://doi.org/10.3758/s13428-024-02532-y"), 
     `lin_2010`=list(
         `type`="article", 
         `author`="Lin, G.-C., Wen, Z., Marsh, H. W., & Lin, H.-S.", 

@@ -77,7 +77,8 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "dblcent",
                     "rca",
                     "uca",
-                    "ca"),
+                    "ca",
+                    "sam"),
                 default="dblcent")
             private$..compareMethods <- jmvcore::OptionBool$new(
                 "compareMethods",
@@ -425,7 +426,8 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "lin_2010",
                                 "little_2006",
                                 "marsh_2004",
-                                "algina_2001"),
+                                "algina_2001",
+                                "rosseel_2025"),
                             clearWith=list(
                                 "constructs",
                                 "structural",
@@ -742,7 +744,8 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "lin_2010",
                                 "little_2006",
                                 "marsh_2004",
-                                "algina_2001"),
+                                "algina_2001",
+                                "rosseel_2025"),
                             clearWith=list(
                                 "constructs",
                                 "structural",
@@ -882,9 +885,9 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' Latent Moderation
 #'
 #' Interactions and quadratic effects between latent variables in 
-#' covariance-based SEM: four product-indicator methods compared side by side, 
-#' a test of each interaction, simple slopes, Johnson-Neyman regions and 
-#' plain-language interpretation.
+#' covariance-based SEM: four product-indicator methods and SAM compared side 
+#' by side, a test of each interaction, simple slopes, Johnson-Neyman regions 
+#' and plain-language interpretation.
 #' 
 #' @param data .
 #' @param constructs .
