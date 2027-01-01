@@ -1,0 +1,20 @@
+Package: MODsemLab
+Title: Latent Moderation Lab for jamovi
+Version: 0.9.0
+Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
+Description: A jamovi module for interactions and quadratic effects between
+    latent variables in covariance-based structural equation models. Four
+    product-indicator methods are estimated with lavaan and compared, with
+    simple slopes, Johnson-Neyman regions and plain-language guidance.
+License: AGPL (>= 3)
+Depends:
+    R (>= 4.3.0)
+Imports:
+    jmvcore (>= 28.3),
+    R6,
+    lavaan,
+    ggplot2,
+    patchwork,
+    stats,
+    utils
+Encoding: UTF-8

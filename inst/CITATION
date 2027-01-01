@@ -1,0 +1,12 @@
+# R provides `meta` (the parsed DESCRIPTION) when it reads this file.
+# ES: R entrega `meta` (el DESCRIPTION) al leer este archivo.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+
+bibentry(
+    bibtype = "Manual",
+    title = "MODsemLab: A jamovi Module for Latent Moderation in Structural Equation Models",
+    author = person("Arquímedes De León", "Chacón Chacón"),
+    year = "2027",
+    note = paste0("Version ", version, " [jamovi module]"),
+    url = "https://github.com/ArchieJamDev/MODsemLab"
+)

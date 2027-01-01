@@ -1,0 +1,218 @@
+# -----------------------------------------------------------------------------
+# MODsemLab
+# A jamovi module for latent moderation in covariance-based structural
+# equation modeling, with evidence-based methodological guidance.
+#
+# Copyright (C) 2027 Arquímedes De León Chacón Chacón
+#
+# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# License, version 3 or later. See https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+title: Latent Moderation
+name: latentmod
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: './latentmod.events::update'
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Constructs
+        children:
+          - type: ListBox
+            name: constructs
+            height: large
+            addButton: Add New Construct
+            events:
+              listItemAdded: './latentmod.events::onConstructsChanged'
+              listItemRemoved: './latentmod.events::onConstructsChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: constructName
+                  stretchFactor: 1
+                  margin: normal
+                  events:
+                    change: './latentmod.events::onConstructsChanged'
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: constructVars
+                  isTarget: true
+                  height: auto
+                  ghostText: drag indicators here
+                  events:
+                    listItemAdded: './latentmod.events::onConstructsChanged'
+                    listItemRemoved: './latentmod.events::onConstructsChanged'
+  - type: CollapseBox
+    label: Structural Model and Interactions
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: Supplier
+        label: Constructs
+        name: constructSupplier
+        format: term
+        persistentItems: true
+        stretchFactor: 1
+        events:
+          update: './latentmod.events::onUpdateConstructSupplier'
+          change: './latentmod.events::onSupplierChange'
+        children:
+          - type: TargetLayoutBox
+            label: Predictors of Each Construct
+            transferAction: interactions
+            children:
+              - type: ListBox
+                name: structural
+                height: large
+                selectable: true
+                templateName: linreg-block-template
+                template:
+                  type: LayoutBox
+                  margin: normal
+                  targetArea: true
+                  children:
+                    - type: Label
+                      label: ' '
+                      name: predictorHeader
+                      stretchFactor: 1
+                      margin: normal
+                    - type: ListBox
+                      name: predictorList
+                      isTarget: true
+                      valueFilter: unique
+                      height: auto
+                      ghostText: drag predictors here
+                      events:
+                        change: './latentmod.events::onPredictorsChanged'
+                      template:
+                        type: TermLabel
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: 'Interaction: select two constructs and move them together.'
+          - type: Label
+            label: 'The first is the predictor, the second the moderator.'
+          - type: CheckBox
+            name: swapRoles
+  - type: CollapseBox
+    label: Quadratic Effects
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: Supplier
+        label: Paths of the Model
+        name: pathSupplier
+        format: term
+        persistentItems: false
+        stretchFactor: 1
+        events:
+          update: './latentmod.events::onUpdatePathSupplier'
+          change: './latentmod.events::onSupplierChange'
+        children:
+          - type: TargetLayoutBox
+            label: With a Quadratic Effect
+            children:
+              - type: ListBox
+                name: quadratic
+                height: small
+                isTarget: true
+                valueFilter: unique
+                template:
+                  type: TermLabel
+  - type: CollapseBox
+    label: Estimation
+    collapsed: false
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: method
+          - type: CheckBox
+            name: compareMethods
+          - type: ComboBox
+            name: estimator
+          - type: ComboBox
+            name: missing
+          - type: TextBox
+            name: ciLevel
+            format: number
+  - type: CollapseBox
+    label: Bootstrap
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: bootstrap
+          - type: TextBox
+            name: bootReps
+            format: number
+            enable: (bootstrap)
+          - type: TextBox
+            name: bootSeed
+            format: number
+            enable: (bootstrap)
+  - type: CollapseBox
+    label: Tables and Plots
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        style: inline
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: Moderator
+            children:
+              - type: TextBox
+                name: probeSd
+                format: number
+          - type: Label
+            label: Tables
+            children:
+              - type: CheckBox
+                name: measurementTable
+              - type: CheckBox
+                name: diagnosticsTable
+          - type: Label
+            label: Plots
+            children:
+              - type: CheckBox
+                name: slopesPlot
+              - type: CheckBox
+                name: jnPlot
+  - type: CollapseBox
+    label: Interpretation and Reporting
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showInterpretation
+          - type: CheckBox
+            name: showHelp
+          - type: CheckBox
+            name: showMethodsText
+          - type: CheckBox
+            name: showCode

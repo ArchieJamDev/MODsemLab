@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "MODsemLab: A jamovi Module for Latent Moderation in Structural Equation Models"
+message: >
+  If you use MODsemLab in your research, please cite the software using the
+  metadata below, and cite lavaan and the methods it implements as listed in
+  docs/Bibliography.md.
+type: software
+authors:
+  - family-names: "Chacón Chacón"
+    given-names: "Arquímedes De León"
+    affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    orcid: "https://orcid.org/0000-0002-7014-7513"
+repository-code: "https://github.com/ArchieJamDev/MODsemLab"
+license: "AGPL-3.0-or-later"
+version: "0.9.0"
+keywords:
+  - jamovi
+  - latent moderation
+  - latent interactions
+  - structural equation modeling
+  - product indicators
+language: en

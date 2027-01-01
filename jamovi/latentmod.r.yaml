@@ -1,0 +1,523 @@
+# -----------------------------------------------------------------------------
+# MODsemLab
+# A jamovi module for latent moderation in covariance-based structural
+# equation modeling, with evidence-based methodological guidance.
+#
+# Copyright (C) 2027 Arquímedes De León Chacón Chacón
+#
+# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# License, version 3 or later. See https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+name: latentmod
+title: Latent Moderation
+jrs: '1.1'
+
+items:
+  - name: intro
+    title: Getting Started
+    type: Text
+
+  - name: interpretation
+    title: Key Findings
+    type: Text
+    visible: (showInterpretation)
+
+  - name: modelSection
+    title: Model
+    type: Group
+    items:
+      - name: modelGuide
+        title: How to Read the Model
+        type: Text
+        visible: (showHelp)
+
+      - name: model
+        title: Constructs
+        type: Table
+        rows: 0
+        refs:
+          - lavaan_pkg
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: construct
+            title: Construct
+            type: text
+          - name: indicators
+            title: Indicators
+            type: text
+          - name: role
+            title: Role
+            type: text
+          - name: predictors
+            title: Predicted by
+            type: text
+
+      - name: fit
+        title: Model Fit
+        type: Table
+        rows: 1
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: chisq
+            title: χ²
+            type: number
+          - name: df
+            title: df
+            type: integer
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+          - name: cfi
+            title: CFI
+            type: number
+          - name: tli
+            title: TLI
+            type: number
+          - name: rmsea
+            title: RMSEA
+            type: number
+          - name: lower
+            title: Lower
+            type: number
+            superTitle: RMSEA 90% CI
+          - name: upper
+            title: Upper
+            type: number
+            superTitle: RMSEA 90% CI
+          - name: srmr
+            title: SRMR
+            type: number
+
+      - name: loadings
+        title: Loadings
+        type: Table
+        rows: 0
+        visible: (measurementTable)
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: construct
+            title: Construct
+            type: text
+            combineBelow: true
+          - name: indicator
+            title: Indicator
+            type: text
+          - name: est
+            title: Estimate
+            type: number
+          - name: se
+            title: SE
+            type: number
+          - name: z
+            title: z
+            type: number
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+          - name: std
+            title: Standardized
+            type: number
+
+  - name: structuralSection
+    title: Structural Model
+    type: Group
+    items:
+      - name: pathsGuide
+        title: How to Read the Paths
+        type: Text
+        visible: (showHelp)
+
+      - name: paths
+        title: Path Coefficients
+        type: Table
+        rows: 0
+        refs:
+          - lin_2010
+          - little_2006
+          - marsh_2004
+          - algina_2001
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+          - bootstrap
+          - bootReps
+          - bootSeed
+        columns:
+          - name: to
+            title: Outcome
+            type: text
+            combineBelow: true
+          - name: from
+            title: Predictor
+            type: text
+          - name: est
+            title: Estimate
+            type: number
+          - name: se
+            title: SE
+            type: number
+          - name: lower
+            title: Lower
+            type: number
+            superTitle: Confidence Interval
+          - name: upper
+            title: Upper
+            type: number
+            superTitle: Confidence Interval
+          - name: z
+            title: z
+            type: number
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+          - name: std
+            title: Standardized
+            type: number
+          - name: bootLower
+            title: Lower
+            type: number
+            superTitle: Bootstrap CI
+            visible: (bootstrap)
+          - name: bootUpper
+            title: Upper
+            type: number
+            superTitle: Bootstrap CI
+            visible: (bootstrap)
+
+  - name: moderationSection
+    title: Moderation
+    type: Group
+    items:
+      - name: testGuide
+        title: How to Read the Test of the Interaction
+        type: Text
+        visible: (showHelp)
+
+      - name: test
+        title: Test of Each Interaction and Quadratic Effect
+        type: Table
+        rows: 0
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: to
+            title: Outcome
+            type: text
+            combineBelow: true
+          - name: term
+            title: Term
+            type: text
+          - name: chisq
+            title: Δχ²
+            type: number
+          - name: df
+            title: Δdf
+            type: integer
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+          - name: without
+            title: Without
+            type: number
+            superTitle: R²
+          - name: with
+            title: With
+            type: number
+            superTitle: R²
+          - name: delta
+            title: ΔR²
+            type: number
+          - name: f2
+            title: f²
+            type: number
+
+      - name: slopesGuide
+        title: How to Read the Simple Slopes
+        type: Text
+        visible: (showHelp)
+
+      - name: slopes
+        title: Simple Slopes
+        type: Table
+        rows: 0
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+          - probeSd
+        columns:
+          - name: effect
+            title: Effect
+            type: text
+            combineBelow: true
+          - name: level
+            title: Moderator at
+            type: text
+          - name: est
+            title: Slope
+            type: number
+          - name: se
+            title: SE
+            type: number
+          - name: lower
+            title: Lower
+            type: number
+            superTitle: Confidence Interval
+          - name: upper
+            title: Upper
+            type: number
+            superTitle: Confidence Interval
+          - name: z
+            title: z
+            type: number
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+
+      - name: jnGuide
+        title: How to Read the Johnson-Neyman Regions
+        type: Text
+        visible: (showHelp)
+
+      - name: jn
+        title: Johnson-Neyman Regions
+        type: Table
+        rows: 0
+        refs:
+          - johnson_1936
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: effect
+            title: Effect
+            type: text
+          - name: region
+            title: Effect Is Significant
+            type: text
+          - name: low
+            title: Lower
+            type: number
+            superTitle: Limits in SD
+          - name: high
+            title: Upper
+            type: number
+            superTitle: Limits in SD
+          - name: cases
+            title: Cases With a Significant Effect
+            type: number
+            format: pc
+
+      - name: slopesPlots
+        title: Simple Slopes
+        type: Array
+        items: 0
+        visible: (slopesPlot)
+        template:
+          title: $key
+          type: Image
+          width: 560
+          height: 380
+          renderFun: .plotSlopes
+          clearWith:
+            - constructs
+            - structural
+            - quadratic
+            - swapRoles
+            - method
+            - estimator
+            - missing
+            - ciLevel
+            - probeSd
+
+      - name: jnPlots
+        title: Johnson-Neyman
+        type: Array
+        items: 0
+        visible: (jnPlot)
+        template:
+          title: $key
+          type: Image
+          width: 560
+          height: 400
+          renderFun: .plotJn
+          clearWith:
+            - constructs
+            - structural
+            - quadratic
+            - swapRoles
+            - method
+            - estimator
+            - missing
+            - ciLevel
+
+  - name: compareSection
+    title: Comparison of Methods
+    type: Group
+    items:
+      - name: compareGuide
+        title: How to Read the Comparison
+        type: Text
+        visible: (showHelp && compareMethods)
+
+      - name: compare
+        title: Coefficient by Method
+        type: Table
+        rows: 0
+        visible: (compareMethods)
+        refs:
+          - lin_2010
+          - little_2006
+          - marsh_2004
+          - algina_2001
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: effect
+            title: Effect
+            type: text
+            combineBelow: true
+          - name: method
+            title: Method
+            type: text
+          - name: est
+            title: Estimate
+            type: number
+          - name: se
+            title: SE
+            type: number
+          - name: lower
+            title: Lower
+            type: number
+            superTitle: Confidence Interval
+          - name: upper
+            title: Upper
+            type: number
+            superTitle: Confidence Interval
+          - name: p
+            title: p
+            type: number
+            format: zto,pvalue
+          - name: std
+            title: Standardized
+            type: number
+
+      - name: comparePlot
+        title: Coefficient by Method
+        type: Image
+        visible: (compareMethods)
+        width: 560
+        height: 320
+        renderFun: .plotCompare
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - estimator
+          - missing
+          - ciLevel
+
+  - name: diagnosticsSection
+    title: Distribution of the Indicators
+    type: Group
+    items:
+      - name: shape
+        title: Skewness and Kurtosis
+        type: Table
+        rows: 0
+        visible: (diagnosticsTable)
+        clearWith:
+          - constructs
+          - structural
+          - quadratic
+          - swapRoles
+          - method
+          - estimator
+          - missing
+          - ciLevel
+        columns:
+          - name: variable
+            title: Variable
+            type: text
+          - name: missing
+            title: Missing
+            type: integer
+          - name: skew
+            title: Skewness
+            type: number
+          - name: kurtosis
+            title: Excess Kurtosis
+            type: number
+
+  - name: methodsText
+    title: Methods Paragraph
+    type: Text
+    visible: (showMethodsText)
+
+  - name: code
+    title: Equivalent R Code
+    type: Preformatted
+    visible: (showCode)
+...

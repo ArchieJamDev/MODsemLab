@@ -1,0 +1,6 @@
+^tests/js$
+^tools$
+^docs$
+^validation$
+^data-raw$
+^\.github$

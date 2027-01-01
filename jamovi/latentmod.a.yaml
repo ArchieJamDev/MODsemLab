@@ -1,0 +1,195 @@
+# -----------------------------------------------------------------------------
+# MODsemLab
+# A jamovi module for latent moderation in covariance-based structural
+# equation modeling, with evidence-based methodological guidance.
+#
+# Copyright (C) 2027 Arquímedes De León Chacón Chacón
+#
+# This file is part of MODsemLab, licensed under the GNU Affero General Public
+# License, version 3 or later. See https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+name: latentmod
+title: Latent Moderation
+menuGroup: MODsem Lab
+menuTitle: Latent Moderation
+version: '0.9.0'
+jas: '1.2'
+
+description:
+    main: >
+      Interactions and quadratic effects between latent variables in
+      covariance-based SEM: four product-indicator methods compared side by
+      side, a test of each interaction, simple slopes, Johnson-Neyman regions
+      and plain-language interpretation.
+
+options:
+  - name: data
+    type: Data
+
+  # Each item is a named construct with the indicators dragged into it. One
+  # indicator makes it an observed variable.
+  # ES: Cada ítem es un constructo con nombre y sus indicadores. Con un solo
+  # indicador es una variable observada.
+  - name: constructs
+    title: Constructs
+    type: Array
+    default:
+      - label: Construct 1
+        vars: []
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+        - name: vars
+          type: Variables
+          suggested:
+            - continuous
+            - ordinal
+          permitted:
+            - numeric
+
+  # One row per construct, in the order of the constructs with a name and an
+  # indicator; each row holds its predictors and interactions.
+  # jamovi/js/latentmod.events.js keeps the rows in step with the box.
+  # ES: Una fila por constructo; cada fila guarda sus predictores e
+  # interacciones. El JS mantiene las filas al día con la caja.
+  - name: structural
+    title: Structural Model
+    type: Array
+    default: []
+    template:
+      type: Terms
+
+  # Paths ("Predictor → Outcome") that also get a quadratic term.
+  # ES: Rutas que además llevan un término cuadrático.
+  - name: quadratic
+    title: Quadratic Effects
+    type: Terms
+    default: []
+
+  # The product is symmetric; which component is the moderator only decides how
+  # the interaction is probed and described.
+  # ES: El producto es simétrico; cuál componente es el moderador solo decide
+  # cómo se explora y se describe la interacción.
+  - name: swapRoles
+    title: Exchange predictor and moderator
+    type: Bool
+    default: false
+
+  # Double centering is the default: Lin et al. (2010) recommend it over mean
+  # centering and orthogonalizing.
+  # ES: El doble centrado es el valor por defecto (Lin et al., 2010).
+  - name: method
+    title: Method
+    type: List
+    options:
+      - title: Double centering
+        name: dblcent
+      - title: Residual centering
+        name: rca
+      - title: Unconstrained
+        name: uca
+      - title: Constrained
+        name: ca
+    default: dblcent
+
+  - name: compareMethods
+    title: Compare the four methods
+    type: Bool
+    default: false
+
+  # Products are never normal, so robust standard errors are the default.
+  # ES: Los productos nunca son normales: errores estándar robustos por defecto.
+  - name: estimator
+    title: Estimator
+    type: List
+    options:
+      - title: Robust maximum likelihood (MLR)
+        name: MLR
+      - title: Maximum likelihood (ML)
+        name: ML
+    default: MLR
+
+  - name: missing
+    title: Missing values
+    type: List
+    options:
+      - title: Exclude cases listwise
+        name: listwise
+      - title: Full information (FIML)
+        name: fiml
+    default: listwise
+
+  # No min/max: out-of-range numbers get a notice of the module, not an error
+  # that names the internal option (suite rule).
+  # ES: Sin min/max: un número fuera de rango recibe un aviso del módulo.
+  - name: ciLevel
+    title: Confidence level
+    type: Number
+    default: 0.95
+
+  - name: bootstrap
+    title: Run bootstrap
+    type: Bool
+    default: false
+
+  - name: bootReps
+    title: Resamples
+    type: Integer
+    default: 1000
+
+  - name: bootSeed
+    title: Seed
+    type: Integer
+    default: 2027
+
+  # Distance of the low and high values of the moderator from its mean.
+  # ES: Distancia de los valores bajo y alto del moderador a su media.
+  - name: probeSd
+    title: Low and high values, in SD
+    type: Number
+    default: 1
+
+  - name: measurementTable
+    title: Loadings
+    type: Bool
+    default: true
+
+  - name: diagnosticsTable
+    title: Distribution of the indicators
+    type: Bool
+    default: false
+
+  - name: slopesPlot
+    title: Simple slopes
+    type: Bool
+    default: true
+
+  - name: jnPlot
+    title: Johnson-Neyman
+    type: Bool
+    default: true
+
+  - name: showInterpretation
+    title: Interpretation
+    type: Bool
+    default: true
+
+  - name: showHelp
+    title: How to read each result
+    type: Bool
+    default: false
+
+  - name: showMethodsText
+    title: Methods paragraph
+    type: Bool
+    default: false
+
+  - name: showCode
+    title: Equivalent R code
+    type: Bool
+    default: false
+...

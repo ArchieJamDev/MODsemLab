@@ -1,0 +1,607 @@
+{
+    "code": "es",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n!=1);"
+            },
+            "'%s' appears in the structural model but is not defined as a construct with indicators.": [
+                "'%s' aparece en el modelo estructural, pero no está definido como constructo con indicadores."
+            ],
+            "'%s' cannot predict itself.": [
+                "'%s' no puede predecirse a sí mismo."
+            ],
+            "'%s' has %d value(s) of %s, far outside the range of its other values (%s to %s). If this is a missing-data code, declare it as missing in jamovi's data view (Setup > Missing values) and run the analysis again.": [
+                "'%s' tiene %d valor(es) de %s, muy fuera del rango de sus demás valores (%s a %s). Si es un código de dato perdido, decláralo como perdido en la vista de datos de jamovi (Configurar > Valores perdidos) y vuelve a ejecutar el análisis."
+            ],
+            "'%s' has the same value for every case, so it carries no information. Remove it from its construct.": [
+                "'%s' tiene el mismo valor en todos los casos, así que no aporta información. Quítala de su constructo."
+            ],
+            "'%s' is an indicator of more than one construct. Keep it in one of them.": [
+                "'%s' es indicador de más de un constructo. Déjala en uno solo."
+            ],
+            "'%s' is not numeric. Indicators must be numeric variables.": [
+                "'%s' no es numérica. Los indicadores deben ser variables numéricas."
+            ],
+            "%d of %d bootstrap resamples did not converge and were left out of the intervals.": [
+                "%d de %d remuestras bootstrap no convergieron y quedaron fuera de los intervalos."
+            ],
+            "%d of %d cases were excluded because of missing values. Full information (FIML) in Estimation uses them.": [
+                "Se excluyeron %d de %d casos por valores perdidos. Información completa (FIML), en Estimación, los aprovecha."
+            ],
+            "%s (distance from the mean)": [
+                "%s (distancia a la media)"
+            ],
+            "%s moderates the effect of %s on %s (b = %s, p %s). Adding the interaction explains a further %s%% of the variance of %s.": [
+                "%s modera el efecto de %s sobre %s (b = %s, p %s). Añadir la interacción explica un %s%% adicional de la varianza de %s."
+            ],
+            "%s on %s, along %s itself": [
+                "%s sobre %s, a lo largo de %s"
+            ],
+            "%s on %s, moderated by %s": [
+                "%s sobre %s, moderado por %s"
+            ],
+            "Above the limit": [
+                "Por encima del límite"
+            ],
+            "Add New Construct": [
+                "Agregar constructo"
+            ],
+            "At every value": [
+                "En todos los valores"
+            ],
+            "At no value": [
+                "En ningún valor"
+            ],
+            "Below the limit": [
+                "Por debajo del límite"
+            ],
+            "Between the limits": [
+                "Entre los límites"
+            ],
+            "Bootstrap": [
+                "Bootstrap"
+            ],
+            "Bootstrap CI": [
+                "IC bootstrap"
+            ],
+            "Cases are placed with their estimated scores on the moderator.": [
+                "Los casos se ubican con sus puntuaciones estimadas en el moderador."
+            ],
+            "Cases With a Significant Effect": [
+                "Casos con efecto significativo"
+            ],
+            "CFI": [
+                "CFI"
+            ],
+            "Coefficient by Method": [
+                "Coeficiente por método"
+            ],
+            "Compare the four methods": [
+                "Comparar los cuatro métodos"
+            ],
+            "Comparison of Methods": [
+                "Comparación de métodos"
+            ],
+            "Confidence Interval": [
+                "Intervalo de confianza"
+            ],
+            "Confidence level": [
+                "Nivel de confianza"
+            ],
+            "Constrained": [
+                "Restringido"
+            ],
+            "Construct": [
+                "Constructo"
+            ],
+            "Construct 1": [
+                "Constructo 1"
+            ],
+            "Constructs": [
+                "Constructos"
+            ],
+            "Constructs: give each construct a name and drag its indicators into it. Three or more indicators are advisable; a construct with one indicator is used as an observed variable, without correction for measurement error.": [
+                "Constructos: ponle nombre a cada constructo y arrastra sus indicadores dentro. Conviene tener tres o más indicadores; un constructo con un solo indicador se usa como variable observada, sin corregir el error de medida."
+            ],
+            "df": [
+                "gl"
+            ],
+            "Distribution of the indicators": [
+                "Distribución de los indicadores"
+            ],
+            "Distribution of the Indicators": [
+                "Distribución de los indicadores"
+            ],
+            "Double centering": [
+                "Doble centrado"
+            ],
+            "drag indicators here": [
+                "arrastra aquí los indicadores"
+            ],
+            "drag predictors here": [
+                "arrastra aquí los predictores"
+            ],
+            "Each interaction was tested with a chi-square difference test and probed with simple slopes at ±%s SD of the moderator and Johnson-Neyman regions, at a %s%% confidence level.": [
+                "Cada interacción se probó con una prueba de diferencia de chi-cuadrado y se exploró con pendientes simples a ±%s DE del moderador y regiones de Johnson-Neyman, con un nivel de confianza del %s%%."
+            ],
+            "Each row is the effect of the predictor when the moderator is low, at its mean or high. The last row of each effect compares high with low: it tests whether the slopes differ. One slope being significant and the other not is not evidence of moderation.": [
+                "Cada fila es el efecto del predictor cuando el moderador está bajo, en su media o alto. La última fila de cada efecto compara alto con bajo: prueba si las pendientes difieren. Que una pendiente sea significativa y la otra no lo sea no es evidencia de moderación."
+            ],
+            "Each term is tested against the same model with its coefficient fixed at zero.": [
+                "Cada término se prueba frente al mismo modelo con su coeficiente fijado en cero."
+            ],
+            "Effect": [
+                "Efecto"
+            ],
+            "Effect Is Significant": [
+                "El efecto es significativo"
+            ],
+            "Effect of %s on %s": [
+                "Efecto de %s sobre %s"
+            ],
+            "Equivalent R code": [
+                "Código R equivalente"
+            ],
+            "Equivalent R Code": [
+                "Código R equivalente"
+            ],
+            "Estimate": [
+                "Estimación"
+            ],
+            "Estimate and confidence interval": [
+                "Estimación e intervalo de confianza"
+            ],
+            "Estimation": [
+                "Estimación"
+            ],
+            "Estimator": [
+                "Estimador"
+            ],
+            "Every construct needs a name: one of the constructs has indicators but an empty name.": [
+                "Todo constructo necesita un nombre: uno de ellos tiene indicadores, pero el nombre está vacío."
+            ],
+            "Excess Kurtosis": [
+                "Curtosis en exceso"
+            ],
+            "Exchange predictor and moderator": [
+                "Intercambiar predictor y moderador"
+            ],
+            "Exclude cases listwise": [
+                "Excluir casos por lista"
+            ],
+            "f²": [
+                "f²"
+            ],
+            "For a quadratic effect, open Quadratic Effects and choose the path that may be curved.": [
+                "Para un efecto cuadrático, abre Efectos cuadráticos y elige la ruta que puede ser curva."
+            ],
+            "Full information (FIML)": [
+                "Información completa (FIML)"
+            ],
+            "full information maximum likelihood": [
+                "máxima verosimilitud con información completa"
+            ],
+            "Getting Started": [
+                "Primeros pasos"
+            ],
+            "High (+%s SD)": [
+                "Alto (+%s DE)"
+            ],
+            "High minus low": [
+                "Alto menos bajo"
+            ],
+            "How to read each result": [
+                "Cómo leer cada resultado"
+            ],
+            "How to Read the Comparison": [
+                "Cómo leer la comparación"
+            ],
+            "How to Read the Johnson-Neyman Regions": [
+                "Cómo leer las regiones de Johnson-Neyman"
+            ],
+            "How to Read the Model": [
+                "Cómo leer el modelo"
+            ],
+            "How to Read the Paths": [
+                "Cómo leer las rutas"
+            ],
+            "How to Read the Simple Slopes": [
+                "Cómo leer las pendientes simples"
+            ],
+            "How to Read the Test of the Interaction": [
+                "Cómo leer la prueba de la interacción"
+            ],
+            "Indicator": [
+                "Indicador"
+            ],
+            "Indicators": [
+                "Indicadores"
+            ],
+            "Instead of choosing values of the moderator, this technique finds where the effect starts or stops being significant. A region with few or no cases has no practical meaning, so check the percentage of cases.": [
+                "En lugar de elegir valores del moderador, esta técnica encuentra dónde el efecto empieza o deja de ser significativo. Una región con pocos casos o sin ellos no tiene significado práctico, así que revisa el porcentaje de casos."
+            ],
+            "Interaction: select two constructs and move them together.": [
+                "Interacción: selecciona dos constructos y muévelos juntos."
+            ],
+            "Interactions and quadratic effects between latent variables in covariance-based SEM: four product-indicator methods compared side by side, a test of each interaction, simple slopes, Johnson-Neyman regions and plain-language interpretation.": [
+                "Interacciones y efectos cuadráticos entre variables latentes en SEM basado en covarianzas: cuatro métodos de indicadores producto comparados lado a lado, una prueba de cada interacción, pendientes simples, regiones de Johnson-Neyman e interpretación en lenguaje claro."
+            ],
+            "Interpretation": [
+                "Interpretación"
+            ],
+            "Interpretation and Reporting": [
+                "Interpretación e informe"
+            ],
+            "Job demands, simulated (n=500)": [
+                "Demandas laborales, simulado (n=500)"
+            ],
+            "Johnson-Neyman": [
+                "Johnson-Neyman"
+            ],
+            "Johnson-Neyman Regions": [
+                "Regiones de Johnson-Neyman"
+            ],
+            "Key Findings": [
+                "Hallazgos principales"
+            ],
+            "Latent": [
+                "Latente"
+            ],
+            "Latent Moderation": [
+                "Moderación latente"
+            ],
+            "Latent moderation asks whether the effect of one construct on another changes with the level of a third one (the moderator), correcting for measurement error. A quadratic effect asks whether an effect changes along the predictor itself.": [
+                "La moderación latente pregunta si el efecto de un constructo sobre otro cambia según el nivel de un tercero (el moderador), corrigiendo el error de medida. Un efecto cuadrático pregunta si un efecto cambia a lo largo del propio predictor."
+            ],
+            "Latent Moderation Lab": [
+                "Laboratorio de moderación latente"
+            ],
+            "Latent moderation was estimated with a covariance-based structural equation model and product indicators built by %s, using all pairs of indicators, in lavaan %s (Rosseel, 2012) through MODsemLab %s. The sample had %d cases. The estimator was %s, and missing values were handled by %s.": [
+                "La moderación latente se estimó con un modelo de ecuaciones estructurales basado en covarianzas e indicadores producto construidos por %s, usando todos los pares de indicadores, en lavaan %s (Rosseel, 2012) mediante MODsemLab %s. La muestra tuvo %d casos. El estimador fue %s y los valores perdidos se trataron con %s."
+            ],
+            "lavaan: %s": [
+                "lavaan: %s"
+            ],
+            "Limits in SD": [
+                "Límites en DE"
+            ],
+            "listwise deletion": [
+                "eliminación por lista"
+            ],
+            "Loadings": [
+                "Cargas"
+            ],
+            "Low (-%s SD)": [
+                "Bajo (-%s DE)"
+            ],
+            "Low and high values, in SD": [
+                "Valores bajo y alto, en DE"
+            ],
+            "Lower": [
+                "Inferior"
+            ],
+            "Maximum likelihood (ML)": [
+                "Máxima verosimilitud (ML)"
+            ],
+            "Mean": [
+                "Media"
+            ],
+            "Method": [
+                "Método"
+            ],
+            "Methods paragraph": [
+                "Párrafo de métodos"
+            ],
+            "Methods Paragraph": [
+                "Párrafo de métodos"
+            ],
+            "Missing": [
+                "Perdidos"
+            ],
+            "Missing values": [
+                "Valores perdidos"
+            ],
+            "Model": [
+                "Modelo"
+            ],
+            "Model Fit": [
+                "Ajuste del modelo"
+            ],
+            "Moderation": [
+                "Moderación"
+            ],
+            "Moderator": [
+                "Moderador"
+            ],
+            "Moderator at": [
+                "Moderador en"
+            ],
+            "MODsem Lab": [
+                "MODsem Lab"
+            ],
+            "MODsemLab estimates interactions and quadratic effects between latent variables in covariance-based structural equation models. It offers four product-indicator methods (double centering, residual centering, unconstrained and constrained) and compares them in one run, with simple slopes, Johnson-Neyman regions and plain-language guidance. Models are built from boxes, never typed, and validated before estimation.": [
+                "MODsemLab estima interacciones y efectos cuadráticos entre variables latentes en modelos de ecuaciones estructurales basados en covarianzas. Ofrece cuatro métodos de indicadores producto (doble centrado, centrado residual, no restringido y restringido) y los compara en una sola ejecución, con pendientes simples, regiones de Johnson-Neyman y guía en lenguaje claro. Los modelos se arman con cajas, nunca se escriben, y se validan antes de estimar."
+            ],
+            "N = %d. Estimator: %s. Method: %s.": [
+                "N = %d. Estimador: %s. Método: %s."
+            ],
+            "Next: add an interaction or a quadratic effect. This module estimates models with at least one of them.": [
+                "Siguiente paso: añade una interacción o un efecto cuadrático. Este módulo estima modelos que tengan al menos uno."
+            ],
+            "Next: define the constructs of the model, with their indicators.": [
+                "Siguiente paso: define los constructos del modelo, con sus indicadores."
+            ],
+            "Next: drag predictors into the row of the outcome.": [
+                "Siguiente paso: arrastra predictores a la fila del resultado."
+            ],
+            "Not computable with these data: the model did not converge or its solution is not admissible.": [
+                "No se puede calcular con estos datos: el modelo no convergió o su solución no es admisible."
+            ],
+            "Not connected to the structural model, so left out of the analysis: %s.": [
+                "Sin conexión con el modelo estructural, así que quedan fuera del análisis: %s."
+            ],
+            "Not significant": [
+                "No significativo"
+            ],
+            "Observed": [
+                "Observada"
+            ],
+            "Only %d cases can be used, too few to estimate the model. Check the missing values.": [
+                "Solo se pueden usar %d casos, muy pocos para estimar el modelo. Revisa los valores perdidos."
+            ],
+            "Only two indicators: %s. The construct may be poorly identified; three or more are advisable.": [
+                "Solo dos indicadores: %s. El constructo puede quedar mal identificado; conviene tener tres o más."
+            ],
+            "Outcome": [
+                "Resultado"
+            ],
+            "Outside the limits": [
+                "Fuera de los límites"
+            ],
+            "Path Coefficients": [
+                "Coeficientes de ruta"
+            ],
+            "Paths of the Model": [
+                "Rutas del modelo"
+            ],
+            "Percentile bootstrap intervals used %d resamples (seed %d), rebuilding the product indicators in each one.": [
+                "Los intervalos bootstrap percentiles usaron %d remuestras (semilla %d), rehaciendo los indicadores producto en cada una."
+            ],
+            "Percentile intervals from %d resamples, seed %d.": [
+                "Intervalos percentiles con %d remuestras, semilla %d."
+            ],
+            "Plots": [
+                "Gráficos"
+            ],
+            "Predicted by": [
+                "Predicho por"
+            ],
+            "Predictor": [
+                "Predictor"
+            ],
+            "Predictors of Each Construct": [
+                "Predictores de cada constructo"
+            ],
+            "Quadratic Effects": [
+                "Efectos cuadráticos"
+            ],
+            "R²": [
+                "R²"
+            ],
+            "Resamples": [
+                "Remuestras"
+            ],
+            "Residual centering": [
+                "Centrado residual"
+            ],
+            "RMSEA": [
+                "RMSEA"
+            ],
+            "RMSEA 90% CI": [
+                "IC 90% del RMSEA"
+            ],
+            "Robust (scaled) statistics.": [
+                "Estadísticos robustos (escalados)."
+            ],
+            "Robust maximum likelihood (MLR)": [
+                "Máxima verosimilitud robusta (MLR)"
+            ],
+            "Role": [
+                "Rol"
+            ],
+            "Run bootstrap": [
+                "Ejecutar bootstrap"
+            ],
+            "SE": [
+                "EE"
+            ],
+            "Seed": [
+                "Semilla"
+            ],
+            "Significant": [
+                "Significativo"
+            ],
+            "Simple slopes": [
+                "Pendientes simples"
+            ],
+            "Simple Slopes": [
+                "Pendientes simples"
+            ],
+            "Simulated employees with a known population model: support weakens the effect of demands on exhaustion, exhaustion raises turnover intention and autonomy has a quadratic effect on engagement; CC0 - see data/README.md": [
+                "Empleados simulados con un modelo poblacional conocido: el apoyo debilita el efecto de las demandas sobre el agotamiento, el agotamiento aumenta la intención de irse y la autonomía tiene un efecto cuadrático sobre el compromiso; CC0 - ver data/README.md"
+            ],
+            "Skewness": [
+                "Asimetría"
+            ],
+            "Skewness and Kurtosis": [
+                "Asimetría y curtosis"
+            ],
+            "Slope": [
+                "Pendiente"
+            ],
+            "SRMR": [
+                "SRMR"
+            ],
+            "Standardized": [
+                "Estandarizado"
+            ],
+            "Standardized interactions use the SDs of their two components (Wen et al., 2010), not the SD of the product.": [
+                "Las interacciones estandarizadas usan las DE de sus dos componentes (Wen et al., 2010), no la DE del producto."
+            ],
+            "Structural Model": [
+                "Modelo estructural"
+            ],
+            "Structural Model and Interactions": [
+                "Modelo estructural e interacciones"
+            ],
+            "Structural Model and Interactions: each construct has a row. Drag its predictors into the row. For an interaction, select two predictors and move them together.": [
+                "Modelo estructural e interacciones: cada constructo tiene una fila. Arrastra sus predictores a la fila. Para una interacción, selecciona dos predictores y muévelos juntos."
+            ],
+            "Tables": [
+                "Tablas"
+            ],
+            "Tables and Plots": [
+                "Tablas y gráficos"
+            ],
+            "Term": [
+                "Término"
+            ],
+            "Test of Each Interaction and Quadratic Effect": [
+                "Prueba de cada interacción y efecto cuadrático"
+            ],
+            "The analysis was repeated with the other three product-indicator methods to assess its robustness.": [
+                "El análisis se repitió con los otros tres métodos de indicadores producto para evaluar su solidez."
+            ],
+            "The chi-square difference compares the model with and without the term. ΔR² is the extra variance of the outcome that the term explains, and f² expresses it relative to the unexplained variance. Interaction effects are usually small: look at the change in the slopes before calling one unimportant.": [
+                "La diferencia de chi-cuadrado compara el modelo con el término y sin él. ΔR² es la varianza adicional del resultado que explica el término, y f² la expresa en relación con la varianza no explicada. Los efectos de interacción suelen ser pequeños: mira cuánto cambian las pendientes antes de decir que uno no importa."
+            ],
+            "The confidence level must be between 0.50 and 0.999. 0.95 was used.": [
+                "El nivel de confianza debe estar entre 0.50 y 0.999. Se usó 0.95."
+            ],
+            "The data frame must be called `data`.": [
+                "El marco de datos debe llamarse `data`."
+            ],
+            "The distance of the low and high values must be between 0.1 and 3 SD. 1 SD was used.": [
+                "La distancia de los valores bajo y alto debe estar entre 0.1 y 3 DE. Se usó 1 DE."
+            ],
+            "The effect is significant for %s%% of the cases.": [
+                "El efecto es significativo para el %s%% de los casos."
+            ],
+            "The effect of %s on %s is %s at low values of %s and %s at high values.": [
+                "El efecto de %s sobre %s es %s con valores bajos de %s y %s con valores altos."
+            ],
+            "The effect of %s on %s is curved (b = %s, p %s). The quadratic term explains a further %s%% of the variance of %s.": [
+                "El efecto de %s sobre %s es curvo (b = %s, p %s). El término cuadrático explica un %s%% adicional de la varianza de %s."
+            ],
+            "The first is the predictor, the second the moderator.": [
+                "El primero es el predictor y el segundo el moderador."
+            ],
+            "The fit indices say whether the whole model, product indicators included, reproduces the data. CFI and TLI near .95 and RMSEA and SRMR under .06 to .08 are usual guidelines, not strict limits. Loadings show how well each indicator represents its construct. The fit does not test the interaction.": [
+                "Los índices de ajuste dicen si el modelo completo, con los indicadores producto, reproduce los datos. CFI y TLI cerca de .95 y RMSEA y SRMR por debajo de .06 a .08 son guías habituales, no límites estrictos. Las cargas muestran qué tan bien representa cada indicador a su constructo. El ajuste no prueba la interacción."
+            ],
+            "The fit is below common guidelines (%s). Review the measurement model before interpreting the interaction.": [
+                "El ajuste está por debajo de las guías habituales (%s). Revisa el modelo de medida antes de interpretar la interacción."
+            ],
+            "The four methods build the product indicators differently. Similar estimates support the conclusion. A method that departs from the others is a reason to check the distribution of the indicators: the constrained method assumes normal constructs, and double centering is the most robust to departures from it.": [
+                "Los cuatro métodos construyen los indicadores producto de formas distintas. Si las estimaciones se parecen, la conclusión sale reforzada. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
+            ],
+            "The interaction %s has more than two constructs. MODsemLab estimates two-way interactions; build it from two constructs.": [
+                "La interacción %s tiene más de dos constructos. MODsemLab estima interacciones de dos vías; ármala con dos constructos."
+            ],
+            "The interaction %s predicts %s, but %s is not also a predictor of %s. Add the main effect of each component: without it, the interaction cannot be read as moderation.": [
+                "La interacción %s predice %s, pero %s no es también predictor de %s. Añade el efecto principal de cada componente: sin él, la interacción no se puede leer como moderación."
+            ],
+            "The interaction %s predicts %s, one of its own components. An interaction must predict a different construct.": [
+                "La interacción %s predice %s, uno de sus propios componentes. Una interacción debe predecir un constructo distinto."
+            ],
+            "The loadings of the product indicators are not listed; the equivalent R code shows them.": [
+                "Las cargas de los indicadores producto no se listan; el código R equivalente las muestra."
+            ],
+            "The methods compared lead to the same conclusion about %s.": [
+                "Los métodos comparados llevan a la misma conclusión sobre %s."
+            ],
+            "The methods do not agree about %s: it is significant with %s and not with %s. Report this; the conclusion depends on the method.": [
+                "Los métodos no coinciden sobre %s: es significativa con %s y no con %s. Infórmalo; la conclusión depende del método."
+            ],
+            "The model could not be estimated: %s": [
+                "No se pudo estimar el modelo: %s"
+            ],
+            "The model did not converge, so there are no trustworthy results to report. Try another method, check that the indicators of each construct correlate, or simplify the model.": [
+                "El modelo no convergió, así que no hay resultados confiables que mostrar. Prueba otro método, revisa que los indicadores de cada constructo correlacionen o simplifica el modelo."
+            ],
+            "The model fits acceptably by common guidelines (CFI ≥ .90, RMSEA ≤ .08, SRMR ≤ .08).": [
+                "El modelo ajusta de forma aceptable según las guías habituales (CFI ≥ .90, RMSEA ≤ .08, SRMR ≤ .08)."
+            ],
+            "The model has %d product indicators for %d cases. Results can be unstable; fewer indicators per construct or more cases would help.": [
+                "El modelo tiene %d indicadores producto para %d casos. Los resultados pueden ser inestables; ayudaría tener menos indicadores por constructo o más casos."
+            ],
+            "The moderator '%s' has only two values. The slope at each value is meaningful; the values between them, and the Johnson-Neyman regions, are not.": [
+                "El moderador '%s' tiene solo dos valores. La pendiente en cada valor tiene sentido; los valores intermedios y las regiones de Johnson-Neyman, no."
+            ],
+            "The name '%s' is used for more than one construct. Give each construct a different name.": [
+                "El nombre '%s' se usa en más de un constructo. Dale a cada constructo un nombre distinto."
+            ],
+            "The number of resamples must be between 100 and 10000. 1000 was used.": [
+                "El número de remuestras debe estar entre 100 y 10000. Se usaron 1000."
+            ],
+            "The SD is the one of the moderator in the model; the other predictors are at their mean.": [
+                "La DE es la del moderador en el modelo; los demás predictores están en su media."
+            ],
+            "The solution is not admissible (for example, a negative variance). Do not interpret it before finding the cause: a weak indicator, a small sample or too complex a model.": [
+                "La solución no es admisible (por ejemplo, una varianza negativa). No la interpretes antes de encontrar la causa: un indicador débil, una muestra pequeña o un modelo demasiado complejo."
+            ],
+            "The structural model has a loop (%s). Remove one path of the loop.": [
+                "El modelo estructural tiene un ciclo (%s). Quita una de sus rutas."
+            ],
+            "There is no evidence of a curved effect of %s on %s (b = %s, p %s).": [
+                "No hay evidencia de un efecto curvo de %s sobre %s (b = %s, p %s)."
+            ],
+            "There is no evidence that %s moderates the effect of %s on %s (b = %s, p %s). This does not prove that the effect is constant: interactions need large samples to be detected.": [
+                "No hay evidencia de que %s modere el efecto de %s sobre %s (b = %s, p %s). Esto no demuestra que el efecto sea constante: las interacciones necesitan muestras grandes para detectarse."
+            ],
+            "TLI": [
+                "TLI"
+            ],
+            "Too few bootstrap resamples converged to give intervals.": [
+                "Convergieron muy pocas remuestras bootstrap para dar intervalos."
+            ],
+            "Unconstrained": [
+                "No restringido"
+            ],
+            "Upper": [
+                "Superior"
+            ],
+            "Used as an observed variable, without correction for measurement error, because it has one indicator: %s.": [
+                "Se usan como variable observada, sin corregir el error de medida, porque tienen un solo indicador: %s."
+            ],
+            "Variable": [
+                "Variable"
+            ],
+            "With": [
+                "Con el término"
+            ],
+            "With a Quadratic Effect": [
+                "Con efecto cuadrático"
+            ],
+            "With an interaction in the model, the path of each component is its effect when the other component is at its mean. It is not an overall effect, so read it together with the simple slopes.": [
+                "Con una interacción en el modelo, la ruta de cada componente es su efecto cuando el otro componente está en su media. No es un efecto general, así que léela junto con las pendientes simples."
+            ],
+            "Without": [
+                "Sin el término"
+            ],
+            "Δdf": [
+                "Δgl"
+            ],
+            "ΔR²": [
+                "ΔR²"
+            ],
+            "Δχ²": [
+                "Δχ²"
+            ]
+        }
+    }
+}
