@@ -101,6 +101,9 @@
             axis_value = .("%s (distance from the mean)"),
             axis_slope = .("Effect of %s on %s"),
             axis_estimate = .("Estimate and confidence interval"),
+            diagram_std = .("Standardized coefficients."),
+            diagram_est = .("Unstandardized coefficients."),
+            diagram_note = .("* p < %s; dashed arrows are not significant. An arrow that ends on a path is a moderation. Covariances, residuals and product indicators are not drawn."),
             significant = .("Significant"),
             not_significant = .("Not significant")
         ),

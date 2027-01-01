@@ -19,4 +19,5 @@ Without modsem installed, `test-modsem.R` is skipped.
 if an entry is empty or its placeholders change order.
 
 **Try the panel without a desktop jamovi.** `tests/ui/probe.py` builds a model in
-the jamovi docker image with a headless browser and saves screenshots.
+the jamovi docker image with a headless browser and saves screenshots;
+`tests/ui/probe_labels.py` opens every box and reports the texts that do not fit.

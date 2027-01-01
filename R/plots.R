@@ -59,7 +59,7 @@
         ggplot2::geom_hline(yintercept = 0, colour = theme$color[1], linetype = "dashed") +
         ggplot2::geom_line(colour = theme$color[1], linewidth = 1) +
         ggtheme +
-        ggplot2::scale_fill_manual(values = stats::setNames(col, state$labels), name = NULL, drop = FALSE) +
+        ggplot2::scale_fill_manual(values = stats::setNames(col, state$labels), name = NULL) +
         ggplot2::labs(x = NULL, y = .mo_wrap(state$ylab)) + ggplot2::theme(legend.position = "top")
     if (length(state$limits))
         top <- top + ggplot2::geom_vline(xintercept = state$limits, colour = theme$color[1], linetype = "dotted")

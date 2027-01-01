@@ -46,3 +46,16 @@ test_that("SAM's limits are explained", {
                   constructs = list(DEMANDS, SUPPORT, list(label = "G", vars = list("g")), EXHAUSTION))
     expect_false(anyNA(r$structuralSection$paths$asDF$se))
 })
+
+test_that("the loadings of SAM are those of one factor model per construct", {
+    l <- moderate(method = "sam")$modelSection$loadings$asDF
+    one <- lapply(c("dem", "sup", "exh"), function(p) {
+        v <- paste0(p, 1:3)
+        e <- lavaan::parameterEstimates(lavaan::cfa(paste("f =~", paste(v, collapse = "+")), demands), standardized = TRUE)
+        e[e$op == "=~", ]
+    })
+    one <- do.call(rbind, one); free <- one$se > 0
+    expect_equal(l$est, one$est, tolerance = 1e-4)
+    expect_equal(l$std, one$std.all, tolerance = 1e-4)
+    expect_equal(as.numeric(l$se[free]), one$se[free], tolerance = 1e-3)
+})

@@ -149,7 +149,7 @@ test_that("plots draw", {
     file <- withr::local_tempfile(fileext = ".png")
     grDevices::png(file)
     m <- r$moderationSection
-    for (image in c(m$slopesPlots$items, m$jnPlots$items, list(r$compareSection$comparePlot)))
+    for (image in c(list(r$diagram), m$slopesPlots$items, m$jnPlots$items, list(r$compareSection$comparePlot)))
         expect_no_error(utils::capture.output(print(image)))
     grDevices::dev.off()
 })
@@ -167,4 +167,34 @@ test_that("the report follows jamovi's language", {
     expect_match(r$interpretation$content, "Support modera el efecto de Demands")
     expect_equal(r$modelSection$model$asDF$role[1], "Latente")
     expect_error(moderate(data = demands[1:5, ]), "muy pocos para estimar")
+})
+
+test_that("the diagram shows the numbers of the tables", {
+    r <- moderate(quadratic = list("Demands \u2192 Exhaustion"))
+    s <- r$diagram$state
+    label <- vapply(s$arrows, `[[`, "", "label"); kind <- vapply(s$arrows, `[[`, "", "kind")
+    p <- r$structuralSection$paths$asDF
+    shown <- function(k) as.numeric(gsub("\u2212", "-", sub("\\*$", "", sub("^.*: ", "", label[kind == k]))))
+    expect_equal(shown("path"), round(p$std[p$from %in% c("Demands", "Support")], 2))
+    expect_equal(shown("moderation"), round(p$std[grepl("\u00d7", p$from)], 2))
+    expect_equal(shown("quadratic"), round(p$std[grepl("\u00b2", p$from)], 2))
+    expect_equal(sort(shown("loading")), sort(round(r$modelSection$loadings$asDF$std, 2)))
+    # no two nodes overlap
+    n <- s$nodes
+    for (i in 2:nrow(n)) for (j in seq_len(i - 1))
+        expect_true(abs(n$x[i] - n$x[j]) >= n$rx[i] + n$rx[j] || abs(n$y[i] - n$y[j]) >= n$ry[i] + n$ry[j])
+    expect_lt(nrow(moderate(diagramIndicators = FALSE)$diagram$state$nodes), nrow(n))
+    expect_false(moderate(pathDiagram = FALSE)$diagram$visible)
+})
+
+test_that("the diagram is drawn for every method and with observed variables", {
+    observed <- list(DEMANDS, construct("Support", "sup", 1), EXHAUSTION)
+    runs <- c(lapply(.MO_METHODS, function(m) moderate(method = m)),
+              list(moderate(constructs = observed), moderate(diagramValues = "est")))
+    for (r in runs) {
+        s <- r$diagram$state
+        expect_false(any(grepl("NA", vapply(s$arrows, `[[`, "", "label"))))
+        expect_equal(sum(vapply(s$arrows, `[[`, "", "kind") == "moderation"), 1)
+        expect_s3_class(.mo_plot_diagram(s, list(fill = c("#FFFFFF", "#9FC5E8"), color = c("#333333", "#6D9EEB"))), "ggplot")
+    }
 })

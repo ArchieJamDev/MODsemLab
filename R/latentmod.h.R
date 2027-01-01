@@ -22,6 +22,9 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             probeSd = 1,
             measurementTable = TRUE,
             diagnosticsTable = FALSE,
+            pathDiagram = TRUE,
+            diagramIndicators = TRUE,
+            diagramValues = "std",
             slopesPlot = TRUE,
             jnPlot = TRUE,
             showInterpretation = TRUE,
@@ -126,6 +129,21 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "diagnosticsTable",
                 diagnosticsTable,
                 default=FALSE)
+            private$..pathDiagram <- jmvcore::OptionBool$new(
+                "pathDiagram",
+                pathDiagram,
+                default=TRUE)
+            private$..diagramIndicators <- jmvcore::OptionBool$new(
+                "diagramIndicators",
+                diagramIndicators,
+                default=TRUE)
+            private$..diagramValues <- jmvcore::OptionList$new(
+                "diagramValues",
+                diagramValues,
+                options=list(
+                    "std",
+                    "est"),
+                default="std")
             private$..slopesPlot <- jmvcore::OptionBool$new(
                 "slopesPlot",
                 slopesPlot,
@@ -166,6 +184,9 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..probeSd)
             self$.addOption(private$..measurementTable)
             self$.addOption(private$..diagnosticsTable)
+            self$.addOption(private$..pathDiagram)
+            self$.addOption(private$..diagramIndicators)
+            self$.addOption(private$..diagramValues)
             self$.addOption(private$..slopesPlot)
             self$.addOption(private$..jnPlot)
             self$.addOption(private$..showInterpretation)
@@ -189,6 +210,9 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         probeSd = function() private$..probeSd$value,
         measurementTable = function() private$..measurementTable$value,
         diagnosticsTable = function() private$..diagnosticsTable$value,
+        pathDiagram = function() private$..pathDiagram$value,
+        diagramIndicators = function() private$..diagramIndicators$value,
+        diagramValues = function() private$..diagramValues$value,
         slopesPlot = function() private$..slopesPlot$value,
         jnPlot = function() private$..jnPlot$value,
         showInterpretation = function() private$..showInterpretation$value,
@@ -211,6 +235,9 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..probeSd = NA,
         ..measurementTable = NA,
         ..diagnosticsTable = NA,
+        ..pathDiagram = NA,
+        ..diagramIndicators = NA,
+        ..diagramValues = NA,
         ..slopesPlot = NA,
         ..jnPlot = NA,
         ..showInterpretation = NA,
@@ -225,6 +252,7 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         intro = function() private$.items[["intro"]],
         interpretation = function() private$.items[["interpretation"]],
+        diagram = function() private$.items[["diagram"]],
         modelSection = function() private$.items[["modelSection"]],
         structuralSection = function() private$.items[["structuralSection"]],
         moderationSection = function() private$.items[["moderationSection"]],
@@ -248,6 +276,25 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="interpretation",
                 title="Key Findings",
                 visible="(showInterpretation)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="diagram",
+                title="Path Diagram",
+                visible="(pathDiagram)",
+                width=700,
+                height=400,
+                renderFun=".plotDiagram",
+                clearWith=list(
+                    "constructs",
+                    "structural",
+                    "quadratic",
+                    "swapRoles",
+                    "method",
+                    "estimator",
+                    "missing",
+                    "ciLevel",
+                    "diagramIndicators",
+                    "diagramValues")))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
@@ -905,6 +952,9 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param probeSd .
 #' @param measurementTable .
 #' @param diagnosticsTable .
+#' @param pathDiagram .
+#' @param diagramIndicators .
+#' @param diagramValues .
 #' @param slopesPlot .
 #' @param jnPlot .
 #' @param showInterpretation .
@@ -915,6 +965,7 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' \tabular{llllll}{
 #'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$diagram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$modelSection$modelGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$modelSection$model} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$modelSection$fit} \tab \tab \tab \tab \tab a table \cr
@@ -956,6 +1007,9 @@ latentmod <- function(
     probeSd = 1,
     measurementTable = TRUE,
     diagnosticsTable = FALSE,
+    pathDiagram = TRUE,
+    diagramIndicators = TRUE,
+    diagramValues = "std",
     slopesPlot = TRUE,
     jnPlot = TRUE,
     showInterpretation = TRUE,
@@ -988,6 +1042,9 @@ latentmod <- function(
         probeSd = probeSd,
         measurementTable = measurementTable,
         diagnosticsTable = diagnosticsTable,
+        pathDiagram = pathDiagram,
+        diagramIndicators = diagramIndicators,
+        diagramValues = diagramValues,
         slopesPlot = slopesPlot,
         jnPlot = jnPlot,
         showInterpretation = showInterpretation,

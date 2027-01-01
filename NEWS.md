@@ -6,6 +6,7 @@ First version of the module.
   product-indicator methods (double centering, residual centering,
   unconstrained, constrained) and SAM, all estimated with lavaan, and their
   comparison.
+- Path diagram with the moderations and quadratic effects.
 - Chi-square difference test, ΔR² and f² of each term; simple slopes;
   Johnson-Neyman regions with the percentage of cases.
 - MLR and ML, listwise deletion and FIML, bootstrap intervals.

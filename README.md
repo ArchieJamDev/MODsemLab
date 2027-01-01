@@ -26,6 +26,8 @@ under development (0.9.0) and not yet in the jamovi library.
   centering, the default; residual centering, unconstrained, constrained) and
   the structural-after-measurement approach (SAM), which does not need them.
 - **Quadratic effects,** several interactions, endogenous and observed moderators.
+- **A path diagram** in SEM notation, with each moderation drawn as an arrow to
+  the path it moderates.
 - **A test of each interaction:** chi-square difference, ΔR² and f².
 - **Probing:** simple slopes with intervals, and Johnson-Neyman regions with
   the percentage of cases inside them and the distribution of the moderator.

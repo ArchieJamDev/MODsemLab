@@ -86,6 +86,10 @@ jobs:
       # ES: El paquete de referencia se instala solo aquí: en DESCRIPTION el
       # compilador lo empaquetaría en el .jmo.
       - name: Check the two differences with modsem
+        timeout-minutes: 15
+        env:
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
         run: Rscript validation/modsem_differences.R
 
   cross-platform-tests:

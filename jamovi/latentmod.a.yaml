@@ -165,6 +165,28 @@ options:
     type: Bool
     default: false
 
+  # Path diagram in SEM notation, drawn by the module.
+  # ES: Diagrama de rutas en notación SEM, dibujado por el módulo.
+  - name: pathDiagram
+    title: Path diagram
+    type: Bool
+    default: true
+
+  - name: diagramIndicators
+    title: Show the indicators
+    type: Bool
+    default: true
+
+  - name: diagramValues
+    title: Coefficients
+    type: List
+    options:
+      - title: Standardized
+        name: std
+      - title: Unstandardized
+        name: est
+    default: std
+
   - name: slopesPlot
     title: Simple slopes
     type: Bool

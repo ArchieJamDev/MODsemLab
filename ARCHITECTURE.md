@@ -10,6 +10,7 @@ One analysis, `latentmod`, that runs in this order:
 | Test of each term, regions, curves, bootstrap, R code | `R/evidence.R` |
 | Filling tables, notices and report | `R/latentmod.b.R` |
 | Plots | `R/plots.R` |
+| Path diagram | `R/diagram.R`, `R/diagram-layout.R` (layout from PLSsemLab) |
 | Every report string | `R/texts.R`, translated in `jamovi/i18n/es.po` |
 | Helpers shared with the suite | `R/shared-helpers.R` |
 

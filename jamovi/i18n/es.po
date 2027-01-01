@@ -40,6 +40,12 @@ msgstr "'%s' no es numérica. Los indicadores deben ser variables numéricas."
 
 #: R/texts.R
 msgid ""
+"* p < %s; dashed arrows are not significant. An arrow that ends on a path is "
+"a moderation. Covariances, residuals and product indicators are not drawn."
+msgstr "* p < %s; las flechas discontinuas no son significativas. Una flecha que termina en una ruta es una moderación. No se dibujan covarianzas, residuos ni indicadores producto."
+
+#: R/texts.R
+msgid ""
 "%d of %d bootstrap resamples did not converge and were left out of the "
 "intervals."
 msgstr "%d de %d remuestras bootstrap no convergieron y quedaron fuera de los intervalos."
@@ -122,6 +128,10 @@ msgstr "CFI"
 #: latentmod/results/compareSection/comparePlot.title
 msgid "Coefficient by Method"
 msgstr "Coeficiente por método"
+
+#: latentmod/options/diagramValues.title
+msgid "Coefficients"
+msgstr "Coeficientes"
 
 #: latentmod/options/compareMethods.title
 msgid "Compare the methods"
@@ -380,7 +390,7 @@ msgstr "Interacciones y efectos cuadráticos entre variables latentes en SEM bas
 msgid "Interpretation"
 msgstr "Interpretación"
 
-#: latentmod/ui[6].label
+#: latentmod/ui[7].label
 msgid "Interpretation and Reporting"
 msgstr "Interpretación e informe"
 
@@ -517,7 +527,7 @@ msgstr "Ajuste del modelo"
 msgid "Moderation"
 msgstr "Moderación"
 
-#: latentmod/ui[5][0][0].label
+#: latentmod/ui[6][0][0].label
 msgid "Moderator"
 msgstr "Moderador"
 
@@ -600,6 +610,15 @@ msgstr "Fuera de los límites"
 msgid "Path Coefficients"
 msgstr "Coeficientes de ruta"
 
+#: latentmod/options/pathDiagram.title
+msgid "Path diagram"
+msgstr "Diagrama de rutas"
+
+#: latentmod/ui[5].label
+#: latentmod/results/diagram.title
+msgid "Path Diagram"
+msgstr "Diagrama de rutas"
+
 #: latentmod/ui[2]/pathSupplier.label
 msgid "Paths of the Model"
 msgstr "Rutas del modelo"
@@ -614,7 +633,7 @@ msgstr "Los intervalos bootstrap percentiles usaron %d remuestras (semilla %d), 
 msgid "Percentile intervals from %d resamples, seed %d."
 msgstr "Intervalos percentiles con %d remuestras, semilla %d."
 
-#: latentmod/ui[5][0][2].label
+#: latentmod/ui[6][0][2].label
 msgid "Plots"
 msgstr "Gráficos"
 
@@ -721,6 +740,10 @@ msgstr "EE"
 msgid "Seed"
 msgstr "Semilla"
 
+#: latentmod/options/diagramIndicators.title
+msgid "Show the indicators"
+msgstr "Mostrar los indicadores"
+
 #: R/texts.R
 msgid "Significant"
 msgstr "Significativo"
@@ -757,11 +780,16 @@ msgstr "Pendiente"
 msgid "SRMR"
 msgstr "SRMR"
 
+#: latentmod/options/diagramValues/std.title
 #: latentmod/results/modelSection/loadings.columns.title
 #: latentmod/results/structuralSection/paths.columns.title
 #: latentmod/results/compareSection/compare.columns.title
 msgid "Standardized"
 msgstr "Estandarizado"
+
+#: R/texts.R
+msgid "Standardized coefficients."
+msgstr "Coeficientes estandarizados."
 
 #: R/texts.R
 msgid ""
@@ -790,11 +818,11 @@ msgid ""
 "them together."
 msgstr "Modelo estructural e interacciones: cada constructo tiene una fila. Arrastra sus predictores a la fila. Para una interacción, selecciona dos predictores y muévelos juntos."
 
-#: latentmod/ui[5][0][1].label
+#: latentmod/ui[6][0][1].label
 msgid "Tables"
 msgstr "Tablas"
 
-#: latentmod/ui[5].label
+#: latentmod/ui[6].label
 msgid "Tables and Plots"
 msgstr "Tablas y gráficos"
 
@@ -985,6 +1013,14 @@ msgstr "Convergieron muy pocas remuestras bootstrap para dar intervalos."
 #: latentmod/options/method/uca.title
 msgid "Unconstrained"
 msgstr "No restringido"
+
+#: latentmod/options/diagramValues/est.title
+msgid "Unstandardized"
+msgstr "No estandarizados"
+
+#: R/texts.R
+msgid "Unstandardized coefficients."
+msgstr "Coeficientes no estandarizados."
 
 #: latentmod/results/modelSection/fit.columns.title
 #: latentmod/results/structuralSection/paths.columns.title

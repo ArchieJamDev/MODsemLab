@@ -85,7 +85,7 @@ with sync_playwright() as p:
     step("transfer", lambda: arrow(y), 8)
     shot("3-structural")
     step("compare", lambda: visible("Compare the methods")[0].click(), 12)
-    page.set_viewport_size({"width": 1700, "height": 4600})
+    page.set_viewport_size({"width": 1700, "height": 5200})
     time.sleep(3)
     shot("4-results")
     browser.close()

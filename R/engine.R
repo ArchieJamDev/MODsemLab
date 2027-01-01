@@ -246,8 +246,15 @@
     m <- .mo_build(data, constructs, paths, method)
     m$args <- list(...)
     m$fit <- .mo_estimate(m, m$syntax)
-    if (method == 'sam' && ! identical(m$args$se, 'none') && anyNA(lavaan::parameterEstimates(m$fit)$se))
-        stop('SAM gave no standard errors for this model')
+    # only what is reported: a 0/1 moderator split in halves can leave the
+    # variance of the moderator itself without a standard error
+    # ES: solo lo que se informa: un moderador 0/1 partido en mitades puede
+    # dejar sin error estándar la varianza del propio moderador
+    if (method == 'sam' && ! identical(m$args$se, 'none')) {
+        pe <- lavaan::parameterEstimates(m$fit)
+        if (anyNA(c(pe$se[pe$op == '~'], .mo_loadings(m)$se)))
+            stop('SAM gave no standard errors for this model')
+    }
     m
 }
 
@@ -287,6 +294,14 @@
     data.frame(outcome=un(pe$lhs), term=un(pe$rhs), est=pe$est, se=pe$se, z=pe$z,
                p=pe$pvalue, lower=pe$ci.lower, upper=pe$ci.upper,
                std=ss$est.std[i] * f, std.se=ss$se[i] * f, row.names=NULL)
+}
+
+# Loadings. lavaan leaves the measurement model out of the SAM estimates unless
+# remove.step1 is FALSE.
+# ES: Cargas. lavaan omite el modelo de medida en SAM si remove.step1 no es FALSE.
+.mo_loadings <- function(m) {
+    pe <- lavaan::parameterEstimates(m$fit, standardized=TRUE, remove.step1=FALSE)
+    pe[pe$op == '=~', ]
 }
 
 # b and its covariance for the slope of x along z: slope(z) = b[1] + k*b[2]*z

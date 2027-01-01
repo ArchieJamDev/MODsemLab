@@ -26,6 +26,9 @@
             "'%s' is not numeric. Indicators must be numeric variables.": [
                 "'%s' no es numérica. Los indicadores deben ser variables numéricas."
             ],
+            "* p < %s; dashed arrows are not significant. An arrow that ends on a path is a moderation. Covariances, residuals and product indicators are not drawn.": [
+                "* p < %s; las flechas discontinuas no son significativas. Una flecha que termina en una ruta es una moderación. No se dibujan covarianzas, residuos ni indicadores producto."
+            ],
             "%d of %d bootstrap resamples did not converge and were left out of the intervals.": [
                 "%d de %d remuestras bootstrap no convergieron y quedaron fuera de los intervalos."
             ],
@@ -82,6 +85,9 @@
             ],
             "Coefficient by Method": [
                 "Coeficiente por método"
+            ],
+            "Coefficients": [
+                "Coeficientes"
             ],
             "Compare the methods": [
                 "Comparar los métodos"
@@ -377,6 +383,12 @@
             "Path Coefficients": [
                 "Coeficientes de ruta"
             ],
+            "Path diagram": [
+                "Diagrama de rutas"
+            ],
+            "Path Diagram": [
+                "Diagrama de rutas"
+            ],
             "Paths of the Model": [
                 "Rutas del modelo"
             ],
@@ -455,6 +467,9 @@
             "Seed": [
                 "Semilla"
             ],
+            "Show the indicators": [
+                "Mostrar los indicadores"
+            ],
             "Significant": [
                 "Significativo"
             ],
@@ -481,6 +496,9 @@
             ],
             "Standardized": [
                 "Estandarizado"
+            ],
+            "Standardized coefficients.": [
+                "Coeficientes estandarizados."
             ],
             "Standardized interactions use the SDs of their two components (Wen et al., 2010), not the SD of the product.": [
                 "Las interacciones estandarizadas usan las DE de sus dos componentes (Wen et al., 2010), no la DE del producto."
@@ -607,6 +625,12 @@
             ],
             "Unconstrained": [
                 "No restringido"
+            ],
+            "Unstandardized": [
+                "No estandarizados"
+            ],
+            "Unstandardized coefficients.": [
+                "Coeficientes no estandarizados."
             ],
             "Upper": [
                 "Superior"

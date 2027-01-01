@@ -24,6 +24,25 @@ items:
     type: Text
     visible: (showInterpretation)
 
+  - name: diagram
+    title: Path Diagram
+    type: Image
+    visible: (pathDiagram)
+    width: 700
+    height: 400
+    renderFun: .plotDiagram
+    clearWith:
+      - constructs
+      - structural
+      - quadratic
+      - swapRoles
+      - method
+      - estimator
+      - missing
+      - ciLevel
+      - diagramIndicators
+      - diagramValues
+
   - name: modelSection
     title: Model
     type: Group

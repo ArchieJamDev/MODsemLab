@@ -172,12 +172,27 @@ children:
             format: number
             enable: (bootstrap)
   - type: CollapseBox
+    label: Path Diagram
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: pathDiagram
+          - type: CheckBox
+            name: diagramIndicators
+            enable: (pathDiagram)
+          - type: ComboBox
+            name: diagramValues
+            enable: (pathDiagram)
+  - type: CollapseBox
     label: Tables and Plots
     collapsed: true
     children:
       - type: LayoutBox
         margin: large
-        style: inline
         stretchFactor: 1
         children:
           - type: Label

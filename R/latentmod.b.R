@@ -23,7 +23,7 @@
 #   .mo_fit() y llena los resultados.
 # -----------------------------------------------------------------------------
 
-.MO_REPORT <- c("interpretation", "modelSection", "structuralSection", "moderationSection",
+.MO_REPORT <- c("interpretation", "diagram", "modelSection", "structuralSection", "moderationSection",
                 "compareSection", "diagnosticsSection", "methodsText", "code")
 .MO_GUIDES <- list(model = c("modelSection", "modelGuide"), paths = c("structuralSection", "pathsGuide"),
                    test = c("moderationSection", "testGuide"), slopes = c("moderationSection", "slopesGuide"),
@@ -39,6 +39,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
     private = list(
 
         .model = NULL,
+        .drawn = NULL,
         .lang = NULL,
         .warn = NULL,
         .info = NULL,
@@ -75,6 +76,10 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             self$results$intro$setVisible(FALSE)
             if (length(.mo_validate_model(model, private$.language()))) return()
+            if (self$options$pathDiagram) {
+                private$.drawn <- .mo_diagram_nodes(model, self$options$diagramIndicators)
+                self$results$diagram$setSize(private$.drawn$width, private$.drawn$height + .MO_DRAW$note)
+            }
             private$.initModel(model)
             private$.initModeration(model)
         },
@@ -168,6 +173,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             fit <- private$.fillModel(model, input, m, prep)
             boot <- private$.runBootstrap(input, args)
             private$.fillPaths(model, input, m, boot)
+            private$.fillDiagram(model, input, m)
             evidence <- private$.fillModeration(model, input, m)
             evidence$compare <- private$.fillCompare(model, input, args, m)
             private$.fillReport(model, input, m, prep, fit, evidence, boot)
@@ -224,8 +230,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (m$method == "sam") section$fit$setNote("sam", private$.txt("notes", "fit_sam"))
             else if (self$options$estimator == "MLR") section$fit$setNote("robust", private$.txt("notes", "fit_robust"))
             if (self$options$measurementTable) {
-                pe <- lavaan::parameterEstimates(m$fit, standardized = TRUE)
-                pe <- pe[pe$op == "=~", ]
+                pe <- .mo_loadings(m)
                 for (v in unlist(input$constructs)) {
                     row <- pe[pe$rhs == m$names[[v]], ][1, ]
                     fixed <- is.na(row$z)
@@ -281,6 +286,29 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             else private$.warn <- c(private$.warn, private$.txt("notices", "boot_none"))
             if (enough && failed > 0)
                 private$.warn <- c(private$.warn, sprintf(private$.txt("notices", "boot_failed"), failed, private$.reps()))
+        },
+
+        .fillDiagram = function(model, input, m) {
+            if (!self$options$pathDiagram) return()
+            value <- self$options$diagramValues
+            paths <- .mo_path_table(m)
+            e <- paths[match(paste(input$ids[model$paths$to], input$term), paste(paths$outcome, paths$term)), ]
+            est <- cbind(model$paths, value = e[[value]], sig = e$p < 1 - private$.level())
+            pe <- .mo_loadings(m)
+            own <- unlist(input$constructs)
+            loadings <- stats::setNames(pe[[if (value == "std") "std.all" else "est"]][match(m$names[own], pe$rhs)], own)
+            r2 <- lavaan::lavInspect(m$fit, "r2")
+            ends <- unique(model$paths$to)
+            r2 <- stats::setNames(r2[m$names[unname(input$ids[ends])]], ends)
+            caption <- paste(private$.txt("labels", paste0("diagram_", value)),
+                             sprintf(private$.txt("labels", "diagram_note"), sub("^0", "", format(1 - private$.level()))))
+            self$results$diagram$setState(.mo_diagram_state(model, private$.drawn, est, loadings, r2, caption))
+        },
+
+        .plotDiagram = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state)) return(FALSE)
+            print(.mo_plot_diagram(image$state, theme))
+            TRUE
         },
 
         .fillModeration = function(model, input, m) {
