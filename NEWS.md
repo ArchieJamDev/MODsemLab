@@ -1,4 +1,4 @@
-# MODsemLab 0.9.0 (in development)
+# MODsemLab 0.9.1 (in development)
 
 First version of the module.
 

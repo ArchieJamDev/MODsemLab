@@ -1106,7 +1106,7 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MODsemLab",
                 name = "latentmod",
-                version = c(0,9,0),
+                version = c(0,9,1),
                 options = options,
                 results = latentmodResults$new(options=options),
                 data = data,

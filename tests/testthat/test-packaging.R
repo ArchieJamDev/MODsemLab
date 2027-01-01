@@ -38,3 +38,14 @@ test_that("every work cited in the report is in the references", {
     for (cite in .MO_CITE) expect_match(refs, paste0("\n    ", cite$ref, ":"), fixed = TRUE)
     expect_match(refs, "\n    wen_2010:", fixed = TRUE)
 })
+
+# jamovi shows the version of 0000.yaml and the report that of DESCRIPTION.
+# ES: jamovi muestra la versión de 0000.yaml y el informe, la de DESCRIPTION.
+test_that("every file gives the same version", {
+    skip_if_not(file.exists("../../jamovi/0000.yaml"))
+    version <- read.dcf("../../DESCRIPTION", "Version")[[1]]
+    for (f in c("jamovi/0000.yaml", "jamovi/latentmod.a.yaml", "CITATION.cff"))
+        expect_match(paste(readLines(file.path("../..", f), encoding = "UTF-8"), collapse = "\n"),
+                     paste0("\nversion: ['\"]?", gsub(".", "[.]", version, fixed = TRUE), "['\"]?\n"))
+    expect_match(readLines("../../NEWS.md", 1), version, fixed = TRUE)
+})

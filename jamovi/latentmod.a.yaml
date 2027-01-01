@@ -14,7 +14,7 @@ name: latentmod
 title: Latent Moderation
 menuGroup: MODsem Lab
 menuTitle: Latent Moderation
-version: '0.9.0'
+version: '0.9.1'
 jas: '1.2'
 
 description:

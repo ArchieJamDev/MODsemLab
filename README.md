@@ -16,7 +16,7 @@
 
 MODsemLab estimates interactions and quadratic effects between latent variables
 in covariance-based structural equation models, without writing syntax. It is
-under development (0.9.0) and not yet in the jamovi library.
+under development (0.9.1) and not yet in the jamovi library.
 
 ## What it does
 
@@ -51,6 +51,9 @@ install.packages("jmvtools", repos = c("https://repo.jamovi.org", "https://cloud
 jmvtools::install()
 ```
 
+Restart jamovi after updating: until then it keeps running the version it had
+already loaded.
+
 The module only uses packages that jamovi already includes, so the `.jmo` is
 small and the same source works on Windows, macOS and Linux.
 
@@ -73,7 +76,7 @@ en modelos de ecuaciones estructurales basados en covarianzas, sin escribir
 sintaxis. Compara cinco métodos en una sola ejecución (cuatro de indicadores
 producto y SAM) y explora cada interacción con pendientes simples y regiones de Johnson-Neyman.
 Los resultados incluyen interpretación en lenguaje claro, un párrafo de métodos
-y código R equivalente. Está en desarrollo (0.9.0).
+y código R equivalente. Está en desarrollo (0.9.1).
 
 ## License and author
 
