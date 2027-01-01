@@ -31,3 +31,10 @@ test_that("modsem stays out of DESCRIPTION, or the compiler would bundle it", {
     skip_if_not(file.exists("../../DESCRIPTION"))
     expect_false(any(grepl("modsem\\b", read.dcf("../../DESCRIPTION", c("Depends", "Imports", "Suggests")))))
 })
+
+test_that("every work cited in the report is in the references", {
+    skip_if_not(file.exists("../../jamovi/00refs.yaml"))
+    refs <- paste(readLines("../../jamovi/00refs.yaml", encoding = "UTF-8"), collapse = "\n")
+    for (cite in .MO_CITE) expect_match(refs, paste0("\n    ", cite$ref, ":"), fixed = TRUE)
+    expect_match(refs, "\n    wen_2010:", fixed = TRUE)
+})

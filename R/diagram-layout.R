@@ -99,14 +99,16 @@
 }
 
 # Sizes of the layered tree, in layout units; `along` is the direction of the
-# paths, from left to right, and `across` the other one.
+# paths (left to right, or top to bottom) and `across` the other one.
 #   gap: between indicators of the first and last columns; step: between those
 #   of a row; side, row: distance from the construct to its indicators; layer:
 #   between columns; ell, box: half sizes of ellipse and box (along, across).
 # ES: Tamaños del árbol en unidades de la disposición; `along` es la dirección
-# de las rutas, de izquierda a derecha, y `across` la otra.
-.MO_TREE <- list(gap = 0.62, step = 1.4, side = 2.6, row = 1.9, layer = 1.4, body = 1.5,
-                    ell = c(0.85, 0.5), box = c(0.5, 0.25))
+# de las rutas (de izquierda a derecha o de arriba abajo) y `across` la otra.
+.MO_TREE <- list(
+    treeLR = list(gap = .52, step = 1.15, side = 2.1, row = 1.7, layer = 1.25, body = 1.3, ell = c(.8, .46), box = c(.48, .22)),
+    treeTB = list(gap = 1, step = .52, side = 1.7, row = 2.1, layer = 1.25, body = 1.9, ell = c(.46, .8), box = c(.22, .48)))
+
 # Coordinates of constructs and indicators in the layered tree.
 # Input: arr - from .mo_sem_arrange(); links (from, to) - every arrow between
 #   constructs; mods (pred, mod, out) - labels; ind - indicators by construct
@@ -221,4 +223,41 @@
         v[move] <- v[move] + 0.2 * out[move]
     }
     list(along = u, across = v, clear = !any(hit))
+}
+
+# Coordinates of the circle: constructs on a circle, paths inside it and the
+# indicators of each construct on an outer circle, in front of it.
+# ES: Coordenadas del círculo: constructos en un círculo, rutas por dentro e
+# indicadores de cada constructo en un círculo exterior, frente a él.
+.mo_sem_circle <- function(arr, ind) {
+    idx <- order(arr$pos)
+    n <- length(idx)
+    n_ind <- vapply(arr$label[idx], function(l) length(ind[[l]]), 0L)
+    share <- pmax(n_ind, 2, 0.7 * mean(n_ind))
+    sector <- 2 * pi * share / sum(share)
+    # clockwise, with the first column at the left
+    # ES: en sentido horario, con la primera columna a la izquierda
+    first <- arr$side[idx] == "left"
+    angle <- pi - (cumsum(sector) - sector / 2 - sum(sector[first]) / 2)
+    # far enough apart, and a path between the neighbours of a construct
+    # passes clear of it
+    # ES: separados, y una ruta entre los vecinos de un constructo no lo toca
+    near <- if (n > 1) min(pi, (sector + c(sector[-1], sector[1])) / 2) else pi
+    inner <- if (n > 1) max(2, min(16, max(1.2 / sin(near / 2), 1.35 / (1 - cos(near))))) else 0
+    outer <- max(inner + 3, 1.35 * sum(share) / (2 * pi))
+    x <- y <- numeric(0)
+    for (j in seq_len(n)) {
+        at <- arr$label[idx[j]]
+        x[at] <- inner * cos(angle[j])
+        y[at] <- inner * sin(angle[j])
+        own <- ind[[at]]
+        if (!length(own)) next
+        # the arrows stay outside the inner circle / fuera del círculo interior
+        most <- if (n > 1) 1.8 * acos(inner / outer) / max(1, length(own) - 1) else 2 * pi / length(own)
+        by <- min(1.6 / outer, sector[j] / length(own), most)
+        where <- angle[j] - (seq_along(own) - (length(own) + 1) / 2) * by
+        x[own] <- outer * cos(where)
+        y[own] <- outer * sin(where)
+    }
+    list(x = x, y = y)
 }

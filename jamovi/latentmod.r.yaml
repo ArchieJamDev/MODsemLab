@@ -42,6 +42,22 @@ items:
       - ciLevel
       - diagramIndicators
       - diagramValues
+      - diagramLayout
+      - diagramSize
+      - diagramTitle
+      - diagramCaption
+      - latentSize
+      - manifestSize
+      - nodeLabelSize
+      - sigColor
+      - sigCustom
+      - nsColor
+      - nsCustom
+      - nonsigDashed
+      - edgeWidth
+      - edgeLabels
+      - edgeLabelSize
+      - edgeDigits
 
   - name: modelSection
     title: Model
@@ -108,23 +124,29 @@ items:
           - name: cfi
             title: CFI
             type: number
+            format: zto
           - name: tli
             title: TLI
             type: number
+            format: zto
           - name: rmsea
             title: RMSEA
             type: number
+            format: zto
           - name: lower
             title: Lower
             type: number
             superTitle: RMSEA 90% CI
+            format: zto
           - name: upper
             title: Upper
             type: number
             superTitle: RMSEA 90% CI
+            format: zto
           - name: srmr
             title: SRMR
             type: number
+            format: zto
 
       - name: loadings
         title: Loadings
@@ -164,6 +186,7 @@ items:
           - name: std
             title: Standardized
             type: number
+            format: zto
 
   - name: structuralSection
     title: Structural Model
@@ -179,11 +202,7 @@ items:
         type: Table
         rows: 0
         refs:
-          - lin_2010
-          - little_2006
-          - marsh_2004
-          - algina_2001
-          - rosseel_2025
+          - wen_2010
         clearWith:
           - constructs
           - structural
@@ -228,6 +247,7 @@ items:
           - name: std
             title: Standardized
             type: number
+            format: zto
           - name: bootLower
             title: Lower
             type: number
@@ -283,16 +303,20 @@ items:
             title: Without
             type: number
             superTitle: R²
+            format: zto
           - name: with
             title: With
             type: number
             superTitle: R²
+            format: zto
           - name: delta
             title: ΔR²
             type: number
+            format: zto
           - name: f2
             title: f²
             type: number
+            format: zto
 
       - name: slopesGuide
         title: How to Read the Simple Slopes
@@ -483,6 +507,7 @@ items:
           - name: std
             title: Standardized
             type: number
+            format: zto
 
       - name: comparePlot
         title: Coefficient by Method

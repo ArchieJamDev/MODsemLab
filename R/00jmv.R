@@ -12,6 +12,16 @@
         `issue`="2", 
         `pages`="1-36", 
         `url`="https://doi.org/10.18637/jss.v048.i02"), 
+    `wen_2010`=list(
+        `type`="article", 
+        `author`="Wen, Z., Marsh, H. W., & Hau, K.-T.", 
+        `year`=2010, 
+        `title`="Structural equation models of latent interactions: An appropriate standardized solution and its scale-free properties", 
+        `publisher`="Structural Equation Modeling", 
+        `volume`="17", 
+        `issue`="1", 
+        `pages`="1-22", 
+        `url`="https://doi.org/10.1080/10705510903438872"), 
     `rosseel_2025`=list(
         `type`="article", 
         `author`="Rosseel, Y., Burghgraeve, E., Loh, W. W., & Schermelleh-Engel, K.", 

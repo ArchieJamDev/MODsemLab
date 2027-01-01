@@ -73,8 +73,11 @@
         test <- list(chisq = lrt[["Chisq diff"]][2], df = lrt[["Df diff"]][2], p = lrt[["Pr(>Chisq)"]][2])
     }
     with <- r2(m$fit); without <- r2(h0)
-    c(test, list(
-         with = with, without = without, delta = with - without, f2 = (with - without) / (1 - with)))
+    # R2 can drop a hair when the term adds nothing: the coefficients move too
+    # ES: R2 puede bajar una pizca si el término no aporta: los demás
+    # coeficientes también se mueven
+    gain <- max(with - without, 0)
+    c(test, list(with = with, without = without, delta = gain, f2 = gain / (1 - with)))
 }
 
 # Values of a construct for each case, centred: factor scores, or the observed

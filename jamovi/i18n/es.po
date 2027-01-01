@@ -40,9 +40,9 @@ msgstr "'%s' no es numérica. Los indicadores deben ser variables numéricas."
 
 #: R/texts.R
 msgid ""
-"* p < %s; dashed arrows are not significant. An arrow that ends on a path is "
-"a moderation. Covariances, residuals and product indicators are not drawn."
-msgstr "* p < %s; las flechas discontinuas no son significativas. Una flecha que termina en una ruta es una moderación. No se dibujan covarianzas, residuos ni indicadores producto."
+"* p < %s. An arrow that ends on a path is a moderation. Covariances, "
+"residuals and product indicators are not drawn."
+msgstr "* p < %s. Una flecha que termina en una ruta es una moderación. No se dibujan covarianzas, residuos ni indicadores producto."
 
 #: R/texts.R
 msgid ""
@@ -67,6 +67,10 @@ msgid "%s (distance from the mean)"
 msgstr "%s (distancia a la media)"
 
 #: R/texts.R
+msgid "%s (SD from the mean)"
+msgstr "%s (DE desde la media)"
+
+#: R/texts.R
 msgid ""
 "%s moderates the effect of %s on %s (b = %s, p %s). Adding the interaction "
 "explains a further %s%% of the variance of %s."
@@ -88,6 +92,14 @@ msgstr "Por encima del límite"
 msgid "Add New Construct"
 msgstr "Agregar constructo"
 
+#: latentmod/options/edgeWidth.title
+msgid "Arrow width"
+msgstr "Grosor de las flechas"
+
+#: latentmod/ui[5][0][3].label
+msgid "Arrows and Coefficients"
+msgstr "Flechas y coeficientes"
+
 #: R/texts.R
 msgid "At every value"
 msgstr "En todos los valores"
@@ -103,6 +115,17 @@ msgstr "Por debajo del límite"
 #: R/texts.R
 msgid "Between the limits"
 msgstr "Entre los límites"
+
+#: R/texts.R
+msgid ""
+"Beyond the values of the moderator in the data, so it has no practical "
+"meaning."
+msgstr "Queda fuera de los valores del moderador en los datos, así que no tiene significado práctico."
+
+#: latentmod/options/sigColor/blue.title
+#: latentmod/options/nsColor/blue.title
+msgid "Blue"
+msgstr "Azul"
 
 #: latentmod/ui[4].label
 msgid "Bootstrap"
@@ -124,14 +147,30 @@ msgstr "Casos con efecto significativo"
 msgid "CFI"
 msgstr "CFI"
 
+#: latentmod/options/diagramLayout/circle.title
+msgid "Circle"
+msgstr "Círculo"
+
 #: latentmod/results/compareSection/compare.title
 #: latentmod/results/compareSection/comparePlot.title
 msgid "Coefficient by Method"
 msgstr "Coeficiente por método"
 
+#: latentmod/options/edgeLabelSize.title
+msgid "Coefficient size (%)"
+msgstr "Tamaño de los coeficientes (%)"
+
 #: latentmod/options/diagramValues.title
 msgid "Coefficients"
 msgstr "Coeficientes"
+
+#: latentmod/options/edgeLabels.title
+msgid "Coefficients on the arrows"
+msgstr "Coeficientes en las flechas"
+
+#: latentmod/ui[5][0][2].label
+msgid "Color of the Effects"
+msgstr "Color de los efectos"
 
 #: latentmod/options/compareMethods.title
 msgid "Compare the methods"
@@ -172,6 +211,10 @@ msgstr "Constructo 1"
 msgid "Constructs"
 msgstr "Constructos"
 
+#: latentmod/options/latentSize.title
+msgid "Constructs (%)"
+msgstr "Constructos (%)"
+
 #: R/texts.R
 msgid ""
 "Constructs: give each construct a name and drag its indicators into it. "
@@ -179,9 +222,22 @@ msgid ""
 "used as an observed variable, without correction for measurement error."
 msgstr "Constructos: ponle nombre a cada constructo y arrastra sus indicadores dentro. Conviene tener tres o más indicadores; un constructo con un solo indicador se usa como variable observada, sin corregir el error de medida."
 
+#: latentmod/options/sigColor/darkBlue.title
+#: latentmod/options/nsColor/darkBlue.title
+msgid "Dark blue"
+msgstr "Azul oscuro"
+
+#: latentmod/options/edgeDigits.title
+msgid "Decimals"
+msgstr "Decimales"
+
 #: latentmod/results/modelSection/fit.columns.title
 msgid "df"
 msgstr "gl"
+
+#: latentmod/options/diagramSize.title
+msgid "Diagram size (%)"
+msgstr "Tamaño del diagrama (%)"
 
 #: latentmod/options/diagnosticsTable.title
 msgid "Distribution of the indicators"
@@ -294,6 +350,14 @@ msgstr "Excluir casos por lista"
 msgid "f²"
 msgstr "f²"
 
+#: latentmod/options/edgeWidth/estimate.title
+msgid "Follows the coefficient"
+msgstr "Según el coeficiente"
+
+#: R/texts.R
+msgid "For a final report, use at least 1000 resamples."
+msgstr "Para un informe final, usa al menos 1000 remuestras."
+
 #: R/texts.R
 msgid ""
 "For a quadratic effect, open Quadratic Effects and choose the path that may "
@@ -304,11 +368,12 @@ msgstr "Para un efecto cuadrático, abre Efectos cuadráticos y elige la ruta qu
 msgid ""
 "Four methods build product indicators, each in its own way; SAM does without "
 "them: it estimates the measurement model first and the structural model "
-"afterwards. Similar estimates support the conclusion. A method that departs "
-"from the others is a reason to check the distribution of the indicators: the "
-"constrained method assumes normal constructs, and double centering is the "
-"most robust to departures from it."
-msgstr "Cuatro métodos construyen indicadores producto, cada uno a su manera; SAM no los necesita: estima primero el modelo de medida y después el estructural. Si las estimaciones se parecen, la conclusión sale reforzada. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
+"afterwards. Similar estimates support the conclusion, but double centering "
+"and the unconstrained method usually give almost the same result, so they "
+"count as one. A method that departs from the others is a reason to check the "
+"distribution of the indicators: the constrained method assumes normal "
+"constructs, and double centering is the most robust to departures from it."
+msgstr "Cuatro métodos construyen indicadores producto, cada uno a su manera; SAM no los necesita: estima primero el modelo de medida y después el estructural. Si las estimaciones se parecen, la conclusión sale reforzada; eso sí, el doble centrado y el método no restringido suelen dar casi el mismo resultado, así que cuentan como uno. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
 
 #: latentmod/options/missing/fiml.title
 msgid "Full information (FIML)"
@@ -321,6 +386,21 @@ msgstr "máxima verosimilitud con información completa"
 #: latentmod/results/intro.title
 msgid "Getting Started"
 msgstr "Primeros pasos"
+
+#: latentmod/options/sigColor/gold.title
+#: latentmod/options/nsColor/gold.title
+msgid "Gold"
+msgstr "Dorado"
+
+#: latentmod/options/sigColor/gray.title
+#: latentmod/options/nsColor/gray.title
+msgid "Gray"
+msgstr "Gris"
+
+#: latentmod/options/sigColor/green.title
+#: latentmod/options/nsColor/green.title
+msgid "Green"
+msgstr "Verde"
 
 #: R/texts.R
 msgid "High (+%s SD)"
@@ -365,6 +445,10 @@ msgstr "Indicador"
 #: latentmod/results/modelSection/model.columns.title
 msgid "Indicators"
 msgstr "Indicadores"
+
+#: latentmod/options/manifestSize.title
+msgid "Indicators (%)"
+msgstr "Indicadores (%)"
 
 #: R/texts.R
 msgid ""
@@ -456,6 +540,19 @@ msgstr "La moderación latente se estimó con un modelo de ecuaciones estructura
 #: R/texts.R
 msgid "lavaan: %s"
 msgstr "lavaan: %s"
+
+#: latentmod/options/diagramLayout.title
+#: latentmod/ui[5][0][1].label
+msgid "Layout"
+msgstr "Disposición"
+
+#: latentmod/options/diagramLayout/treeLR.title
+msgid "Left to right"
+msgstr "De izquierda a derecha"
+
+#: latentmod/options/diagramCaption.title
+msgid "Legend and note"
+msgstr "Leyenda y nota"
 
 #: latentmod/results/moderationSection/jn.columns.superTitle
 msgid "Limits in SD"
@@ -555,6 +652,10 @@ msgstr "MODsemLab estima interacciones y efectos cuadráticos entre variables la
 msgid "N = %d. Estimator: %s. Method: %s."
 msgstr "N = %d. Estimador: %s. Método: %s."
 
+#: latentmod/options/nodeLabelSize.title
+msgid "Names (%)"
+msgstr "Nombres (%)"
+
 #: R/texts.R
 msgid ""
 "Next: add an interaction or a quadratic effect. This module estimates models "
@@ -578,8 +679,13 @@ msgid "Not connected to the structural model, so left out of the analysis: %s."
 msgstr "Sin conexión con el modelo estructural, así que quedan fuera del análisis: %s."
 
 #: R/texts.R
+#: latentmod/options/nsColor.title
 msgid "Not significant"
 msgstr "No significativo"
+
+#: latentmod/options/nonsigDashed.title
+msgid "Not significant, dashed"
+msgstr "No significativos, discontinuos"
 
 #: R/texts.R
 msgid "Observed"
@@ -596,6 +702,16 @@ msgid ""
 "Only two indicators: %s. The construct may be poorly identified; three or "
 "more are advisable."
 msgstr "Solo dos indicadores: %s. El constructo puede quedar mal identificado; conviene tener tres o más."
+
+#: latentmod/options/sigColor/custom.title
+#: latentmod/options/nsColor/custom.title
+msgid "Other"
+msgstr "Otro"
+
+#: latentmod/options/sigCustom.title
+#: latentmod/options/nsCustom.title
+msgid "Other color"
+msgstr "Otro color"
 
 #: latentmod/results/structuralSection/paths.columns.title
 #: latentmod/results/moderationSection/test.columns.title
@@ -657,6 +773,11 @@ msgstr "Efectos cuadráticos"
 #: latentmod/results/moderationSection/test.columns.superTitle
 msgid "R²"
 msgstr "R²"
+
+#: latentmod/options/sigColor/red.title
+#: latentmod/options/nsColor/red.title
+msgid "Red"
+msgstr "Rojo"
 
 #: latentmod/options/bootReps.title
 msgid "Resamples"
@@ -745,6 +866,7 @@ msgid "Show the indicators"
 msgstr "Mostrar los indicadores"
 
 #: R/texts.R
+#: latentmod/options/sigColor.title
 msgid "Significant"
 msgstr "Significativo"
 
@@ -763,6 +885,10 @@ msgid ""
 "effect of demands on exhaustion, exhaustion raises turnover intention and "
 "autonomy has a quadratic effect on engagement; CC0 - see data/README.md"
 msgstr "Empleados simulados con un modelo poblacional conocido: el apoyo debilita el efecto de las demandas sobre el agotamiento, el agotamiento aumenta la intención de irse y la autonomía tiene un efecto cuadrático sobre el compromiso; CC0 - ver data/README.md"
+
+#: latentmod/ui[5][0][4].label
+msgid "Size of the Nodes"
+msgstr "Tamaño de los nodos"
 
 #: latentmod/results/diagnosticsSection/shape.columns.title
 msgid "Skewness"
@@ -833,6 +959,11 @@ msgstr "Término"
 #: latentmod/results/moderationSection/test.title
 msgid "Test of Each Interaction and Quadratic Effect"
 msgstr "Prueba de cada interacción y efecto cuadrático"
+
+#: latentmod/options/sigColor/ink.title
+#: latentmod/options/nsColor/ink.title
+msgid "Text color"
+msgstr "Color del texto"
 
 #: R/texts.R
 msgid "The analysis was repeated with other methods to assess its robustness: %s."
@@ -914,6 +1045,12 @@ msgstr "La interacción %s predice %s, uno de sus propios componentes. Una inter
 
 #: R/texts.R
 msgid ""
+"The interaction is not significant: these limits show where the effect is "
+"estimated with enough precision, not a change in the effect."
+msgstr "La interacción no es significativa: estos límites muestran dónde se estima el efecto con precisión suficiente, no un cambio en el efecto."
+
+#: R/texts.R
+msgid ""
 "The loadings of the product indicators are not listed; the equivalent R code "
 "shows them."
 msgstr "Las cargas de los indicadores producto no se listan; el código R equivalente las muestra."
@@ -991,6 +1128,12 @@ msgid "The structural model has a loop (%s). Remove one path of the loop."
 msgstr "El modelo estructural tiene un ciclo (%s). Quita una de sus rutas."
 
 #: R/texts.R
+msgid ""
+"The term adds no explained variance: R² did not rise when it was added, so "
+"ΔR² and f² are shown as 0."
+msgstr "El término no añade varianza explicada: R² no subió al incluirlo, así que ΔR² y f² se muestran como 0."
+
+#: R/texts.R
 msgid "There is no evidence of a curved effect of %s on %s (b = %s, p %s)."
 msgstr "No hay evidencia de un efecto curvo de %s sobre %s (b = %s, p %s)."
 
@@ -1001,6 +1144,10 @@ msgid ""
 "large samples to be detected."
 msgstr "No hay evidencia de que %s modere el efecto de %s sobre %s (b = %s, p %s). Esto no demuestra que el efecto sea constante: las interacciones necesitan muestras grandes para detectarse."
 
+#: latentmod/options/diagramTitle.title
+msgid "Title"
+msgstr "Título"
+
 #: latentmod/results/modelSection/fit.columns.title
 msgid "TLI"
 msgstr "TLI"
@@ -1009,10 +1156,18 @@ msgstr "TLI"
 msgid "Too few bootstrap resamples converged to give intervals."
 msgstr "Convergieron muy pocas remuestras bootstrap para dar intervalos."
 
+#: latentmod/options/diagramLayout/treeTB.title
+msgid "Top to bottom"
+msgstr "De arriba abajo"
+
 #: R/texts.R
 #: latentmod/options/method/uca.title
 msgid "Unconstrained"
 msgstr "No restringido"
+
+#: latentmod/options/edgeWidth/uniform.title
+msgid "Uniform"
+msgstr "Uniforme"
 
 #: latentmod/options/diagramValues/est.title
 msgid "Unstandardized"

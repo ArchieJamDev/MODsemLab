@@ -177,6 +177,146 @@ options:
     type: Bool
     default: true
 
+  - name: diagramLayout
+    title: Layout
+    type: List
+    options:
+      - title: Left to right
+        name: treeLR
+      - title: Top to bottom
+        name: treeTB
+      - title: Circle
+        name: circle
+    default: treeLR
+
+  - name: diagramSize
+    title: Diagram size (%)
+    type: Number
+    min: 30
+    max: 300
+    default: 100
+
+  - name: diagramTitle
+    title: Title
+    type: String
+    default: ''
+
+  - name: diagramCaption
+    title: Legend and note
+    type: Bool
+    default: true
+
+  - name: latentSize
+    title: Constructs (%)
+    type: Number
+    min: 50
+    max: 200
+    default: 100
+
+  - name: manifestSize
+    title: Indicators (%)
+    type: Number
+    min: 50
+    max: 200
+    default: 100
+
+  - name: nodeLabelSize
+    title: Names (%)
+    type: Number
+    min: 50
+    max: 200
+    default: 100
+
+  # Colors of the structural effects: jamovi's palette, the color of the text or
+  # any other. ES: Colores de los efectos: la paleta de jamovi, el del texto u otro.
+  - name: sigColor
+    title: Significant
+    type: List
+    options:
+      - title: Text color
+        name: ink
+      - title: Blue
+        name: blue
+      - title: Dark blue
+        name: darkBlue
+      - title: Green
+        name: green
+      - title: Gold
+        name: gold
+      - title: Red
+        name: red
+      - title: Gray
+        name: gray
+      - title: Other
+        name: custom
+    default: darkBlue
+
+  - name: sigCustom
+    title: Other color
+    type: Color
+    default: '#517BB1'
+
+  - name: nsColor
+    title: Not significant
+    type: List
+    options:
+      - title: Text color
+        name: ink
+      - title: Blue
+        name: blue
+      - title: Dark blue
+        name: darkBlue
+      - title: Green
+        name: green
+      - title: Gold
+        name: gold
+      - title: Red
+        name: red
+      - title: Gray
+        name: gray
+      - title: Other
+        name: custom
+    default: gray
+
+  - name: nsCustom
+    title: Other color
+    type: Color
+    default: '#A8A8A8'
+
+  - name: nonsigDashed
+    title: Not significant, dashed
+    type: Bool
+    default: true
+
+  - name: edgeWidth
+    title: Arrow width
+    type: List
+    options:
+      - title: Uniform
+        name: uniform
+      - title: Follows the coefficient
+        name: estimate
+    default: uniform
+
+  - name: edgeLabels
+    title: Coefficients on the arrows
+    type: Bool
+    default: true
+
+  - name: edgeLabelSize
+    title: Coefficient size (%)
+    type: Number
+    min: 50
+    max: 200
+    default: 100
+
+  - name: edgeDigits
+    title: Decimals
+    type: Integer
+    min: 0
+    max: 4
+    default: 2
+
   - name: diagramValues
     title: Coefficients
     type: List

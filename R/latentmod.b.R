@@ -25,12 +25,21 @@
 
 .MO_REPORT <- c("interpretation", "diagram", "modelSection", "structuralSection", "moderationSection",
                 "compareSection", "diagnosticsSection", "methodsText", "code")
+.MO_CITE <- list(dblcent = list(ref = "lin_2010", text = "Lin et al., 2010"), rca = list(ref = "little_2006", text = "Little et al., 2006"),
+                 uca = list(ref = "marsh_2004", text = "Marsh et al., 2004"), ca = list(ref = "algina_2001", text = "Algina & Moulder, 2001"),
+                 sam = list(ref = "rosseel_2025", text = "SAM; Rosseel et al., 2025"))
 .MO_GUIDES <- list(model = c("modelSection", "modelGuide"), paths = c("structuralSection", "pathsGuide"),
                    test = c("moderationSection", "testGuide"), slopes = c("moderationSection", "slopesGuide"),
                    jn = c("moderationSection", "jnGuide"), compare = c("compareSection", "compareGuide"))
 
 .mo_p <- function(p) if (is.na(p)) "= ?" else if (p < .001) "< .001" else paste("=", sub("^0", "", sprintf("%.3f", p)))
-.mo_num <- function(x, digits = 2) formatC(x, format = "f", digits = digits)
+# A small value gets one more decimal before it is shown as zero, and a zero
+# never has a sign. ES: un valor pequeño recibe un decimal más antes de
+# mostrarse como cero, y un cero nunca lleva signo.
+.mo_num <- function(x, digits = 2) {
+    if (isTRUE(x != 0 && abs(x) < .5 * 10^-digits)) digits <- digits + 1
+    sub("^-(0[.]?0*)$", "\\1", formatC(x, format = "f", digits = digits))
+}
 .mo_valid <- function(x, low, high) length(x) == 1 && is.finite(x) && x >= low && x <= high
 
 latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
@@ -77,8 +86,9 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$intro$setVisible(FALSE)
             if (length(.mo_validate_model(model, private$.language()))) return()
             if (self$options$pathDiagram) {
-                private$.drawn <- .mo_diagram_nodes(model, self$options$diagramIndicators)
-                self$results$diagram$setSize(private$.drawn$width, private$.drawn$height + .MO_DRAW$note)
+                look <- .mo_diagram_look(self$options)
+                d <- private$.drawn <- .mo_diagram_nodes(model, look)
+                self$results$diagram$setSize(round(d$width * look$scale), round((d$height + d$top + d$bottom) * look$scale))
             }
             private$.initModel(model)
             private$.initModeration(model)
@@ -95,10 +105,11 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (i in which(model$used)) {
                 name <- model$labels[i]
                 single <- length(model$vars[[i]]) == 1
+                own <- paths[paths$to == name, ]
                 section$model$addRow(rowKey = name, values = list(
                     construct = name, indicators = paste(model$vars[[i]], collapse = ", "),
                     role = private$.txt("labels", if (single) "observed" else "latent"),
-                    predictors = paste(paths$from[paths$to == name], collapse = ", ")))
+                    predictors = paste(own$from[order(match(own$kind, c("main", "interaction", "quadratic")))], collapse = ", ")))
                 if (!single) for (v in model$vars[[i]])
                     section$loadings$addRow(rowKey = v, values = list(construct = name, indicator = v))
                 for (v in model$vars[[i]])
@@ -111,6 +122,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (table in tables) for (column in c("lower", "upper"))
                 table$getColumn(column)$setSuperTitle(level)
             table <- self$results$structuralSection$paths
+            table$setRefs(c(.MO_CITE[[self$options$method]]$ref, "wen_2010"))
             paths <- paths[order(match(paths$to, model$labels), match(paths$kind, c("main", "interaction", "quadratic"))), ]
             for (i in seq_len(nrow(paths)))
                 table$addRow(rowKey = paste(paths$to[i], paths$from[i], sep = "\r"),
@@ -283,6 +295,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!self$options$bootstrap) return()
             failed <- private$.reps() - NROW(draws)
             if (enough) table$setNote("boot", sprintf(private$.txt("notes", "boot"), nrow(draws), self$options$bootSeed))
+            if (enough && private$.reps() < 1000) table$setNote("few", private$.txt("notes", "boot_few"))
             else private$.warn <- c(private$.warn, private$.txt("notices", "boot_none"))
             if (enough && failed > 0)
                 private$.warn <- c(private$.warn, sprintf(private$.txt("notices", "boot_failed"), failed, private$.reps()))
@@ -302,12 +315,14 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r2 <- stats::setNames(r2[m$names[unname(input$ids[ends])]], ends)
             caption <- paste(private$.txt("labels", paste0("diagram_", value)),
                              sprintf(private$.txt("labels", "diagram_note"), sub("^0", "", format(1 - private$.level()))))
-            self$results$diagram$setState(.mo_diagram_state(model, private$.drawn, est, loadings, r2, caption))
+            legend <- c(private$.txt("labels", "significant"), private$.txt("labels", "not_significant"))
+            self$results$diagram$setState(.mo_diagram_state(model, private$.drawn, est, loadings, r2,
+                                                            .mo_diagram_look(self$options), caption, legend))
         },
 
         .plotDiagram = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            print(.mo_plot_diagram(image$state, theme))
+            print(.mo_plot_diagram(image$state, .mo_diagram_look(self$options), theme))
             TRUE
         },
 
@@ -324,7 +339,11 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 term <- input$term[match(paste(t$to, t$from), paste(model$paths$to, model$paths$from))]
 
                 test <- .mo_capture(.mo_term_test(m, y, term))$value
-                if (!is.null(test)) section$test$setRow(rowKey = i, values = test)
+                if (!is.null(test)) {
+                    section$test$setRow(rowKey = i, values = test)
+                    if (isTRUE(test$with < test$without))
+                        section$test$addFootnote(rowKey = i, "delta", private$.txt("notes", "no_gain"))
+                }
                 else section$test$addFootnote(rowKey = i, "p", private$.txt("notices", "compare_failed"))
 
                 slopes <- .mo_slopes(m, x, z, y, at = c(-1, 0, 1) * private$.probe(), level = level)
@@ -340,9 +359,16 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     region = private$.txt("labels", jn$region), cases = share,
                     low = if (length(two) == 2 || jn$region == "above") two[1] else "",
                     high = if (length(two) == 2) two[2] else if (jn$region == "below") two[1] else ""))
+                shown <- if (length(two) == 2) c(low = two[1], high = two[2]) else stats::setNames(two, if (jn$region == "above") "low" else "high")
+                for (k in names(shown)) if (shown[[k]] * jn$sd < min(scores) || shown[[k]] * jn$sd > max(scores))
+                    section$jn$addFootnote(rowKey = i, k, private$.txt("notes", "jn_out"))
+                effect <- paths[paths$outcome == y & paths$term == term, ]
+                # limits without an interaction come from the precision alone
+                # ES: sin interacción, los límites solo reflejan la precisión
+                if (length(two) && !isTRUE(effect$p < 1 - level))
+                    section$jn$addFootnote(rowKey = i, "region", private$.txt("notes", "jn_ns"))
                 private$.plotStates(t, m, x, z, y, slopes, jn, scores, .mo_scores(m, x, latent))
-                out$terms[[i]] <- list(t = t, test = test, slopes = slopes, jn = jn, share = share,
-                                       path = paths[paths$outcome == y & paths$term == term, ])
+                out$terms[[i]] <- list(t = t, test = test, slopes = slopes, jn = jn, share = share, path = effect)
             }
             section$test$setNote("test", private$.txt("notes", if (m$method == "sam") "test_sam" else "test"))
             section$slopes$setNote("slopes", private$.txt("notes", "slopes"))
@@ -369,8 +395,8 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             line <- .mo_slope_line(m, x, z, y, zs, private$.level())
             line$sig <- .mo_in_region(jn, zs)
             section$jnPlots$get(key = key)$setState(list(
-                line = line, limits = inside, scores = scores, labels = c(lab("significant"), lab("not_significant")),
-                xlab = sprintf(lab("axis_value"), t$m), ylab = sprintf(lab("axis_slope"), t$x, t$to)))
+                line = transform(line, z = z / jn$sd), limits = inside / jn$sd, scores = scores / jn$sd, labels = c(lab("significant"), lab("not_significant")),
+                xlab = sprintf(lab("axis_sd"), t$m), ylab = sprintf(lab("axis_slope"), t$x, t$to)))
         },
 
         # Every method, cached in the state of the table.
@@ -425,10 +451,10 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .mo_md_block(private$.txt("guides", g)))
             if (opt$showMethodsText) {
                 txt <- function(key) private$.txt("methods", key)
-                version <- function(pkg) as.character(utils::packageVersion(pkg))
+                version <- function(pkg) utils::packageDescription(pkg)$Version
                 text <- c(if (opt$method == "sam")
                               sprintf(txt("main_sam"), version("lavaan"), version("MODsemLab"), as.integer(prep$used))
-                          else sprintf(txt("main"), tolower(private$.txt("labels", opt$method)), version("lavaan"),
+                          else sprintf(txt("main"), private$.cited(opt$method), version("lavaan"),
                                        version("MODsemLab"), as.integer(prep$used), opt$estimator, txt(opt$missing)),
                           sprintf(txt(if (opt$method == "sam") "probing_sam" else "probing"), format(private$.probe()), format(100 * private$.level())),
                           if (NROW(boot$draws) >= 50)
@@ -444,7 +470,14 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ES: Los demás métodos que dieron resultado, para el párrafo de métodos.
         .others = function(rows) {
             keys <- setdiff(unique(rows$key), self$options$method)
-            paste(vapply(keys, function(k) private$.txt("labels", k), ""), collapse = ", ")
+            paste(vapply(keys, private$.cited, ""), collapse = "; ")
+        },
+
+        # A method inside a sentence, with its reference.
+        # ES: Un método dentro de una frase, con su referencia.
+        .cited = function(method) {
+            name <- private$.txt("labels", method)
+            sprintf("%s (%s)", sub(" \\(SAM\\)$", "", paste0(tolower(substr(name, 1, 1)), substring(name, 2))), .MO_CITE[[method]]$text)
         },
 
         .findings = function(fit, evidence) {

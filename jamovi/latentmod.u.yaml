@@ -181,12 +181,79 @@ children:
         children:
           - type: CheckBox
             name: pathDiagram
-          - type: CheckBox
-            name: diagramIndicators
-            enable: (pathDiagram)
-          - type: ComboBox
-            name: diagramValues
-            enable: (pathDiagram)
+          - type: Label
+            label: Layout
+            children:
+              - type: ComboBox
+                name: diagramLayout
+                enable: (pathDiagram)
+              - type: TextBox
+                name: diagramSize
+                format: number
+                enable: (pathDiagram)
+              - type: TextBox
+                name: diagramTitle
+                format: string
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: diagramIndicators
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: diagramCaption
+                enable: (pathDiagram)
+          - type: Label
+            label: Color of the Effects
+            children:
+              - type: ComboBox
+                name: sigColor
+                enable: (pathDiagram)
+              - type: ColorPicker
+                name: sigCustom
+                enable: (pathDiagram && sigColor:custom)
+              - type: ComboBox
+                name: nsColor
+                enable: (pathDiagram)
+              - type: ColorPicker
+                name: nsCustom
+                enable: (pathDiagram && nsColor:custom)
+              - type: CheckBox
+                name: nonsigDashed
+                enable: (pathDiagram)
+          - type: Label
+            label: Arrows and Coefficients
+            children:
+              - type: ComboBox
+                name: edgeWidth
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: edgeLabels
+                enable: (pathDiagram)
+              - type: ComboBox
+                name: diagramValues
+                enable: (pathDiagram)
+              - type: TextBox
+                name: edgeDigits
+                format: number
+                enable: (pathDiagram)
+              - type: TextBox
+                name: edgeLabelSize
+                format: number
+                enable: (pathDiagram && edgeLabels)
+          - type: Label
+            label: Size of the Nodes
+            children:
+              - type: TextBox
+                name: latentSize
+                format: number
+                enable: (pathDiagram)
+              - type: TextBox
+                name: manifestSize
+                format: number
+                enable: (pathDiagram && diagramIndicators)
+              - type: TextBox
+                name: nodeLabelSize
+                format: number
+                enable: (pathDiagram)
   - type: CollapseBox
     label: Tables and Plots
     collapsed: true

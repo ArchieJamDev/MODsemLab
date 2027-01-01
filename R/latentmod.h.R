@@ -24,6 +24,22 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             diagnosticsTable = FALSE,
             pathDiagram = TRUE,
             diagramIndicators = TRUE,
+            diagramLayout = "treeLR",
+            diagramSize = 100,
+            diagramTitle = "",
+            diagramCaption = TRUE,
+            latentSize = 100,
+            manifestSize = 100,
+            nodeLabelSize = 100,
+            sigColor = "darkBlue",
+            sigCustom = "#517BB1",
+            nsColor = "gray",
+            nsCustom = "#A8A8A8",
+            nonsigDashed = TRUE,
+            edgeWidth = "uniform",
+            edgeLabels = TRUE,
+            edgeLabelSize = 100,
+            edgeDigits = 2,
             diagramValues = "std",
             slopesPlot = TRUE,
             jnPlot = TRUE,
@@ -137,6 +153,107 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "diagramIndicators",
                 diagramIndicators,
                 default=TRUE)
+            private$..diagramLayout <- jmvcore::OptionList$new(
+                "diagramLayout",
+                diagramLayout,
+                options=list(
+                    "treeLR",
+                    "treeTB",
+                    "circle"),
+                default="treeLR")
+            private$..diagramSize <- jmvcore::OptionNumber$new(
+                "diagramSize",
+                diagramSize,
+                min=30,
+                max=300,
+                default=100)
+            private$..diagramTitle <- jmvcore::OptionString$new(
+                "diagramTitle",
+                diagramTitle,
+                default="")
+            private$..diagramCaption <- jmvcore::OptionBool$new(
+                "diagramCaption",
+                diagramCaption,
+                default=TRUE)
+            private$..latentSize <- jmvcore::OptionNumber$new(
+                "latentSize",
+                latentSize,
+                min=50,
+                max=200,
+                default=100)
+            private$..manifestSize <- jmvcore::OptionNumber$new(
+                "manifestSize",
+                manifestSize,
+                min=50,
+                max=200,
+                default=100)
+            private$..nodeLabelSize <- jmvcore::OptionNumber$new(
+                "nodeLabelSize",
+                nodeLabelSize,
+                min=50,
+                max=200,
+                default=100)
+            private$..sigColor <- jmvcore::OptionList$new(
+                "sigColor",
+                sigColor,
+                options=list(
+                    "ink",
+                    "blue",
+                    "darkBlue",
+                    "green",
+                    "gold",
+                    "red",
+                    "gray",
+                    "custom"),
+                default="darkBlue")
+            private$..sigCustom <- jmvcore::OptionColor$new(
+                "sigCustom",
+                sigCustom,
+                default="#517BB1")
+            private$..nsColor <- jmvcore::OptionList$new(
+                "nsColor",
+                nsColor,
+                options=list(
+                    "ink",
+                    "blue",
+                    "darkBlue",
+                    "green",
+                    "gold",
+                    "red",
+                    "gray",
+                    "custom"),
+                default="gray")
+            private$..nsCustom <- jmvcore::OptionColor$new(
+                "nsCustom",
+                nsCustom,
+                default="#A8A8A8")
+            private$..nonsigDashed <- jmvcore::OptionBool$new(
+                "nonsigDashed",
+                nonsigDashed,
+                default=TRUE)
+            private$..edgeWidth <- jmvcore::OptionList$new(
+                "edgeWidth",
+                edgeWidth,
+                options=list(
+                    "uniform",
+                    "estimate"),
+                default="uniform")
+            private$..edgeLabels <- jmvcore::OptionBool$new(
+                "edgeLabels",
+                edgeLabels,
+                default=TRUE)
+            private$..edgeLabelSize <- jmvcore::OptionNumber$new(
+                "edgeLabelSize",
+                edgeLabelSize,
+                min=50,
+                max=200,
+                default=100)
+            private$..edgeDigits <- jmvcore::OptionInteger$new(
+                "edgeDigits",
+                edgeDigits,
+                min=0,
+                max=4,
+                default=2)
             private$..diagramValues <- jmvcore::OptionList$new(
                 "diagramValues",
                 diagramValues,
@@ -186,6 +303,22 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..diagnosticsTable)
             self$.addOption(private$..pathDiagram)
             self$.addOption(private$..diagramIndicators)
+            self$.addOption(private$..diagramLayout)
+            self$.addOption(private$..diagramSize)
+            self$.addOption(private$..diagramTitle)
+            self$.addOption(private$..diagramCaption)
+            self$.addOption(private$..latentSize)
+            self$.addOption(private$..manifestSize)
+            self$.addOption(private$..nodeLabelSize)
+            self$.addOption(private$..sigColor)
+            self$.addOption(private$..sigCustom)
+            self$.addOption(private$..nsColor)
+            self$.addOption(private$..nsCustom)
+            self$.addOption(private$..nonsigDashed)
+            self$.addOption(private$..edgeWidth)
+            self$.addOption(private$..edgeLabels)
+            self$.addOption(private$..edgeLabelSize)
+            self$.addOption(private$..edgeDigits)
             self$.addOption(private$..diagramValues)
             self$.addOption(private$..slopesPlot)
             self$.addOption(private$..jnPlot)
@@ -212,6 +345,22 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         diagnosticsTable = function() private$..diagnosticsTable$value,
         pathDiagram = function() private$..pathDiagram$value,
         diagramIndicators = function() private$..diagramIndicators$value,
+        diagramLayout = function() private$..diagramLayout$value,
+        diagramSize = function() private$..diagramSize$value,
+        diagramTitle = function() private$..diagramTitle$value,
+        diagramCaption = function() private$..diagramCaption$value,
+        latentSize = function() private$..latentSize$value,
+        manifestSize = function() private$..manifestSize$value,
+        nodeLabelSize = function() private$..nodeLabelSize$value,
+        sigColor = function() private$..sigColor$value,
+        sigCustom = function() private$..sigCustom$value,
+        nsColor = function() private$..nsColor$value,
+        nsCustom = function() private$..nsCustom$value,
+        nonsigDashed = function() private$..nonsigDashed$value,
+        edgeWidth = function() private$..edgeWidth$value,
+        edgeLabels = function() private$..edgeLabels$value,
+        edgeLabelSize = function() private$..edgeLabelSize$value,
+        edgeDigits = function() private$..edgeDigits$value,
         diagramValues = function() private$..diagramValues$value,
         slopesPlot = function() private$..slopesPlot$value,
         jnPlot = function() private$..jnPlot$value,
@@ -237,6 +386,22 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..diagnosticsTable = NA,
         ..pathDiagram = NA,
         ..diagramIndicators = NA,
+        ..diagramLayout = NA,
+        ..diagramSize = NA,
+        ..diagramTitle = NA,
+        ..diagramCaption = NA,
+        ..latentSize = NA,
+        ..manifestSize = NA,
+        ..nodeLabelSize = NA,
+        ..sigColor = NA,
+        ..sigCustom = NA,
+        ..nsColor = NA,
+        ..nsCustom = NA,
+        ..nonsigDashed = NA,
+        ..edgeWidth = NA,
+        ..edgeLabels = NA,
+        ..edgeLabelSize = NA,
+        ..edgeDigits = NA,
         ..diagramValues = NA,
         ..slopesPlot = NA,
         ..jnPlot = NA,
@@ -294,7 +459,23 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "missing",
                     "ciLevel",
                     "diagramIndicators",
-                    "diagramValues")))
+                    "diagramValues",
+                    "diagramLayout",
+                    "diagramSize",
+                    "diagramTitle",
+                    "diagramCaption",
+                    "latentSize",
+                    "manifestSize",
+                    "nodeLabelSize",
+                    "sigColor",
+                    "sigCustom",
+                    "nsColor",
+                    "nsCustom",
+                    "nonsigDashed",
+                    "edgeWidth",
+                    "edgeLabels",
+                    "edgeLabelSize",
+                    "edgeDigits")))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
@@ -378,29 +559,35 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 list(
                                     `name`="cfi", 
                                     `title`="CFI", 
-                                    `type`="number"),
+                                    `type`="number", 
+                                    `format`="zto"),
                                 list(
                                     `name`="tli", 
                                     `title`="TLI", 
-                                    `type`="number"),
+                                    `type`="number", 
+                                    `format`="zto"),
                                 list(
                                     `name`="rmsea", 
                                     `title`="RMSEA", 
-                                    `type`="number"),
+                                    `type`="number", 
+                                    `format`="zto"),
                                 list(
                                     `name`="lower", 
                                     `title`="Lower", 
                                     `type`="number", 
-                                    `superTitle`="RMSEA 90% CI"),
+                                    `superTitle`="RMSEA 90% CI", 
+                                    `format`="zto"),
                                 list(
                                     `name`="upper", 
                                     `title`="Upper", 
                                     `type`="number", 
-                                    `superTitle`="RMSEA 90% CI"),
+                                    `superTitle`="RMSEA 90% CI", 
+                                    `format`="zto"),
                                 list(
                                     `name`="srmr", 
                                     `title`="SRMR", 
-                                    `type`="number"))))
+                                    `type`="number", 
+                                    `format`="zto"))))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="loadings",
@@ -446,7 +633,8 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 list(
                                     `name`="std", 
                                     `title`="Standardized", 
-                                    `type`="number"))))}))$new(options=options))
+                                    `type`="number", 
+                                    `format`="zto"))))}))$new(options=options))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
@@ -470,11 +658,7 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             title="Path Coefficients",
                             rows=0,
                             refs=list(
-                                "lin_2010",
-                                "little_2006",
-                                "marsh_2004",
-                                "algina_2001",
-                                "rosseel_2025"),
+                                "wen_2010"),
                             clearWith=list(
                                 "constructs",
                                 "structural",
@@ -527,7 +711,8 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 list(
                                     `name`="std", 
                                     `title`="Standardized", 
-                                    `type`="number"),
+                                    `type`="number", 
+                                    `format`="zto"),
                                 list(
                                     `name`="bootLower", 
                                     `title`="Lower", 
@@ -604,20 +789,24 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="without", 
                                     `title`="Without", 
                                     `type`="number", 
-                                    `superTitle`="R\u00B2"),
+                                    `superTitle`="R\u00B2", 
+                                    `format`="zto"),
                                 list(
                                     `name`="with", 
                                     `title`="With", 
                                     `type`="number", 
-                                    `superTitle`="R\u00B2"),
+                                    `superTitle`="R\u00B2", 
+                                    `format`="zto"),
                                 list(
                                     `name`="delta", 
                                     `title`="\u0394R\u00B2", 
-                                    `type`="number"),
+                                    `type`="number", 
+                                    `format`="zto"),
                                 list(
                                     `name`="f2", 
                                     `title`="f\u00B2", 
-                                    `type`="number"))))
+                                    `type`="number", 
+                                    `format`="zto"))))
                         self$add(jmvcore::Text$new(
                             options=options,
                             name="slopesGuide",
@@ -837,7 +1026,8 @@ latentmodResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 list(
                                     `name`="std", 
                                     `title`="Standardized", 
-                                    `type`="number"))))
+                                    `type`="number", 
+                                    `format`="zto"))))
                         self$add(jmvcore::Image$new(
                             options=options,
                             name="comparePlot",
@@ -954,6 +1144,22 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param diagnosticsTable .
 #' @param pathDiagram .
 #' @param diagramIndicators .
+#' @param diagramLayout .
+#' @param diagramSize .
+#' @param diagramTitle .
+#' @param diagramCaption .
+#' @param latentSize .
+#' @param manifestSize .
+#' @param nodeLabelSize .
+#' @param sigColor .
+#' @param sigCustom .
+#' @param nsColor .
+#' @param nsCustom .
+#' @param nonsigDashed .
+#' @param edgeWidth .
+#' @param edgeLabels .
+#' @param edgeLabelSize .
+#' @param edgeDigits .
 #' @param diagramValues .
 #' @param slopesPlot .
 #' @param jnPlot .
@@ -1009,6 +1215,22 @@ latentmod <- function(
     diagnosticsTable = FALSE,
     pathDiagram = TRUE,
     diagramIndicators = TRUE,
+    diagramLayout = "treeLR",
+    diagramSize = 100,
+    diagramTitle = "",
+    diagramCaption = TRUE,
+    latentSize = 100,
+    manifestSize = 100,
+    nodeLabelSize = 100,
+    sigColor = "darkBlue",
+    sigCustom = "#517BB1",
+    nsColor = "gray",
+    nsCustom = "#A8A8A8",
+    nonsigDashed = TRUE,
+    edgeWidth = "uniform",
+    edgeLabels = TRUE,
+    edgeLabelSize = 100,
+    edgeDigits = 2,
     diagramValues = "std",
     slopesPlot = TRUE,
     jnPlot = TRUE,
@@ -1044,6 +1266,22 @@ latentmod <- function(
         diagnosticsTable = diagnosticsTable,
         pathDiagram = pathDiagram,
         diagramIndicators = diagramIndicators,
+        diagramLayout = diagramLayout,
+        diagramSize = diagramSize,
+        diagramTitle = diagramTitle,
+        diagramCaption = diagramCaption,
+        latentSize = latentSize,
+        manifestSize = manifestSize,
+        nodeLabelSize = nodeLabelSize,
+        sigColor = sigColor,
+        sigCustom = sigCustom,
+        nsColor = nsColor,
+        nsCustom = nsCustom,
+        nonsigDashed = nonsigDashed,
+        edgeWidth = edgeWidth,
+        edgeLabels = edgeLabels,
+        edgeLabelSize = edgeLabelSize,
+        edgeDigits = edgeDigits,
         diagramValues = diagramValues,
         slopesPlot = slopesPlot,
         jnPlot = jnPlot,

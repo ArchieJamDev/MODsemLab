@@ -190,11 +190,64 @@ test_that("the diagram shows the numbers of the tables", {
 test_that("the diagram is drawn for every method and with observed variables", {
     observed <- list(DEMANDS, construct("Support", "sup", 1), EXHAUSTION)
     runs <- c(lapply(.MO_METHODS, function(m) moderate(method = m)),
-              list(moderate(constructs = observed), moderate(diagramValues = "est")))
+              list(moderate(constructs = observed), moderate(diagramValues = "est")),
+              lapply(c("treeTB", "circle"), function(l) moderate(diagramLayout = l)))
     for (r in runs) {
         s <- r$diagram$state
         expect_false(any(grepl("NA", vapply(s$arrows, `[[`, "", "label"))))
         expect_equal(sum(vapply(s$arrows, `[[`, "", "kind") == "moderation"), 1)
-        expect_s3_class(.mo_plot_diagram(s, list(fill = c("#FFFFFF", "#9FC5E8"), color = c("#333333", "#6D9EEB"))), "ggplot")
+        expect_s3_class(.mo_plot_diagram(s, .mo_diagram_look(r$options), list(fill = c("#FFFFFF", "#9FC5E8"), color = c("#333333", "#6D9EEB"))), "ggplot")
     }
+})
+
+test_that("the settings of the diagram do what they say", {
+    image <- function(...) moderate(...)$diagram
+    base <- image()
+    expect_lt(base$width, 650)
+    expect_equal(image(diagramSize = 50)$width, base$width / 2, tolerance = .01)
+    expect_gt(image(latentSize = 150)$width, base$width)
+    expect_lt(image(diagramCaption = FALSE)$height, base$height)
+    expect_gt(image(diagramTitle = "My model")$height, base$height)
+    label <- function(i) vapply(i$state$arrows, `[[`, "", "label")
+    expect_true(all(label(image(edgeLabels = FALSE)) == ""))
+    expect_match(label(image(edgeDigits = 3))[1], "^.?0[.][0-9]{3}[*]?$")
+    # colours and dashes follow significance, not the kind of arrow
+    r <- moderate(sigColor = "green", nsColor = "custom", nsCustom = "#123456")
+    s <- r$diagram$state
+    tested <- which(vapply(s$arrows, `[[`, "", "kind") != "loading")
+    s$arrows[[tested[1]]]$sig <- FALSE
+    layers <- .mo_plot_diagram(s, .mo_diagram_look(r$options), list(fill = c("#FFFFFF", "#9FC5E8"), color = c("#333333", "#6D9EEB")))$layers
+    drawn <- function(what) vapply(layers[seq_along(s$arrows)], function(l) l$aes_params[[what]], "")
+    expect_equal(unname(drawn("colour")[tested]), ifelse(seq_along(tested) == 1, "#123456", "#4CA552"))
+    expect_equal(unname(drawn("linetype")[tested]), ifelse(seq_along(tested) == 1, "dashed", "solid"))
+    expect_true(all(drawn("colour")[-tested] == "#333333"))
+    expect_null(.mo_diagram_look(list(sigColor = "ink"))$sig)
+    expect_equal(unname(.MO_COLORS), jmvcore::colorPalette(6, "jmv", "color"))
+})
+
+test_that("a null interaction is reported without odd numbers", {
+    r <- moderate(constructs = list(construct("C1", "dem"), construct("C2", "sup"), construct("C3", "aut"), construct("C4", "exh")),
+                  structural = list(list("C3"), list("C1", "C3", c("C1", "C4"), "C4"), list(), list()),
+                  showMethodsText = TRUE, bootstrap = TRUE, bootReps = 100)
+    test <- r$moderationSection$test
+    expect_lt(test$asDF$with, test$asDF$without)
+    expect_equal(c(test$asDF$delta, test$asDF$f2), c(0, 0))
+    expect_match(test$getCell(rowNo = 1, "delta")$footnotes, "did not rise")
+    expect_match(r$moderationSection$jn$getCell(rowNo = 1, "region")$footnotes, "not significant")
+    expect_match(r$interpretation$content, "b = -0.004", fixed = TRUE)
+    expect_false(any(grepl("\u22120.00", vapply(r$diagram$state$arrows, `[[`, "", "label"), fixed = TRUE)))
+    expect_match(r$structuralSection$paths$notes$few$note, "1000")
+    expect_equal(r$modelSection$model$asDF$predictors[2], "C1, C3, C4, C1 \u00d7 C4")
+    expect_match(r$methodsText$content, "double centering (Lin et al., 2010)", fixed = TRUE)
+    # the plot and the table of the regions use the same scale
+    state <- r$moderationSection$jnPlots$get(key = r$moderationSection$jnPlots$itemKeys[[1]])$state
+    jn <- r$moderationSection$jn$asDF
+    expect_equal(state$limits, c(jn$low, jn$high))
+})
+
+test_that("a limit outside the data is marked", {
+    jn <- moderate()$moderationSection$jn
+    expect_gt(jn$asDF$high, 5)
+    expect_match(jn$getCell(rowNo = 1, "high")$footnotes, "Beyond the values")
+    expect_length(jn$getCell(rowNo = 1, "low")$footnotes, 0)
 })

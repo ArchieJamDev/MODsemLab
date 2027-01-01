@@ -99,11 +99,12 @@
             outside = .("Outside the limits"),
             within = .("Between the limits"),
             axis_value = .("%s (distance from the mean)"),
+            axis_sd = .("%s (SD from the mean)"),
             axis_slope = .("Effect of %s on %s"),
             axis_estimate = .("Estimate and confidence interval"),
             diagram_std = .("Standardized coefficients."),
             diagram_est = .("Unstandardized coefficients."),
-            diagram_note = .("* p < %s; dashed arrows are not significant. An arrow that ends on a path is a moderation. Covariances, residuals and product indicators are not drawn."),
+            diagram_note = .("* p < %s. An arrow that ends on a path is a moderation. Covariances, residuals and product indicators are not drawn."),
             significant = .("Significant"),
             not_significant = .("Not significant")
         ),
@@ -114,11 +115,15 @@
             fit_sam = .("SAM estimates the measurement and structural models separately. This is the fit of the measurement model, with robust statistics."),
             std = .("Standardized interactions use the SDs of their two components (Wen et al., 2010), not the SD of the product."),
             test = .("Each term is tested against the same model with its coefficient fixed at zero."),
+            no_gain = .("The term adds no explained variance: R² did not rise when it was added, so ΔR² and f² are shown as 0."),
             test_sam = .("SAM has no chi-square difference test: this is the Wald test of the coefficient. R² without the term comes from the model without it."),
             slopes = .("The SD is the one of the moderator in the model; the other predictors are at their mean."),
             jn = .("Cases are placed with their estimated scores on the moderator."),
+            jn_out = .("Beyond the values of the moderator in the data, so it has no practical meaning."),
+            jn_ns = .("The interaction is not significant: these limits show where the effect is estimated with enough precision, not a change in the effect."),
             loadings = .("The loadings of the product indicators are not listed; the equivalent R code shows them."),
-            boot = .("Percentile intervals from %d resamples, seed %d.")
+            boot = .("Percentile intervals from %d resamples, seed %d."),
+            boot_few = .("For a final report, use at least 1000 resamples.")
         ),
 
         findings = list(
@@ -140,7 +145,7 @@
             test = .("The chi-square difference compares the model with and without the term. ΔR² is the extra variance of the outcome that the term explains, and f² expresses it relative to the unexplained variance. Interaction effects are usually small: look at the change in the slopes before calling one unimportant."),
             slopes = .("Each row is the effect of the predictor when the moderator is low, at its mean or high. The last row of each effect compares high with low: it tests whether the slopes differ. One slope being significant and the other not is not evidence of moderation."),
             jn = .("Instead of choosing values of the moderator, this technique finds where the effect starts or stops being significant. A region with few or no cases has no practical meaning, so check the percentage of cases."),
-            compare = .("Four methods build product indicators, each in its own way; SAM does without them: it estimates the measurement model first and the structural model afterwards. Similar estimates support the conclusion. A method that departs from the others is a reason to check the distribution of the indicators: the constrained method assumes normal constructs, and double centering is the most robust to departures from it.")
+            compare = .("Four methods build product indicators, each in its own way; SAM does without them: it estimates the measurement model first and the structural model afterwards. Similar estimates support the conclusion, but double centering and the unconstrained method usually give almost the same result, so they count as one. A method that departs from the others is a reason to check the distribution of the indicators: the constrained method assumes normal constructs, and double centering is the most robust to departures from it.")
         ),
 
         methods = list(
