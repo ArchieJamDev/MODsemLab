@@ -164,8 +164,6 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..diagramSize <- jmvcore::OptionNumber$new(
                 "diagramSize",
                 diagramSize,
-                min=30,
-                max=300,
                 default=100)
             private$..diagramTitle <- jmvcore::OptionString$new(
                 "diagramTitle",
@@ -178,20 +176,14 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..latentSize <- jmvcore::OptionNumber$new(
                 "latentSize",
                 latentSize,
-                min=50,
-                max=200,
                 default=100)
             private$..manifestSize <- jmvcore::OptionNumber$new(
                 "manifestSize",
                 manifestSize,
-                min=50,
-                max=200,
                 default=100)
             private$..nodeLabelSize <- jmvcore::OptionNumber$new(
                 "nodeLabelSize",
                 nodeLabelSize,
-                min=50,
-                max=200,
                 default=100)
             private$..sigColor <- jmvcore::OptionList$new(
                 "sigColor",
@@ -245,14 +237,10 @@ latentmodOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..edgeLabelSize <- jmvcore::OptionNumber$new(
                 "edgeLabelSize",
                 edgeLabelSize,
-                min=50,
-                max=200,
                 default=100)
             private$..edgeDigits <- jmvcore::OptionInteger$new(
                 "edgeDigits",
                 edgeDigits,
-                min=0,
-                max=4,
                 default=2)
             private$..diagramValues <- jmvcore::OptionList$new(
                 "diagramValues",
@@ -1106,7 +1094,7 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MODsemLab",
                 name = "latentmod",
-                version = c(0,9,1),
+                version = c(1,0,0),
                 options = options,
                 results = latentmodResults$new(options=options),
                 data = data,
@@ -1116,7 +1104,7 @@ latentmodBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'auto')
+                weightsSupport = 'none')
         }))
 
 #' Latent Moderation

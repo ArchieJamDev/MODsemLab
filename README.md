@@ -15,8 +15,7 @@
 > another depend on a third, and does the answer depend on the method?**
 
 MODsemLab estimates interactions and quadratic effects between latent variables
-in covariance-based structural equation models, without writing syntax. It is
-under development (0.9.1) and not yet in the jamovi library.
+in covariance-based structural equation models, without writing syntax.
 
 ## What it does
 
@@ -44,7 +43,15 @@ three-way interactions and distribution-analytic methods (LMS, QML).
 
 ## Installation
 
-Needs jamovi 28.14 or newer. Until there is a release, build it from source:
+Needs jamovi 28.14 or newer.
+
+**From a release file:** download the `.jmo` from the
+[latest release](https://github.com/ArchieJamDev/MODsemLab/releases/latest) and,
+in jamovi, open **⋮ › Modules › Install from file**. A `.jmo` only loads in the
+jamovi (R version) it was built for.
+
+**From source,** with jamovi installed, in R and from the folder of the
+repository:
 
 ```r
 install.packages("jmvtools", repos = c("https://repo.jamovi.org", "https://cloud.r-project.org"))
@@ -59,8 +66,12 @@ small and the same source works on Windows, macOS and Linux.
 
 ## Example data
 
-☰ › Open › Data Library › MODsemLab. The population model is known, so the
-results can be checked against it ([data/README.md](data/README.md)).
+☰ › Open › Data Library › MODsemLab › *Job demands, simulated (n=500)*. To see a
+moderation: name three constructs, Demands (`dem1`-`dem3`), Support
+(`sup1`-`sup3`) and Exhaustion (`exh1`-`exh3`); in the row of Exhaustion, drag
+Demands and Support, and then both together. Support weakens the effect of
+Demands. The population model is known, so the results can be checked against it
+([data/README.md](data/README.md)).
 
 ## Validation
 
@@ -76,7 +87,9 @@ en modelos de ecuaciones estructurales basados en covarianzas, sin escribir
 sintaxis. Compara cinco métodos en una sola ejecución (cuatro de indicadores
 producto y SAM) y explora cada interacción con pendientes simples y regiones de Johnson-Neyman.
 Los resultados incluyen interpretación en lenguaje claro, un párrafo de métodos
-y código R equivalente. Está en desarrollo (0.9.1).
+y código R equivalente. Se instala desde la
+[última versión](https://github.com/ArchieJamDev/MODsemLab/releases/latest): en jamovi,
+**⋮ › Módulos › Instalar desde archivo**, y reinícialo si ya tenías una anterior.
 
 ## License and author
 

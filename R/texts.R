@@ -70,6 +70,7 @@
             improper = .("The solution is not admissible (for example, a negative variance). Do not interpret it before finding the cause: a weak indicator, a small sample or too complex a model."),
             level = .("The confidence level must be between 0.50 and 0.999. 0.95 was used."),
             probe = .("The distance of the low and high values must be between 0.1 and 3 SD. 1 SD was used."),
+            diagram = .("A size of the path diagram or its number of decimals is outside the limits, so the nearest possible value was used. Sizes go from 50 to 200% (30 to 300% for the whole diagram) and decimals from 0 to 4."),
             reps = .("The number of resamples must be between 100 and 10000. 1000 was used."),
             boot_failed = .("%d of %d bootstrap resamples did not converge and were left out of the intervals."),
             boot_none = .("Too few bootstrap resamples converged to give intervals."),

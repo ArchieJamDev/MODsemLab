@@ -251,3 +251,35 @@ test_that("a limit outside the data is marked", {
     expect_match(jn$getCell(rowNo = 1, "high")$footnotes, "Beyond the values")
     expect_length(jn$getCell(rowNo = 1, "low")$footnotes, 0)
 })
+
+test_that("numbers out of range get a notice, not an error", {
+    r <- moderate(diagramSize = 5, edgeDigits = 9, latentSize = 1)
+    expect_match(notices(r), "nearest possible value", all = FALSE)
+    expect_false(anyNA(r$structuralSection$paths$asDF$est))
+    expect_length(grep("nearest possible value", notices(moderate())), 0)
+    skip_if_not(file.exists("../../jamovi/latentmod.a.yaml"))
+    limits <- grep("^ +(min|max):", readLines("../../jamovi/latentmod.a.yaml", encoding = "UTF-8"))
+    expect_length(limits, 0)
+})
+
+test_that("difficult data end with a message of the module", {
+    expect_error(moderate(data = demands[0, ]), "numeric|cases|same value")
+    empty <- demands; empty$dem1 <- NA_real_
+    expect_error(moderate(data = empty), "dem1|cases")
+    accents <- demands; names(accents)[match(c("dem1", "sup1"), names(accents))] <- c("presi\u00f3n, d\u00eda + 1", "\u00bfapoyo?")
+    r <- moderate(data = accents, showCode = TRUE, constructs = list(
+        list(label = "Exigencias \u00f1", vars = list("presi\u00f3n, d\u00eda + 1", "dem2", "dem3")),
+        list(label = "Apoyo", vars = list("\u00bfapoyo?", "sup2", "sup3")), EXHAUSTION),
+        structural = list(list(), list(), list("Exigencias \u00f1", "Apoyo", c("Exigencias \u00f1", "Apoyo"))))
+    expect_equal(r$structuralSection$paths$asDF$est, moderate()$structuralSection$paths$asDF$est, tolerance = 1e-6)
+    env <- new.env(); env$data <- accents
+    utils::capture.output(eval(parse(text = r$code$content), env))
+    expect_true(lavaan::lavInspect(env$fit, "converged"))
+})
+
+test_that("the R code has no line that the PDF would cut", {
+    for (method in .MO_METHODS) {
+        code <- moderate(method = method, showCode = TRUE)$code$content
+        expect_lte(max(nchar(strsplit(code, "\n")[[1]])), 92)
+    }
+})

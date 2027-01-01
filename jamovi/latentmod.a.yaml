@@ -14,8 +14,9 @@ name: latentmod
 title: Latent Moderation
 menuGroup: MODsem Lab
 menuTitle: Latent Moderation
-version: '0.9.1'
+version: '1.0.0'
 jas: '1.2'
+weightsSupport: none
 
 description:
     main: >
@@ -173,7 +174,7 @@ options:
     default: true
 
   - name: diagramIndicators
-    title: Show the indicators
+    title: Indicators in the diagram
     type: Bool
     default: true
 
@@ -192,8 +193,6 @@ options:
   - name: diagramSize
     title: Diagram size (%)
     type: Number
-    min: 30
-    max: 300
     default: 100
 
   - name: diagramTitle
@@ -209,22 +208,16 @@ options:
   - name: latentSize
     title: Constructs (%)
     type: Number
-    min: 50
-    max: 200
     default: 100
 
   - name: manifestSize
     title: Indicators (%)
     type: Number
-    min: 50
-    max: 200
     default: 100
 
   - name: nodeLabelSize
     title: Names (%)
     type: Number
-    min: 50
-    max: 200
     default: 100
 
   # Colors of the structural effects: jamovi's palette, the color of the text or
@@ -306,15 +299,11 @@ options:
   - name: edgeLabelSize
     title: Coefficient size (%)
     type: Number
-    min: 50
-    max: 200
     default: 100
 
   - name: edgeDigits
     title: Decimals
     type: Integer
-    min: 0
-    max: 4
     default: 2
 
   - name: diagramValues

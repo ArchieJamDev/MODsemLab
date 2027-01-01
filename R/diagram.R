@@ -39,20 +39,25 @@
 # ES: Los ajustes del diagrama, con los tamaños como factores y los valores
 # imposibles llevados al posible más cercano. Un color NULL sigue el tema.
 .mo_diagram_look <- function(o) {
+    changed <- FALSE
     within <- function(name, low, high, default) {
         v <- o[[name]]
-        if (!is.numeric(v) || length(v) != 1 || is.na(v)) default else min(max(v, low), high)
+        used <- if (!is.numeric(v) || length(v) != 1 || is.na(v)) default else min(max(v, low), high)
+        if (!identical(as.numeric(used), as.numeric(v))) changed <<- TRUE
+        used
     }
     color <- function(choice, custom) {
         v <- if (identical(choice, "custom")) custom else unname(.MO_COLORS[choice])
         if (is.character(v) && length(v) == 1 && grepl("^#[0-9a-fA-F]{6}$", v)) v
     }
-    list(layout = o$diagramLayout, indicators = o$diagramIndicators, title = trimws(o$diagramTitle), caption = o$diagramCaption,
+    look <- list(layout = o$diagramLayout, indicators = o$diagramIndicators, title = trimws(o$diagramTitle), caption = o$diagramCaption,
          scale = within("diagramSize", 30, 300, 100) / 100, latent = within("latentSize", 50, 200, 100) / 100,
          manifest = within("manifestSize", 50, 200, 100) / 100, names = within("nodeLabelSize", 50, 200, 100) / 100,
          values = o$edgeLabels, value_size = within("edgeLabelSize", 50, 200, 100) / 100,
          digits = round(within("edgeDigits", 0, 4, 2)), by_value = identical(o$edgeWidth, "estimate"), dashed = o$nonsigDashed,
          sig = color(o$sigColor, o$sigCustom), ns = color(o$nsColor, o$nsCustom))
+    look$changed <- changed
+    look
 }
 
 # Column of each construct: one after its last predictor.

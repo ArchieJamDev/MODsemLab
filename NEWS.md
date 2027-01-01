@@ -1,6 +1,6 @@
-# MODsemLab 0.9.1 (in development)
+# MODsemLab 1.0.0
 
-First version of the module.
+First public version of the module, prepared for the jamovi Library.
 
 - Latent Moderation analysis: interactions and quadratic effects with four
   product-indicator methods (double centering, residual centering,
@@ -14,3 +14,11 @@ First version of the module.
 - Key findings, guides, methods paragraph and equivalent R code, in English
   and Spanish.
 - Simulated example data with a known population model.
+
+## Since 0.9.1
+
+- A size of the path diagram out of range gets a notice and the nearest possible
+  value, instead of an error in place of the whole report.
+- The equivalent R code breaks its long lines, so the PDF of jamovi does not cut
+  them.
+- jamovi is told that the analysis does not use case weights.
