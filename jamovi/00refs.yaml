@@ -1,0 +1,98 @@
+# -----------------------------------------------------------------------------
+# MODsemLab
+# A jamovi module for latent moderation in covariance-based structural
+# equation modeling, with evidence-based methodological guidance.
+#
+# Copyright (C) 2027 Arquímedes De León Chacón Chacón
+#
+# This file is part of MODsemLab, licensed under the GNU General Public
+# License, version 3 or later. See https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+refs:
+    lavaan_pkg:
+        type: 'article'
+        author: 'Rosseel, Y.'
+        year: 2012
+        title: 'lavaan: An R package for structural equation modeling'
+        publisher: 'Journal of Statistical Software'
+        volume: '48'
+        issue: '2'
+        pages: '1-36'
+        url: https://doi.org/10.18637/jss.v048.i02
+
+    wen_2010:
+        type: 'article'
+        author: 'Wen, Z., Marsh, H. W., & Hau, K.-T.'
+        year: 2010
+        title: 'Structural equation models of latent interactions: An appropriate standardized solution and its scale-free properties'
+        publisher: 'Structural Equation Modeling'
+        volume: '17'
+        issue: '1'
+        pages: '1-22'
+        url: https://doi.org/10.1080/10705510903438872
+
+    rosseel_2025:
+        type: 'article'
+        author: 'Rosseel, Y., Burghgraeve, E., Loh, W. W., & Schermelleh-Engel, K.'
+        year: 2025
+        title: 'Structural after measurement (SAM) approaches for accommodating latent quadratic and interaction effects'
+        publisher: 'Behavior Research Methods'
+        volume: '57'
+        pages: '101'
+        url: https://doi.org/10.3758/s13428-024-02532-y
+
+    lin_2010:
+        type: 'article'
+        author: 'Lin, G.-C., Wen, Z., Marsh, H. W., & Lin, H.-S.'
+        year: 2010
+        title: 'Structural equation models of latent interactions: Clarification of orthogonalizing and double-mean-centering strategies'
+        publisher: 'Structural Equation Modeling'
+        volume: '17'
+        issue: '3'
+        pages: '374-391'
+        url: https://doi.org/10.1080/10705511.2010.488999
+
+    little_2006:
+        type: 'article'
+        author: 'Little, T. D., Bovaird, J. A., & Widaman, K. F.'
+        year: 2006
+        title: 'On the merits of orthogonalizing powered and product terms: Implications for modeling interactions among latent variables'
+        publisher: 'Structural Equation Modeling'
+        volume: '13'
+        issue: '4'
+        pages: '497-519'
+        url: https://doi.org/10.1207/s15328007sem1304_1
+
+    marsh_2004:
+        type: 'article'
+        author: 'Marsh, H. W., Wen, Z., & Hau, K.-T.'
+        year: 2004
+        title: 'Structural equation models of latent interactions: Evaluation of alternative estimation strategies and indicator construction'
+        publisher: 'Psychological Methods'
+        volume: '9'
+        issue: '3'
+        pages: '275-300'
+        url: https://doi.org/10.1037/1082-989X.9.3.275
+
+    algina_2001:
+        type: 'article'
+        author: 'Algina, J., & Moulder, B. C.'
+        year: 2001
+        title: 'A note on estimating the Jöreskog-Yang model for latent variable interaction using LISREL 8.3'
+        publisher: 'Structural Equation Modeling'
+        volume: '8'
+        issue: '1'
+        pages: '40-52'
+        url: https://doi.org/10.1207/S15328007SEM0801_3
+
+    johnson_1936:
+        type: 'article'
+        author: 'Johnson, P. O., & Neyman, J.'
+        year: 1936
+        title: 'Tests of certain linear hypotheses and their application to some educational problems'
+        publisher: 'Statistical Research Memoirs'
+        volume: '1'
+        pages: '57-93'
+...

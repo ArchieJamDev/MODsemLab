@@ -1,0 +1,54 @@
+# -----------------------------------------------------------------------------
+# MODsemLab
+# A jamovi module for latent moderation in covariance-based structural
+# equation modeling, with evidence-based methodological guidance.
+#
+# Copyright (C) 2027 Arquímedes De León Chacón Chacón
+#
+# This file is part of MODsemLab, licensed under the GNU General Public
+# License, version 3 or later. See https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+name: MODsemLab
+title: Latent Moderation Lab
+version: 0.9.1
+jms: '1.0'
+authors:
+  - Arquímedes De León Chacón Chacón
+maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
+date: '2027-01-01'
+type: R
+description: >
+  MODsemLab estimates interactions and quadratic effects between latent
+  variables in covariance-based structural equation models. It offers four
+  product-indicator methods (double centering, residual centering,
+  unconstrained and constrained) and the structural-after-measurement approach
+  (SAM), and compares them in one run, with simple
+  slopes, Johnson-Neyman regions and plain-language guidance. Models are built
+  from boxes, never typed, and validated before estimation.
+usesNative: false
+minApp: 28.14.0
+menuIcons:
+  MODsem Lab: icons/modsemlab.svg
+analyses:
+  - title: Latent Moderation
+    name: latentmod
+    ns: MODsemLab
+    menuGroup: MODsem Lab
+    menuTitle: Latent Moderation
+    description: >
+      Interactions and quadratic effects between latent variables in
+      covariance-based SEM: four product-indicator methods and SAM compared side
+      by side, a test of each interaction, simple slopes, Johnson-Neyman regions
+      and plain-language interpretation.
+    category: analyses
+datasets:
+  - name: Job demands, simulated (n=500)
+    path: modsemlab_demands.csv
+    description: >-
+      Simulated employees with a known population model: support weakens the
+      effect of demands on exhaustion, exhaustion raises turnover intention and
+      autonomy has a quadratic effect on engagement; CC0 - see data/README.md
+
+...

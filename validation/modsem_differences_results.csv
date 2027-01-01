@@ -1,0 +1,5 @@
+"case","engine","truth","mean","coverage","chisq"
+"Constrained, quadratic","MODsemLab",0.2,0.199,0.96,60.4
+"Constrained, quadratic","modsem",0.2,0.18,0.71,224.6
+"Residual centering, FIML","MODsemLab",0.25,0.249,0.96,58.3
+"Residual centering, FIML","modsem",0.25,0.02,0,815.9

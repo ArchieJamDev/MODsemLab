@@ -1,0 +1,1233 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Language: es\n"
+
+#: R/texts.R
+msgid ""
+"'%s' appears in the structural model but is not defined as a construct with "
+"indicators."
+msgstr "'%s' aparece en el modelo estructural, pero no está definido como constructo con indicadores."
+
+#: R/texts.R
+msgid "'%s' cannot predict itself."
+msgstr "'%s' no puede predecirse a sí mismo."
+
+#: R/texts.R
+msgid ""
+"'%s' has %d value(s) of %s, far outside the range of its other values (%s to "
+"%s). If this is a missing-data code, declare it as missing in jamovi's data "
+"view (Setup > Missing values) and run the analysis again."
+msgstr "'%s' tiene %d valor(es) de %s, muy fuera del rango de sus demás valores (%s a %s). Si es un código de dato perdido, decláralo como perdido en la vista de datos de jamovi (Configurar > Valores perdidos) y vuelve a ejecutar el análisis."
+
+#: R/texts.R
+msgid ""
+"'%s' has the same value for every case, so it carries no information. Remove "
+"it from its construct."
+msgstr "'%s' tiene el mismo valor en todos los casos, así que no aporta información. Quítala de su constructo."
+
+#: R/texts.R
+msgid "'%s' is an indicator of more than one construct. Keep it in one of them."
+msgstr "'%s' es indicador de más de un constructo. Déjala en uno solo."
+
+#: R/texts.R
+msgid "'%s' is not numeric. Indicators must be numeric variables."
+msgstr "'%s' no es numérica. Los indicadores deben ser variables numéricas."
+
+#: R/texts.R
+msgid ""
+"* p < %s. An arrow that ends on a path is a moderation. Covariances, "
+"residuals and product indicators are not drawn."
+msgstr "* p < %s. Una flecha que termina en una ruta es una moderación. No se dibujan covarianzas, residuos ni indicadores producto."
+
+#: R/texts.R
+msgid ""
+"%d of %d bootstrap resamples did not converge and were left out of the "
+"intervals."
+msgstr "%d de %d remuestras bootstrap no convergieron y quedaron fuera de los intervalos."
+
+#: R/texts.R
+msgid ""
+"%d of %d cases were excluded because of missing values: SAM uses complete "
+"cases only."
+msgstr "Se excluyeron %d de %d casos por valores perdidos: SAM usa solo casos completos."
+
+#: R/texts.R
+msgid ""
+"%d of %d cases were excluded because of missing values. Full information "
+"(FIML) in Estimation uses them."
+msgstr "Se excluyeron %d de %d casos por valores perdidos. Información completa (FIML), en Estimación, los aprovecha."
+
+#: R/texts.R
+msgid "%s (distance from the mean)"
+msgstr "%s (distancia a la media)"
+
+#: R/texts.R
+msgid "%s (SD from the mean)"
+msgstr "%s (DE desde la media)"
+
+#: R/texts.R
+msgid ""
+"%s moderates the effect of %s on %s (b = %s, p %s). Adding the interaction "
+"explains a further %s%% of the variance of %s."
+msgstr "%s modera el efecto de %s sobre %s (b = %s, p %s). Añadir la interacción explica un %s%% adicional de la varianza de %s."
+
+#: R/texts.R
+msgid "%s on %s, along %s itself"
+msgstr "%s sobre %s, a lo largo de %s"
+
+#: R/texts.R
+msgid "%s on %s, moderated by %s"
+msgstr "%s sobre %s, moderado por %s"
+
+#: R/texts.R
+msgid "Above the limit"
+msgstr "Por encima del límite"
+
+#: latentmod/ui[0][0]/constructs.addButton
+msgid "Add New Construct"
+msgstr "Agregar constructo"
+
+#: latentmod/options/edgeWidth.title
+msgid "Arrow width"
+msgstr "Grosor de las flechas"
+
+#: latentmod/ui[5][0][3].label
+msgid "Arrows and Coefficients"
+msgstr "Flechas y coeficientes"
+
+#: R/texts.R
+msgid "At every value"
+msgstr "En todos los valores"
+
+#: R/texts.R
+msgid "At no value"
+msgstr "En ningún valor"
+
+#: R/texts.R
+msgid "Below the limit"
+msgstr "Por debajo del límite"
+
+#: R/texts.R
+msgid "Between the limits"
+msgstr "Entre los límites"
+
+#: R/texts.R
+msgid ""
+"Beyond the values of the moderator in the data, so it has no practical "
+"meaning."
+msgstr "Queda fuera de los valores del moderador en los datos, así que no tiene significado práctico."
+
+#: latentmod/options/sigColor/blue.title
+#: latentmod/options/nsColor/blue.title
+msgid "Blue"
+msgstr "Azul"
+
+#: latentmod/ui[4].label
+msgid "Bootstrap"
+msgstr "Bootstrap"
+
+#: latentmod/results/structuralSection/paths.columns.superTitle
+msgid "Bootstrap CI"
+msgstr "IC bootstrap"
+
+#: R/texts.R
+msgid "Cases are placed with their estimated scores on the moderator."
+msgstr "Los casos se ubican con sus puntuaciones estimadas en el moderador."
+
+#: latentmod/results/moderationSection/jn.columns.title
+msgid "Cases With a Significant Effect"
+msgstr "Casos con efecto significativo"
+
+#: latentmod/results/modelSection/fit.columns.title
+msgid "CFI"
+msgstr "CFI"
+
+#: latentmod/options/diagramLayout/circle.title
+msgid "Circle"
+msgstr "Círculo"
+
+#: latentmod/results/compareSection/compare.title
+#: latentmod/results/compareSection/comparePlot.title
+msgid "Coefficient by Method"
+msgstr "Coeficiente por método"
+
+#: latentmod/options/edgeLabelSize.title
+msgid "Coefficient size (%)"
+msgstr "Tamaño de los coeficientes (%)"
+
+#: latentmod/options/diagramValues.title
+msgid "Coefficients"
+msgstr "Coeficientes"
+
+#: latentmod/options/edgeLabels.title
+msgid "Coefficients on the arrows"
+msgstr "Coeficientes en las flechas"
+
+#: latentmod/ui[5][0][2].label
+msgid "Color of the Effects"
+msgstr "Color de los efectos"
+
+#: latentmod/options/compareMethods.title
+msgid "Compare the methods"
+msgstr "Comparar los métodos"
+
+#: latentmod/results/compareSection.title
+msgid "Comparison of Methods"
+msgstr "Comparación de métodos"
+
+#: latentmod/results/structuralSection/paths.columns.superTitle
+#: latentmod/results/moderationSection/slopes.columns.superTitle
+#: latentmod/results/compareSection/compare.columns.superTitle
+msgid "Confidence Interval"
+msgstr "Intervalo de confianza"
+
+#: latentmod/options/ciLevel.title
+msgid "Confidence level"
+msgstr "Nivel de confianza"
+
+#: R/texts.R
+#: latentmod/options/method/ca.title
+msgid "Constrained"
+msgstr "Restringido"
+
+#: latentmod/results/modelSection/model.columns.title
+#: latentmod/results/modelSection/loadings.columns.title
+msgid "Construct"
+msgstr "Constructo"
+
+#: latentmod/options/constructs.default[0].label
+msgid "Construct 1"
+msgstr "Constructo 1"
+
+#: latentmod/options/constructs.title
+#: latentmod/ui[0][0].label
+#: latentmod/ui[1]/constructSupplier.label
+#: latentmod/results/modelSection/model.title
+msgid "Constructs"
+msgstr "Constructos"
+
+#: latentmod/options/latentSize.title
+msgid "Constructs (%)"
+msgstr "Constructos (%)"
+
+#: R/texts.R
+msgid ""
+"Constructs: give each construct a name and drag its indicators into it. "
+"Three or more indicators are advisable; a construct with one indicator is "
+"used as an observed variable, without correction for measurement error."
+msgstr "Constructos: ponle nombre a cada constructo y arrastra sus indicadores dentro. Conviene tener tres o más indicadores; un constructo con un solo indicador se usa como variable observada, sin corregir el error de medida."
+
+#: latentmod/options/sigColor/darkBlue.title
+#: latentmod/options/nsColor/darkBlue.title
+msgid "Dark blue"
+msgstr "Azul oscuro"
+
+#: latentmod/options/edgeDigits.title
+msgid "Decimals"
+msgstr "Decimales"
+
+#: latentmod/results/modelSection/fit.columns.title
+msgid "df"
+msgstr "gl"
+
+#: latentmod/options/diagramSize.title
+msgid "Diagram size (%)"
+msgstr "Tamaño del diagrama (%)"
+
+#: latentmod/options/diagnosticsTable.title
+msgid "Distribution of the indicators"
+msgstr "Distribución de los indicadores"
+
+#: latentmod/results/diagnosticsSection.title
+msgid "Distribution of the Indicators"
+msgstr "Distribución de los indicadores"
+
+#: R/texts.R
+#: latentmod/options/method/dblcent.title
+msgid "Double centering"
+msgstr "Doble centrado"
+
+#: latentmod/ui[0][0]/constructs.template/constructVars.ghostText
+msgid "drag indicators here"
+msgstr "arrastra aquí los indicadores"
+
+#: latentmod/ui[1]/constructSupplier[0]/structural.template/predictorList.ghostText
+msgid "drag predictors here"
+msgstr "arrastra aquí los predictores"
+
+#: R/texts.R
+msgid ""
+"Each interaction was tested with a chi-square difference test and probed "
+"with simple slopes at ±%s SD of the moderator and Johnson-Neyman regions, at "
+"a %s%% confidence level."
+msgstr "Cada interacción se probó con una prueba de diferencia de chi-cuadrado y se exploró con pendientes simples a ±%s DE del moderador y regiones de Johnson-Neyman, con un nivel de confianza del %s%%."
+
+#: R/texts.R
+msgid ""
+"Each interaction was tested with a Wald test and probed with simple slopes "
+"at ±%s SD of the moderator and Johnson-Neyman regions, at a %s%% confidence "
+"level."
+msgstr "Cada interacción se probó con una prueba de Wald y se exploró con pendientes simples a ±%s DE del moderador y regiones de Johnson-Neyman, con un nivel de confianza del %s%%."
+
+#: R/texts.R
+msgid ""
+"Each row is the effect of the predictor when the moderator is low, at its "
+"mean or high. The last row of each effect compares high with low: it tests "
+"whether the slopes differ. One slope being significant and the other not is "
+"not evidence of moderation."
+msgstr "Cada fila es el efecto del predictor cuando el moderador está bajo, en su media o alto. La última fila de cada efecto compara alto con bajo: prueba si las pendientes difieren. Que una pendiente sea significativa y la otra no lo sea no es evidencia de moderación."
+
+#: R/texts.R
+msgid ""
+"Each term is tested against the same model with its coefficient fixed at "
+"zero."
+msgstr "Cada término se prueba frente al mismo modelo con su coeficiente fijado en cero."
+
+#: latentmod/results/moderationSection/slopes.columns.title
+#: latentmod/results/moderationSection/jn.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Effect"
+msgstr "Efecto"
+
+#: latentmod/results/moderationSection/jn.columns.title
+msgid "Effect Is Significant"
+msgstr "El efecto es significativo"
+
+#: R/texts.R
+msgid "Effect of %s on %s"
+msgstr "Efecto de %s sobre %s"
+
+#: latentmod/options/showCode.title
+msgid "Equivalent R code"
+msgstr "Código R equivalente"
+
+#: latentmod/results/code.title
+msgid "Equivalent R Code"
+msgstr "Código R equivalente"
+
+#: latentmod/results/modelSection/loadings.columns.title
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Estimate"
+msgstr "Estimación"
+
+#: R/texts.R
+msgid "Estimate and confidence interval"
+msgstr "Estimación e intervalo de confianza"
+
+#: latentmod/ui[3].label
+msgid "Estimation"
+msgstr "Estimación"
+
+#: latentmod/options/estimator.title
+msgid "Estimator"
+msgstr "Estimador"
+
+#: R/texts.R
+msgid ""
+"Every construct needs a name: one of the constructs has indicators but an "
+"empty name."
+msgstr "Todo constructo necesita un nombre: uno de ellos tiene indicadores, pero el nombre está vacío."
+
+#: latentmod/results/diagnosticsSection/shape.columns.title
+msgid "Excess Kurtosis"
+msgstr "Curtosis en exceso"
+
+#: latentmod/options/swapRoles.title
+msgid "Exchange predictor and moderator"
+msgstr "Intercambiar predictor y moderador"
+
+#: latentmod/options/missing/listwise.title
+msgid "Exclude cases listwise"
+msgstr "Excluir casos por lista"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "f²"
+msgstr "f²"
+
+#: latentmod/options/edgeWidth/estimate.title
+msgid "Follows the coefficient"
+msgstr "Según el coeficiente"
+
+#: R/texts.R
+msgid "For a final report, use at least 1000 resamples."
+msgstr "Para un informe final, usa al menos 1000 remuestras."
+
+#: R/texts.R
+msgid ""
+"For a quadratic effect, open Quadratic Effects and choose the path that may "
+"be curved."
+msgstr "Para un efecto cuadrático, abre Efectos cuadráticos y elige la ruta que puede ser curva."
+
+#: R/texts.R
+msgid ""
+"Four methods build product indicators, each in its own way; SAM does without "
+"them: it estimates the measurement model first and the structural model "
+"afterwards. Similar estimates support the conclusion, but double centering "
+"and the unconstrained method usually give almost the same result, so they "
+"count as one. A method that departs from the others is a reason to check the "
+"distribution of the indicators: the constrained method assumes normal "
+"constructs, and double centering is the most robust to departures from it."
+msgstr "Cuatro métodos construyen indicadores producto, cada uno a su manera; SAM no los necesita: estima primero el modelo de medida y después el estructural. Si las estimaciones se parecen, la conclusión sale reforzada; eso sí, el doble centrado y el método no restringido suelen dar casi el mismo resultado, así que cuentan como uno. Si un método se aparta de los demás, revisa la distribución de los indicadores: el método restringido supone constructos normales y el doble centrado es el que mejor resiste cuando no lo son."
+
+#: latentmod/options/missing/fiml.title
+msgid "Full information (FIML)"
+msgstr "Información completa (FIML)"
+
+#: R/texts.R
+msgid "full information maximum likelihood"
+msgstr "máxima verosimilitud con información completa"
+
+#: latentmod/results/intro.title
+msgid "Getting Started"
+msgstr "Primeros pasos"
+
+#: latentmod/options/sigColor/gold.title
+#: latentmod/options/nsColor/gold.title
+msgid "Gold"
+msgstr "Dorado"
+
+#: latentmod/options/sigColor/gray.title
+#: latentmod/options/nsColor/gray.title
+msgid "Gray"
+msgstr "Gris"
+
+#: latentmod/options/sigColor/green.title
+#: latentmod/options/nsColor/green.title
+msgid "Green"
+msgstr "Verde"
+
+#: R/texts.R
+msgid "High (+%s SD)"
+msgstr "Alto (+%s DE)"
+
+#: R/texts.R
+msgid "High minus low"
+msgstr "Alto menos bajo"
+
+#: latentmod/options/showHelp.title
+msgid "How to read each result"
+msgstr "Cómo leer cada resultado"
+
+#: latentmod/results/compareSection/compareGuide.title
+msgid "How to Read the Comparison"
+msgstr "Cómo leer la comparación"
+
+#: latentmod/results/moderationSection/jnGuide.title
+msgid "How to Read the Johnson-Neyman Regions"
+msgstr "Cómo leer las regiones de Johnson-Neyman"
+
+#: latentmod/results/modelSection/modelGuide.title
+msgid "How to Read the Model"
+msgstr "Cómo leer el modelo"
+
+#: latentmod/results/structuralSection/pathsGuide.title
+msgid "How to Read the Paths"
+msgstr "Cómo leer las rutas"
+
+#: latentmod/results/moderationSection/slopesGuide.title
+msgid "How to Read the Simple Slopes"
+msgstr "Cómo leer las pendientes simples"
+
+#: latentmod/results/moderationSection/testGuide.title
+msgid "How to Read the Test of the Interaction"
+msgstr "Cómo leer la prueba de la interacción"
+
+#: latentmod/results/modelSection/loadings.columns.title
+msgid "Indicator"
+msgstr "Indicador"
+
+#: latentmod/results/modelSection/model.columns.title
+msgid "Indicators"
+msgstr "Indicadores"
+
+#: latentmod/options/manifestSize.title
+msgid "Indicators (%)"
+msgstr "Indicadores (%)"
+
+#: R/texts.R
+msgid ""
+"Instead of choosing values of the moderator, this technique finds where the "
+"effect starts or stops being significant. A region with few or no cases has "
+"no practical meaning, so check the percentage of cases."
+msgstr "En lugar de elegir valores del moderador, esta técnica encuentra dónde el efecto empieza o deja de ser significativo. Una región con pocos casos o sin ellos no tiene significado práctico, así que revisa el porcentaje de casos."
+
+#: latentmod/ui[1][1][0].label
+msgid "Interaction: select two constructs and move them together."
+msgstr "Interacción: selecciona dos constructos y muévelos juntos."
+
+#: package/analyses/latentmod.description
+#: latentmod/options.description.main
+msgid ""
+"Interactions and quadratic effects between latent variables in "
+"covariance-based SEM: four product-indicator methods and SAM compared side "
+"by side, a test of each interaction, simple slopes, Johnson-Neyman regions "
+"and plain-language interpretation."
+msgstr "Interacciones y efectos cuadráticos entre variables latentes en SEM basado en covarianzas: cuatro métodos de indicadores producto y SAM comparados lado a lado, una prueba de cada interacción, pendientes simples, regiones de Johnson-Neyman e interpretación en lenguaje claro."
+
+#: latentmod/options/showInterpretation.title
+msgid "Interpretation"
+msgstr "Interpretación"
+
+#: latentmod/ui[7].label
+msgid "Interpretation and Reporting"
+msgstr "Interpretación e informe"
+
+#: package/datasets/Jobdemands,simulated(n=500).name
+msgid "Job demands, simulated (n=500)"
+msgstr "Demandas laborales, simulado (n=500)"
+
+#: latentmod/options/jnPlot.title
+#: latentmod/results/moderationSection/jnPlots.title
+msgid "Johnson-Neyman"
+msgstr "Johnson-Neyman"
+
+#: latentmod/results/moderationSection/jn.title
+msgid "Johnson-Neyman Regions"
+msgstr "Regiones de Johnson-Neyman"
+
+#: latentmod/results/interpretation.title
+msgid "Key Findings"
+msgstr "Hallazgos principales"
+
+#: R/texts.R
+msgid "Latent"
+msgstr "Latente"
+
+#: package/analyses/latentmod.title
+#: package/analyses/latentmod.menuTitle
+#: latentmod/options.title
+#: latentmod/options.menuTitle
+#: latentmod/ui.title
+#: latentmod/results.title
+msgid "Latent Moderation"
+msgstr "Moderación latente"
+
+#: R/texts.R
+msgid ""
+"Latent moderation asks whether the effect of one construct on another "
+"changes with the level of a third one (the moderator), correcting for "
+"measurement error. A quadratic effect asks whether an effect changes along "
+"the predictor itself."
+msgstr "La moderación latente pregunta si el efecto de un constructo sobre otro cambia según el nivel de un tercero (el moderador), corrigiendo el error de medida. Un efecto cuadrático pregunta si un efecto cambia a lo largo del propio predictor."
+
+#: package.title
+msgid "Latent Moderation Lab"
+msgstr "Laboratorio de moderación latente"
+
+#: R/texts.R
+msgid ""
+"Latent moderation was estimated with a covariance-based structural equation "
+"model and product indicators built by %s, using all pairs of indicators, in "
+"lavaan %s (Rosseel, 2012) through MODsemLab %s. The sample had %d cases. The "
+"estimator was %s, and missing values were handled by %s."
+msgstr "La moderación latente se estimó con un modelo de ecuaciones estructurales basado en covarianzas e indicadores producto construidos por %s, usando todos los pares de indicadores, en lavaan %s (Rosseel, 2012) mediante MODsemLab %s. La muestra tuvo %d casos. El estimador fue %s y los valores perdidos se trataron con %s."
+
+#: R/texts.R
+msgid ""
+"Latent moderation was estimated with a covariance-based structural equation "
+"model and the local structural-after-measurement approach (SAM; Rosseel et "
+"al., 2025), which does not need product indicators, in lavaan %s (Rosseel, "
+"2012) through MODsemLab %s. The sample had %d complete cases. Standard "
+"errors take into account the uncertainty of the measurement model."
+msgstr "La moderación latente se estimó con un modelo de ecuaciones estructurales basado en covarianzas y el enfoque local de estructura después de la medida (SAM; Rosseel et al., 2025), que no necesita indicadores producto, en lavaan %s (Rosseel, 2012) mediante MODsemLab %s. La muestra tuvo %d casos completos. Los errores estándar tienen en cuenta la incertidumbre del modelo de medida."
+
+#: R/texts.R
+msgid "lavaan: %s"
+msgstr "lavaan: %s"
+
+#: latentmod/options/diagramLayout.title
+#: latentmod/ui[5][0][1].label
+msgid "Layout"
+msgstr "Disposición"
+
+#: latentmod/options/diagramLayout/treeLR.title
+msgid "Left to right"
+msgstr "De izquierda a derecha"
+
+#: latentmod/options/diagramCaption.title
+msgid "Legend and note"
+msgstr "Leyenda y nota"
+
+#: latentmod/results/moderationSection/jn.columns.superTitle
+msgid "Limits in SD"
+msgstr "Límites en DE"
+
+#: R/texts.R
+msgid "listwise deletion"
+msgstr "eliminación por lista"
+
+#: latentmod/options/measurementTable.title
+#: latentmod/results/modelSection/loadings.title
+msgid "Loadings"
+msgstr "Cargas"
+
+#: R/texts.R
+msgid "Low (-%s SD)"
+msgstr "Bajo (-%s DE)"
+
+#: latentmod/options/probeSd.title
+msgid "Low and high values, in SD"
+msgstr "Valores bajo y alto, en DE"
+
+#: latentmod/results/modelSection/fit.columns.title
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/moderationSection/slopes.columns.title
+#: latentmod/results/moderationSection/jn.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Lower"
+msgstr "Inferior"
+
+#: latentmod/options/estimator/ML.title
+msgid "Maximum likelihood (ML)"
+msgstr "Máxima verosimilitud (ML)"
+
+#: R/texts.R
+msgid "Mean"
+msgstr "Media"
+
+#: latentmod/options/method.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Method"
+msgstr "Método"
+
+#: latentmod/options/showMethodsText.title
+msgid "Methods paragraph"
+msgstr "Párrafo de métodos"
+
+#: latentmod/results/methodsText.title
+msgid "Methods Paragraph"
+msgstr "Párrafo de métodos"
+
+#: latentmod/results/diagnosticsSection/shape.columns.title
+msgid "Missing"
+msgstr "Perdidos"
+
+#: latentmod/options/missing.title
+msgid "Missing values"
+msgstr "Valores perdidos"
+
+#: latentmod/results/modelSection.title
+msgid "Model"
+msgstr "Modelo"
+
+#: latentmod/results/modelSection/fit.title
+msgid "Model Fit"
+msgstr "Ajuste del modelo"
+
+#: latentmod/results/moderationSection.title
+msgid "Moderation"
+msgstr "Moderación"
+
+#: latentmod/ui[6][0][0].label
+msgid "Moderator"
+msgstr "Moderador"
+
+#: latentmod/results/moderationSection/slopes.columns.title
+msgid "Moderator at"
+msgstr "Moderador en"
+
+#: package/analyses/latentmod.menuGroup
+#: latentmod/options.menuGroup
+msgid "MODsem Lab"
+msgstr "MODsem Lab"
+
+#: package.description
+msgid ""
+"MODsemLab estimates interactions and quadratic effects between latent "
+"variables in covariance-based structural equation models. It offers four "
+"product-indicator methods (double centering, residual centering, "
+"unconstrained and constrained) and the structural-after-measurement approach "
+"(SAM), and compares them in one run, with simple slopes, Johnson-Neyman "
+"regions and plain-language guidance. Models are built from boxes, never "
+"typed, and validated before estimation."
+msgstr "MODsemLab estima interacciones y efectos cuadráticos entre variables latentes en modelos de ecuaciones estructurales basados en covarianzas. Ofrece cuatro métodos de indicadores producto (doble centrado, centrado residual, no restringido y restringido) y el enfoque de estructura después de la medida (SAM), y los compara en una sola ejecución, con pendientes simples, regiones de Johnson-Neyman y guía en lenguaje claro. Los modelos se arman con cajas, nunca se escriben, y se validan antes de estimar."
+
+#: R/texts.R
+msgid "N = %d. Estimator: %s. Method: %s."
+msgstr "N = %d. Estimador: %s. Método: %s."
+
+#: latentmod/options/nodeLabelSize.title
+msgid "Names (%)"
+msgstr "Nombres (%)"
+
+#: R/texts.R
+msgid ""
+"Next: add an interaction or a quadratic effect. This module estimates models "
+"with at least one of them."
+msgstr "Siguiente paso: añade una interacción o un efecto cuadrático. Este módulo estima modelos que tengan al menos uno."
+
+#: R/texts.R
+msgid "Next: define the constructs of the model, with their indicators."
+msgstr "Siguiente paso: define los constructos del modelo, con sus indicadores."
+
+#: R/texts.R
+msgid "Next: drag predictors into the row of the outcome."
+msgstr "Siguiente paso: arrastra predictores a la fila del resultado."
+
+#: R/texts.R
+msgid "Not computable with these data: the model did not converge."
+msgstr "No se puede calcular con estos datos: el modelo no convergió."
+
+#: R/texts.R
+msgid "Not connected to the structural model, so left out of the analysis: %s."
+msgstr "Sin conexión con el modelo estructural, así que quedan fuera del análisis: %s."
+
+#: R/texts.R
+#: latentmod/options/nsColor.title
+msgid "Not significant"
+msgstr "No significativo"
+
+#: latentmod/options/nonsigDashed.title
+msgid "Not significant, dashed"
+msgstr "No significativos, discontinuos"
+
+#: R/texts.R
+msgid "Observed"
+msgstr "Observada"
+
+#: R/texts.R
+msgid ""
+"Only %d cases can be used, too few to estimate the model. Check the missing "
+"values."
+msgstr "Solo se pueden usar %d casos, muy pocos para estimar el modelo. Revisa los valores perdidos."
+
+#: R/texts.R
+msgid ""
+"Only two indicators: %s. The construct may be poorly identified; three or "
+"more are advisable."
+msgstr "Solo dos indicadores: %s. El constructo puede quedar mal identificado; conviene tener tres o más."
+
+#: latentmod/options/sigColor/custom.title
+#: latentmod/options/nsColor/custom.title
+msgid "Other"
+msgstr "Otro"
+
+#: latentmod/options/sigCustom.title
+#: latentmod/options/nsCustom.title
+msgid "Other color"
+msgstr "Otro color"
+
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/moderationSection/test.columns.title
+msgid "Outcome"
+msgstr "Resultado"
+
+#: R/texts.R
+msgid "Outside the limits"
+msgstr "Fuera de los límites"
+
+#: latentmod/results/structuralSection/paths.title
+msgid "Path Coefficients"
+msgstr "Coeficientes de ruta"
+
+#: latentmod/options/pathDiagram.title
+msgid "Path diagram"
+msgstr "Diagrama de rutas"
+
+#: latentmod/ui[5].label
+#: latentmod/results/diagram.title
+msgid "Path Diagram"
+msgstr "Diagrama de rutas"
+
+#: latentmod/ui[2]/pathSupplier.label
+msgid "Paths of the Model"
+msgstr "Rutas del modelo"
+
+#: R/texts.R
+msgid ""
+"Percentile bootstrap intervals used %d resamples (seed %d), estimating the "
+"whole model again in each one."
+msgstr "Los intervalos bootstrap percentiles usaron %d remuestras (semilla %d), estimando de nuevo todo el modelo en cada una."
+
+#: R/texts.R
+msgid "Percentile intervals from %d resamples, seed %d."
+msgstr "Intervalos percentiles con %d remuestras, semilla %d."
+
+#: latentmod/ui[6][0][2].label
+msgid "Plots"
+msgstr "Gráficos"
+
+#: latentmod/results/modelSection/model.columns.title
+msgid "Predicted by"
+msgstr "Predicho por"
+
+#: latentmod/results/structuralSection/paths.columns.title
+msgid "Predictor"
+msgstr "Predictor"
+
+#: latentmod/ui[1]/constructSupplier[0].label
+msgid "Predictors of Each Construct"
+msgstr "Predictores de cada constructo"
+
+#: latentmod/options/quadratic.title
+#: latentmod/ui[2].label
+msgid "Quadratic Effects"
+msgstr "Efectos cuadráticos"
+
+#: latentmod/results/moderationSection/test.columns.superTitle
+msgid "R²"
+msgstr "R²"
+
+#: latentmod/options/sigColor/red.title
+#: latentmod/options/nsColor/red.title
+msgid "Red"
+msgstr "Rojo"
+
+#: latentmod/options/bootReps.title
+msgid "Resamples"
+msgstr "Remuestras"
+
+#: R/texts.R
+#: latentmod/options/method/rca.title
+msgid "Residual centering"
+msgstr "Centrado residual"
+
+#: latentmod/results/modelSection/fit.columns.title
+msgid "RMSEA"
+msgstr "RMSEA"
+
+#: latentmod/results/modelSection/fit.columns.superTitle
+msgid "RMSEA 90% CI"
+msgstr "IC 90% del RMSEA"
+
+#: R/texts.R
+msgid "Robust (scaled) statistics."
+msgstr "Estadísticos robustos (escalados)."
+
+#: latentmod/options/estimator/MLR.title
+msgid "Robust maximum likelihood (MLR)"
+msgstr "Máxima verosimilitud robusta (MLR)"
+
+#: latentmod/results/modelSection/model.columns.title
+msgid "Role"
+msgstr "Rol"
+
+#: latentmod/options/bootstrap.title
+msgid "Run bootstrap"
+msgstr "Ejecutar bootstrap"
+
+#: R/texts.R
+msgid ""
+"SAM estimates the measurement and structural models separately. This is the "
+"fit of the measurement model, with robust statistics."
+msgstr "SAM estima por separado el modelo de medida y el estructural. Este es el ajuste del modelo de medida, con estadísticos robustos."
+
+#: R/texts.R
+msgid ""
+"SAM has no chi-square difference test: this is the Wald test of the "
+"coefficient. R² without the term comes from the model without it."
+msgstr "SAM no tiene prueba de diferencia de chi-cuadrado: esta es la prueba de Wald del coeficiente. El R² sin el término sale del modelo que no lo incluye."
+
+#: R/texts.R
+msgid ""
+"SAM is very unstable with fewer than 100 cases, and there are %d. Treat the "
+"result as exploratory."
+msgstr "SAM es muy inestable con menos de 100 casos, y hay %d. Trata el resultado como exploratorio."
+
+#: R/texts.R
+msgid ""
+"SAM needs at least one construct with three or more indicators. Choose "
+"another method for a model of observed variables."
+msgstr "SAM necesita al menos un constructo con tres o más indicadores. Elige otro método para un modelo de variables observadas."
+
+#: R/texts.R
+msgid ""
+"SAM needs at least three indicators per construct, and these have two: %s. "
+"Add an indicator or choose another method."
+msgstr "SAM necesita al menos tres indicadores por constructo, y estos tienen dos: %s. Agrega un indicador o elige otro método."
+
+#: R/texts.R
+msgid "SAM needs at least three indicators per construct."
+msgstr "SAM necesita al menos tres indicadores por constructo."
+
+#: R/texts.R
+msgid "SAM needs complete cases, and this comparison uses all cases (FIML)."
+msgstr "SAM necesita casos completos, y esta comparación usa todos los casos (FIML)."
+
+#: latentmod/results/modelSection/loadings.columns.title
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/moderationSection/slopes.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "SE"
+msgstr "EE"
+
+#: latentmod/options/bootSeed.title
+msgid "Seed"
+msgstr "Semilla"
+
+#: latentmod/options/diagramIndicators.title
+msgid "Show the indicators"
+msgstr "Mostrar los indicadores"
+
+#: R/texts.R
+#: latentmod/options/sigColor.title
+msgid "Significant"
+msgstr "Significativo"
+
+#: latentmod/options/slopesPlot.title
+msgid "Simple slopes"
+msgstr "Pendientes simples"
+
+#: latentmod/results/moderationSection/slopes.title
+#: latentmod/results/moderationSection/slopesPlots.title
+msgid "Simple Slopes"
+msgstr "Pendientes simples"
+
+#: package/datasets/Jobdemands,simulated(n=500).description
+msgid ""
+"Simulated employees with a known population model: support weakens the "
+"effect of demands on exhaustion, exhaustion raises turnover intention and "
+"autonomy has a quadratic effect on engagement; CC0 - see data/README.md"
+msgstr "Empleados simulados con un modelo poblacional conocido: el apoyo debilita el efecto de las demandas sobre el agotamiento, el agotamiento aumenta la intención de irse y la autonomía tiene un efecto cuadrático sobre el compromiso; CC0 - ver data/README.md"
+
+#: latentmod/ui[5][0][4].label
+msgid "Size of the Nodes"
+msgstr "Tamaño de los nodos"
+
+#: latentmod/results/diagnosticsSection/shape.columns.title
+msgid "Skewness"
+msgstr "Asimetría"
+
+#: latentmod/results/diagnosticsSection/shape.title
+msgid "Skewness and Kurtosis"
+msgstr "Asimetría y curtosis"
+
+#: latentmod/results/moderationSection/slopes.columns.title
+msgid "Slope"
+msgstr "Pendiente"
+
+#: latentmod/results/modelSection/fit.columns.title
+msgid "SRMR"
+msgstr "SRMR"
+
+#: latentmod/options/diagramValues/std.title
+#: latentmod/results/modelSection/loadings.columns.title
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Standardized"
+msgstr "Estandarizado"
+
+#: R/texts.R
+msgid "Standardized coefficients."
+msgstr "Coeficientes estandarizados."
+
+#: R/texts.R
+msgid ""
+"Standardized interactions use the SDs of their two components (Wen et al., "
+"2010), not the SD of the product."
+msgstr "Las interacciones estandarizadas usan las DE de sus dos componentes (Wen et al., 2010), no la DE del producto."
+
+#: R/texts.R
+#: latentmod/options/method/sam.title
+msgid "Structural after measurement (SAM)"
+msgstr "Estructura después de la medida (SAM)"
+
+#: latentmod/options/structural.title
+#: latentmod/results/structuralSection.title
+msgid "Structural Model"
+msgstr "Modelo estructural"
+
+#: latentmod/ui[1].label
+msgid "Structural Model and Interactions"
+msgstr "Modelo estructural e interacciones"
+
+#: R/texts.R
+msgid ""
+"Structural Model and Interactions: each construct has a row. Drag its "
+"predictors into the row. For an interaction, select two predictors and move "
+"them together."
+msgstr "Modelo estructural e interacciones: cada constructo tiene una fila. Arrastra sus predictores a la fila. Para una interacción, selecciona dos predictores y muévelos juntos."
+
+#: latentmod/ui[6][0][1].label
+msgid "Tables"
+msgstr "Tablas"
+
+#: latentmod/ui[6].label
+msgid "Tables and Plots"
+msgstr "Tablas y gráficos"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "Term"
+msgstr "Término"
+
+#: latentmod/results/moderationSection/test.title
+msgid "Test of Each Interaction and Quadratic Effect"
+msgstr "Prueba de cada interacción y efecto cuadrático"
+
+#: latentmod/options/sigColor/ink.title
+#: latentmod/options/nsColor/ink.title
+msgid "Text color"
+msgstr "Color del texto"
+
+#: R/texts.R
+msgid "The analysis was repeated with other methods to assess its robustness: %s."
+msgstr "El análisis se repitió con otros métodos para evaluar su solidez: %s."
+
+#: R/texts.R
+msgid ""
+"The chi-square difference compares the model with and without the term. ΔR² "
+"is the extra variance of the outcome that the term explains, and f² "
+"expresses it relative to the unexplained variance. Interaction effects are "
+"usually small: look at the change in the slopes before calling one "
+"unimportant."
+msgstr "La diferencia de chi-cuadrado compara el modelo con el término y sin él. ΔR² es la varianza adicional del resultado que explica el término, y f² la expresa en relación con la varianza no explicada. Los efectos de interacción suelen ser pequeños: mira cuánto cambian las pendientes antes de decir que uno no importa."
+
+#: R/texts.R
+msgid "The confidence level must be between 0.50 and 0.999. 0.95 was used."
+msgstr "El nivel de confianza debe estar entre 0.50 y 0.999. Se usó 0.95."
+
+#: R/texts.R
+msgid "The data frame must be called `data`."
+msgstr "El marco de datos debe llamarse `data`."
+
+#: R/texts.R
+msgid ""
+"The distance of the low and high values must be between 0.1 and 3 SD. 1 SD "
+"was used."
+msgstr "La distancia de los valores bajo y alto debe estar entre 0.1 y 3 DE. Se usó 1 DE."
+
+#: R/texts.R
+msgid "The effect is significant for %s%% of the cases."
+msgstr "El efecto es significativo para el %s%% de los casos."
+
+#: R/texts.R
+msgid "The effect of %s on %s is %s at low values of %s and %s at high values."
+msgstr "El efecto de %s sobre %s es %s con valores bajos de %s y %s con valores altos."
+
+#: R/texts.R
+msgid ""
+"The effect of %s on %s is curved (b = %s, p %s). The quadratic term explains "
+"a further %s%% of the variance of %s."
+msgstr "El efecto de %s sobre %s es curvo (b = %s, p %s). El término cuadrático explica un %s%% adicional de la varianza de %s."
+
+#: latentmod/ui[1][1][1].label
+msgid "The first is the predictor, the second the moderator."
+msgstr "El primero es el predictor y el segundo el moderador."
+
+#: R/texts.R
+msgid ""
+"The fit indices say whether the whole model, product indicators included, "
+"reproduces the data. CFI and TLI near .95 and RMSEA and SRMR under .06 to "
+".08 are usual guidelines, not strict limits. Loadings show how well each "
+"indicator represents its construct. The fit does not test the interaction."
+msgstr "Los índices de ajuste dicen si el modelo completo, con los indicadores producto, reproduce los datos. CFI y TLI cerca de .95 y RMSEA y SRMR por debajo de .06 a .08 son guías habituales, no límites estrictos. Las cargas muestran qué tan bien representa cada indicador a su constructo. El ajuste no prueba la interacción."
+
+#: R/texts.R
+msgid ""
+"The fit is below common guidelines (%s). Review the measurement model before "
+"interpreting the interaction."
+msgstr "El ajuste está por debajo de las guías habituales (%s). Revisa el modelo de medida antes de interpretar la interacción."
+
+#: R/texts.R
+msgid ""
+"The interaction %s has more than two constructs. MODsemLab estimates two-way "
+"interactions; build it from two constructs."
+msgstr "La interacción %s tiene más de dos constructos. MODsemLab estima interacciones de dos vías; ármala con dos constructos."
+
+#: R/texts.R
+msgid ""
+"The interaction %s predicts %s, but %s is not also a predictor of %s. Add "
+"the main effect of each component: without it, the interaction cannot be "
+"read as moderation."
+msgstr "La interacción %s predice %s, pero %s no es también predictor de %s. Añade el efecto principal de cada componente: sin él, la interacción no se puede leer como moderación."
+
+#: R/texts.R
+msgid ""
+"The interaction %s predicts %s, one of its own components. An interaction "
+"must predict a different construct."
+msgstr "La interacción %s predice %s, uno de sus propios componentes. Una interacción debe predecir un constructo distinto."
+
+#: R/texts.R
+msgid ""
+"The interaction is not significant: these limits show where the effect is "
+"estimated with enough precision, not a change in the effect."
+msgstr "La interacción no es significativa: estos límites muestran dónde se estima el efecto con precisión suficiente, no un cambio en el efecto."
+
+#: R/texts.R
+msgid ""
+"The loadings of the product indicators are not listed; the equivalent R code "
+"shows them."
+msgstr "Las cargas de los indicadores producto no se listan; el código R equivalente las muestra."
+
+#: R/texts.R
+msgid "The methods compared lead to the same conclusion about %s."
+msgstr "Los métodos comparados llevan a la misma conclusión sobre %s."
+
+#: R/texts.R
+msgid ""
+"The methods do not agree about %s: it is significant with %s and not with "
+"%s. Report this; the conclusion depends on the method."
+msgstr "Los métodos no coinciden sobre %s: es significativa con %s y no con %s. Infórmalo; la conclusión depende del método."
+
+#: R/texts.R
+msgid "The model could not be estimated: %s"
+msgstr "No se pudo estimar el modelo: %s"
+
+#: R/texts.R
+msgid ""
+"The model did not converge, so there are no trustworthy results to report. "
+"Try another method, check that the indicators of each construct correlate, "
+"or simplify the model."
+msgstr "El modelo no convergió, así que no hay resultados confiables que mostrar. Prueba otro método, revisa que los indicadores de cada constructo correlacionen o simplifica el modelo."
+
+#: R/texts.R
+msgid ""
+"The model fits acceptably by common guidelines (CFI ≥ .90, RMSEA ≤ .08, SRMR "
+"≤ .08)."
+msgstr "El modelo ajusta de forma aceptable según las guías habituales (CFI ≥ .90, RMSEA ≤ .08, SRMR ≤ .08)."
+
+#: R/texts.R
+msgid ""
+"The model has %d product indicators for %d cases. Results can be unstable; "
+"fewer indicators per construct or more cases would help."
+msgstr "El modelo tiene %d indicadores producto para %d casos. Los resultados pueden ser inestables; ayudaría tener menos indicadores por constructo o más casos."
+
+#: R/texts.R
+msgid ""
+"The moderator '%s' has only two values. The slope at each value is "
+"meaningful; the values between them, and the Johnson-Neyman regions, are not."
+msgstr "El moderador '%s' tiene solo dos valores. La pendiente en cada valor tiene sentido; los valores intermedios y las regiones de Johnson-Neyman, no."
+
+#: R/texts.R
+msgid ""
+"The name '%s' is used for more than one construct. Give each construct a "
+"different name."
+msgstr "El nombre '%s' se usa en más de un constructo. Dale a cada constructo un nombre distinto."
+
+#: R/texts.R
+msgid "The number of resamples must be between 100 and 10000. 1000 was used."
+msgstr "El número de remuestras debe estar entre 100 y 10000. Se usaron 1000."
+
+#: R/texts.R
+msgid ""
+"The SD is the one of the moderator in the model; the other predictors are at "
+"their mean."
+msgstr "La DE es la del moderador en el modelo; los demás predictores están en su media."
+
+#: R/texts.R
+msgid ""
+"The solution is not admissible (for example, a negative variance). Do not "
+"interpret it before finding the cause: a weak indicator, a small sample or "
+"too complex a model."
+msgstr "La solución no es admisible (por ejemplo, una varianza negativa). No la interpretes antes de encontrar la causa: un indicador débil, una muestra pequeña o un modelo demasiado complejo."
+
+#: R/texts.R
+msgid ""
+"The solution of this method is not admissible (for example, a negative "
+"variance), so it does not count in the conclusion."
+msgstr "La solución de este método no es admisible (por ejemplo, una varianza negativa), así que no cuenta en la conclusión."
+
+#: R/texts.R
+msgid "The structural model has a loop (%s). Remove one path of the loop."
+msgstr "El modelo estructural tiene un ciclo (%s). Quita una de sus rutas."
+
+#: R/texts.R
+msgid ""
+"The term adds no explained variance: R² did not rise when it was added, so "
+"ΔR² and f² are shown as 0."
+msgstr "El término no añade varianza explicada: R² no subió al incluirlo, así que ΔR² y f² se muestran como 0."
+
+#: R/texts.R
+msgid "There is no evidence of a curved effect of %s on %s (b = %s, p %s)."
+msgstr "No hay evidencia de un efecto curvo de %s sobre %s (b = %s, p %s)."
+
+#: R/texts.R
+msgid ""
+"There is no evidence that %s moderates the effect of %s on %s (b = %s, p "
+"%s). This does not prove that the effect is constant: interactions need "
+"large samples to be detected."
+msgstr "No hay evidencia de que %s modere el efecto de %s sobre %s (b = %s, p %s). Esto no demuestra que el efecto sea constante: las interacciones necesitan muestras grandes para detectarse."
+
+#: latentmod/options/diagramTitle.title
+msgid "Title"
+msgstr "Título"
+
+#: latentmod/results/modelSection/fit.columns.title
+msgid "TLI"
+msgstr "TLI"
+
+#: R/texts.R
+msgid "Too few bootstrap resamples converged to give intervals."
+msgstr "Convergieron muy pocas remuestras bootstrap para dar intervalos."
+
+#: latentmod/options/diagramLayout/treeTB.title
+msgid "Top to bottom"
+msgstr "De arriba abajo"
+
+#: R/texts.R
+#: latentmod/options/method/uca.title
+msgid "Unconstrained"
+msgstr "No restringido"
+
+#: latentmod/options/edgeWidth/uniform.title
+msgid "Uniform"
+msgstr "Uniforme"
+
+#: latentmod/options/diagramValues/est.title
+msgid "Unstandardized"
+msgstr "No estandarizados"
+
+#: R/texts.R
+msgid "Unstandardized coefficients."
+msgstr "Coeficientes no estandarizados."
+
+#: latentmod/results/modelSection/fit.columns.title
+#: latentmod/results/structuralSection/paths.columns.title
+#: latentmod/results/moderationSection/slopes.columns.title
+#: latentmod/results/moderationSection/jn.columns.title
+#: latentmod/results/compareSection/compare.columns.title
+msgid "Upper"
+msgstr "Superior"
+
+#: R/texts.R
+msgid ""
+"Used as an observed variable, without correction for measurement error, "
+"because it has one indicator: %s."
+msgstr "Se usan como variable observada, sin corregir el error de medida, porque tienen un solo indicador: %s."
+
+#: latentmod/results/diagnosticsSection/shape.columns.title
+msgid "Variable"
+msgstr "Variable"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "With"
+msgstr "Con el término"
+
+#: R/texts.R
+msgid ""
+"With %d cases, SAM can miss a real interaction. In our simulations, about "
+"200 were needed to detect a medium effect reliably."
+msgstr "Con %d casos, SAM puede pasar por alto una interacción real. En nuestras simulaciones hicieron falta unos 200 para detectar con fiabilidad un efecto mediano."
+
+#: latentmod/ui[2]/pathSupplier[0].label
+msgid "With a Quadratic Effect"
+msgstr "Con efecto cuadrático"
+
+#: R/texts.R
+msgid ""
+"With an interaction in the model, the path of each component is its effect "
+"when the other component is at its mean. It is not an overall effect, so "
+"read it together with the simple slopes."
+msgstr "Con una interacción en el modelo, la ruta de cada componente es su efecto cuando el otro componente está en su media. No es un efecto general, así que léela junto con las pendientes simples."
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "Without"
+msgstr "Sin el término"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "Δdf"
+msgstr "Δgl"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "ΔR²"
+msgstr "ΔR²"
+
+#: latentmod/results/moderationSection/test.columns.title
+msgid "Δχ²"
+msgstr "Δχ²"
