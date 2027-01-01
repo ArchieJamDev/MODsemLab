@@ -230,6 +230,7 @@ latentmodClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (length(keep)) add(sprintf(txt("package"), keep))
             if (private$.level() != self$options$ciLevel) add(txt("level"))
             if (private$.probe() != self$options$probeSd) add(txt("probe"))
+            if (self$options$pathDiagram && .mo_diagram_look(self$options)$changed) add(txt("diagram"))
             if (self$options$bootstrap && private$.reps() != self$options$bootReps) add(txt("reps"))
         },
 

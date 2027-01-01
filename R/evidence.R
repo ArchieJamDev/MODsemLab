@@ -164,6 +164,22 @@
     c(skew = mean(z^3), kurtosis = mean(z^4) - 3)
 }
 
+# A list of elements in lines of up to 88 characters, so that the PDF of jamovi
+# does not cut them; a line only breaks after a separator.
+# ES: Una lista en líneas de hasta 88 caracteres, para que el PDF de jamovi no
+# las corte; una línea solo se parte después de un separador.
+.mo_code_lines <- function(open, items, sep, close = "") {
+    items <- paste0(items, c(rep(sep, length(items) - 1), close))
+    out <- open
+    for (item in items) {
+        last <- length(out)
+        if (nchar(paste0(out[last], item)) > 88 && nzchar(trimws(out[last])) && !identical(out[last], open))
+            out[last + 1] <- paste0("    ", item)
+        else out[last] <- paste0(out[last], item)
+    }
+    paste(sub(" +$", "", out), collapse = "\n")
+}
+
 # R code that reproduces the estimation with lavaan alone, from `data`.
 # ES: Código R que reproduce la estimación solo con lavaan, a partir de `data`.
 .mo_code <- function(m, model, input, note) {
@@ -173,33 +189,35 @@
         names(source)[match(model$vars[[i]], source)] <- input$ids[[i]]
     own <- m$names[names(m$names) %in% names(source)]
     used <- unname(own)
+    syntax <- vapply(strsplit(m$syntax, "\n", fixed = TRUE)[[1]], function(l)
+        .mo_code_lines("", strsplit(l, " + ", fixed = TRUE)[[1]], " + "), "", USE.NAMES = FALSE)
     label <- function(id) names(input$ids)[match(id, input$ids)]
     lat <- names(input$constructs)
     prods <- setdiff(names(m$data), used)
     pairs <- strsplit(prods, "x", fixed = TRUE)
     lines <- c(paste("#", note), "library(lavaan)", "",
-               paste0("d <- data[c(", paste(q(unname(source[names(own)])), collapse = ", "), ")]"),
-               paste0("names(d) <- c(", paste(q(used), collapse = ", "), ")"),
+               .mo_code_lines("d <- data[c(", q(unname(source[names(own)])), ", ", ")]"),
+               .mo_code_lines("names(d) <- c(", q(used), ", ", ")"),
                paste0("# ", m$names[lat], " = ", label(lat)), "")
     if (is.null(m$args$missing)) lines <- c(lines, "d <- na.omit(d)")
     if (m$method == "sam")
-        return(paste(c(lines, "d[] <- scale(d, scale = FALSE)", "", "model <- '", m$syntax, "'", "",
+        return(paste(c(lines, "d[] <- scale(d, scale = FALSE)", "", "model <- '", syntax, "'", "",
                        "fit <- sam(model, d, sam.method = \"local\", se = \"local\")",
                        "summary(fit, rsquare = TRUE)"), collapse = "\n"))
     lines <- c(lines, "cen <- as.data.frame(scale(d, scale = FALSE))",
                vapply(seq_along(prods), function(i)
                    sprintf("d$%s <- cen$%s * cen$%s", prods[i], pairs[[i]][1], pairs[[i]][2]), ""))
     if (m$method == "dblcent")
-        lines <- c(lines, sprintf("p <- c(%s)", paste(q(prods), collapse = ", ")),
+        lines <- c(lines, .mo_code_lines("p <- c(", q(prods), ", ", ")"),
                    "d[p] <- scale(d[p], scale = FALSE)")
     if (m$method == "rca") for (t in names(m$products)) {
         pr <- m$products[[t]]
-        lines <- c(lines, sprintf("d[c(%s)] <- residuals(lm(cbind(%s) ~ %s, d, na.action = na.exclude))",
-                                  paste(q(pr$p), collapse = ", "), paste(pr$p, collapse = ", "),
-                                  paste(unique(c(pr$a, pr$b)), collapse = " + ")))
+        lines <- c(lines, .mo_code_lines("p <- c(", q(pr$p), ", ", ")"),
+                   .mo_code_lines("d[p] <- residuals(lm(as.matrix(d[p]) ~ ", unique(c(pr$a, pr$b)), " + ", ","),
+                   "    d, na.action = na.exclude))")
     }
     args <- vapply(names(m$args), function(a) paste0(", ", a, " = ", q(m$args[[a]])), "")
-    paste(c(lines, "", "model <- '", m$syntax, "'", "",
+    paste(c(lines, "", "model <- '", syntax, "'", "",
             paste0("fit <- sem(model, d", paste(args, collapse = ""), ")"),
             "summary(fit, fit.measures = TRUE, rsquare = TRUE)"), collapse = "\n")
 }

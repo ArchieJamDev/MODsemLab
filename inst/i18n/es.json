@@ -53,6 +53,9 @@
             "%s on %s, moderated by %s": [
                 "%s sobre %s, moderado por %s"
             ],
+            "A size of the path diagram or its number of decimals is outside the limits, so the nearest possible value was used. Sizes go from 50 to 200% (30 to 300% for the whole diagram) and decimals from 0 to 4.": [
+                "Un tamaño del diagrama de rutas o su número de decimales está fuera de los límites, así que se usó el valor posible más cercano. Los tamaños van de 50 a 200 % (de 30 a 300 % para todo el diagrama) y los decimales, de 0 a 4."
+            ],
             "Above the limit": [
                 "Por encima del límite"
             ],
@@ -292,6 +295,9 @@
             ],
             "Indicators (%)": [
                 "Indicadores (%)"
+            ],
+            "Indicators in the diagram": [
+                "Indicadores en el diagrama"
             ],
             "Instead of choosing values of the moderator, this technique finds where the effect starts or stops being significant. A region with few or no cases has no practical meaning, so check the percentage of cases.": [
                 "En lugar de elegir valores del moderador, esta técnica encuentra dónde el efecto empieza o deja de ser significativo. Una región con pocos casos o sin ellos no tiene significado práctico, así que revisa el porcentaje de casos."
@@ -547,9 +553,6 @@
             ],
             "Seed": [
                 "Semilla"
-            ],
-            "Show the indicators": [
-                "Mostrar los indicadores"
             ],
             "Significant": [
                 "Significativo"

@@ -85,6 +85,13 @@ msgid "%s on %s, moderated by %s"
 msgstr "%s sobre %s, moderado por %s"
 
 #: R/texts.R
+msgid ""
+"A size of the path diagram or its number of decimals is outside the limits, "
+"so the nearest possible value was used. Sizes go from 50 to 200% (30 to 300% "
+"for the whole diagram) and decimals from 0 to 4."
+msgstr "Un tamaño del diagrama de rutas o su número de decimales está fuera de los límites, así que se usó el valor posible más cercano. Los tamaños van de 50 a 200 % (de 30 a 300 % para todo el diagrama) y los decimales, de 0 a 4."
+
+#: R/texts.R
 msgid "Above the limit"
 msgstr "Por encima del límite"
 
@@ -449,6 +456,10 @@ msgstr "Indicadores"
 #: latentmod/options/manifestSize.title
 msgid "Indicators (%)"
 msgstr "Indicadores (%)"
+
+#: latentmod/options/diagramIndicators.title
+msgid "Indicators in the diagram"
+msgstr "Indicadores en el diagrama"
 
 #: R/texts.R
 msgid ""
@@ -860,10 +871,6 @@ msgstr "EE"
 #: latentmod/options/bootSeed.title
 msgid "Seed"
 msgstr "Semilla"
-
-#: latentmod/options/diagramIndicators.title
-msgid "Show the indicators"
-msgstr "Mostrar los indicadores"
 
 #: R/texts.R
 #: latentmod/options/sigColor.title
